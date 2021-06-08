@@ -1,9 +1,9 @@
-Welcome to the marriage-booklet wiki! This is a [Rails](https://rubyonrails.org/) app.
+This is a [Rails](https://rubyonrails.org/) app.
 
-**New to Rails?** I highly recommend the video "Rails 5: The Tour" on
-<https://rubyonrails.org/> as an introduction. [Rails
-Guides](https://guides.rubyonrails.org/) has a getting started guide as well as
-detailed guides about other Rails components, like Active Record and routing.
+**New to Rails?** Checkout the video "Rails 5: The Tour" on <https://rubyonrails.org/> as an introduction.
+
+[Rails Guides](https://guides.rubyonrails.org/) has a getting started guide as well as detailed guides about other Rails components,
+like Active Record and routing.
 
 ## Development Environment
 
