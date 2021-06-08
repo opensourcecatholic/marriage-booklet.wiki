@@ -1,0 +1,84 @@
+Welcome to the marriage-booklet wiki! This is a [Rails](https://rubyonrails.org/) app.
+
+**New to Rails?** I highly recommend the video "Rails 5: The Tour" on
+<https://rubyonrails.org/> as an introduction. [Rails
+Guides](https://guides.rubyonrails.org/) has a getting started guide as well as
+detailed guides about other Rails components, like Active Record and routing.
+
+## Development Environment
+
+As an example, we will clone the **marriage-booklet** project to our **home** directory under a **development** subdirectory.
+Please adjust any of the following instructions based on the folder you choose to develop under.
+We will actually clone a fork of the project, seeing that any patches we would like to contribute
+will be developed as branches on a fork and then submitted as PR's against the main repo.
+
+So as first step, from the Github repo https://github.com/opensourcecatholic/marriage-booklet,
+click on "fork" at the top right hand side of the screen.
+
+```bash
+# cd ~
+# mkdir development
+# cd development
+# git clone git@github.com:YourGithubUsername/marriage-booklet.git
+```
+
+Substitute YourGithubUsername with your Github username or with whatever path you forked to (an organization perhaps).
+This will clone the project into a **marriage-booklet** subfolder in the **development** folder.
+
+### Ruby
+
+The first thing you'll need is the correct version of Ruby. We track this in the
+`.ruby-version` file, and tools like [rbenv](https://github.com/rbenv/rbenv) can
+use that file to switch to the correct version.
+
+We recommend installing [rbenv](https://github.com/rbenv/rbenv) and using it to
+install the correct version. Installation instructions can be found in the rbenv
+README.
+
+However on platforms such as Ubuntu 20.04, installing **rbenv** using `sudo apt install rbenv`
+will not be enough to then install the latest ruby 3.0.1 if you don't already have it installed,
+because the latest available version of ruby through the package manager is 2.7 (https://packages.ubuntu.com/focal/ruby/ruby2.7).
+
+So you will probably have to build the latest version of ruby. Here are the steps to do so once rbenv is installed:
+1) Install _ruby-build_ tool:
+```bash
+# mkdir -p "$(rbenv root)"/plugins
+# git clone https://github.com/rbenv/ruby-build.git "$(rbenv root)"/plugins/ruby-build
+```
+2) Install additional packages:
+    * On Debian/Ubuntu operating systems run:
+      ```bash
+      # sudo apt install autoconf bison build-essential libssl-dev libyaml-dev libreadline6-dev zlib1g zlib1g-dev
+      ```
+    * On RedHat/CentOS/CloudLinux operating systems run:
+      ```bash
+      # yum install autoconf bison build-essential libssl-dev libyaml-dev libreadline6-dev zlib1g zlib1g-dev
+      ```
+3) Run the following commands to build Ruby:
+```bash
+# cd $(rbenv root)/plugins/ruby-build/bin/
+# ./ruby-build 3.0.1 $(rbenv root)/versions/ruby-3.0.1/
+```
+
+_I actually wound up using rvm rather than rbenv half way through this process, so the correct folder to install the newly built ruby may need verification! --JohnRDOrazio_
+
+### Bundler
+
+We use [Bundler](https://bundler.io/) to manage our ruby gems. You'll probably
+need to install this gem. If you used rbenv to install Ruby, you should be able
+to run `gem install bundler` without sudo and bundler should be installed to the
+correct location.
+
+### Dependencies
+
+After Bundler is installed, you can use it to install our dependencies with
+`bundle install`. Our dependencies are tracked in `Gemfile` and `Gemfile.lock`.
+
+### Run the App
+
+After dependencies are installed with Bundler, you can run the app in
+development mode with `bundle exec rails server`. The `bundle exec` part isn't
+always required, but will ensure you use the correct version of dependencies in
+case there are multiple versions installed.
+
+Once the server is running, you can open it in a browser at <http://127.0.0.1:3000>.
