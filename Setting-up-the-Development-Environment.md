@@ -13,17 +13,18 @@ We will actually clone a fork of the project, seeing that any patches we would l
 will be developed as branches on a fork and then submitted as PR's against the main repo.
 
 So as first step, from the Github repo https://github.com/opensourcecatholic/marriage-booklet,
-click on "fork" at the top right hand side of the screen.
+click on "fork" at the top right hand side of the screen. Then clone the fork:
 
 ```bash
-# cd ~
-# mkdir development
-# cd development
-# git clone git@github.com:YourGithubUsername/marriage-booklet.git
+$ cd ~
+$ mkdir development
+$ cd development
+$ git clone git@github.com:YourGithubUsername/marriage-booklet.git
+$ cd marriage-booklet
 ```
 
-Substitute YourGithubUsername with your Github username or with whatever path you forked to (an organization perhaps).
-This will clone the project into a **marriage-booklet** subfolder in the **development** folder.
+(Substitute _YourGithubUsername_ with your Github username or with whatever url your fork refers to, such as an organization perhaps).
+The project will now be cloned in a **marriage-booklet** subfolder of the **development** folder.
 
 ### Ruby
 
