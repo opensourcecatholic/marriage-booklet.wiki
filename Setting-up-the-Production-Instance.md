@@ -1,4 +1,4 @@
-Here are some notes on the steps I had to take to get the production environment on https://marriagebooklet.bibleget.io setup.
+Here are some notes on the steps I had to take to get the production environment on https://marriagebooklet.bibleget.io up and running.
 
 1) I had to run `rails assets:precompile` so that the `application.css` from `app/assets/stylesheets` would get compiled to `public/assets/` (at least I think that's how that works? without this step I was still getting an error that **application.css** was missing from the asset pipeline)
 2) Make sure the `tmp/cache` folder and the `public/assets` folder both have the correct permissions
