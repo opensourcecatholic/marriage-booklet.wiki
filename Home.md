@@ -60,7 +60,17 @@ So you will probably have to build the latest version of ruby. Here are the step
 # ./ruby-build 3.0.1 $(rbenv root)/versions/ruby-3.0.1/
 ```
 
-_I actually wound up using rvm rather than rbenv half way through this process, so the correct folder to install the newly built ruby may need verification! --JohnRDOrazio_
+> _I actually wound up using rvm rather than rbenv half way through this process, so the correct folder to install the newly built ruby may need verification!_
+> _I wound up doing this:_
+  ```bash
+  $ gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3 7D2BAF1CF37B13E2069D6956105BD0E739499BDB
+  $ curl -sSL https://get.rvm.io | bash -s stable
+  $ source ~/.rvm/scripts/rvm
+  $ rvm install 3.0.1
+  $ rvm use 3.0.1 --default
+  $ ruby -v
+  ```
+> _--JohnRDOrazio_
 
 ### Bundler
 
