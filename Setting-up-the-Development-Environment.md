@@ -76,6 +76,19 @@ $ ./ruby-build 3.0.1 $(rbenv root)/versions/3.0.1/
   $ ruby -v
   ```
 > _--JohnRDOrazio_
+_____
+> Another approach, alternative to _ruby-build_, seems to be _ruby-install_:
+   ```bash
+   $ cd /tmp
+   $ wget -O ruby-install-0.8.1.tar.gz https://github.com/postmodern/ruby-install/archive/v0.8.1.tar.gz
+   $ tar -xzvf ruby-install-0.8.1.tar.gz
+   $ cd ruby-install-0.8.1/
+   $ sudo make install
+   ```
+> Then you can install the latest ruby to rbenv:
+   ```bash
+   $ ruby-install --install-dir ~/.rbenv/versions/3.0.1 ruby 3.0.1
+   ```
 
 ### Bundler
 
