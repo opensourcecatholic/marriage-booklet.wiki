@@ -12,7 +12,7 @@ Please adjust any of the following instructions based on the folder you choose t
 We will actually clone a fork of the project, seeing that any patches we would like to contribute
 will be developed as branches on a fork and then submitted as PR's against the main repo.
 
-So as first step, from the Github repo https://github.com/opensourcecatholic/marriage-booklet,
+So as a first step, from the Github repo https://github.com/opensourcecatholic/marriage-booklet,
 click on "fork" at the top right hand side of the screen. Then clone the fork:
 
 ```bash
