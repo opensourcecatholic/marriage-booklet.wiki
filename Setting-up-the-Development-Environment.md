@@ -43,22 +43,26 @@ because the latest available version of ruby through the package manager is 2.7 
 So you will probably have to build the latest version of ruby. Here are the steps to do so once rbenv is installed:
 1) Install _ruby-build_ tool:
 ```bash
-# mkdir -p "$(rbenv root)"/plugins
-# git clone https://github.com/rbenv/ruby-build.git "$(rbenv root)"/plugins/ruby-build
+$ mkdir -p "$(rbenv root)"/plugins
+$ git clone https://github.com/rbenv/ruby-build.git "$(rbenv root)"/plugins/ruby-build
 ```
 2) Install additional packages:
     * On Debian/Ubuntu operating systems run:
       ```bash
-      # sudo apt install autoconf bison build-essential libssl-dev libyaml-dev libreadline6-dev zlib1g zlib1g-dev
+      $ sudo apt install autoconf bison build-essential libssl-dev libyaml-dev libreadline6-dev zlib1g zlib1g-dev
       ```
     * On RedHat/CentOS/CloudLinux operating systems run:
       ```bash
-      # yum install autoconf bison build-essential libssl-dev libyaml-dev libreadline6-dev zlib1g zlib1g-dev
+      $ yum install autoconf bison build-essential libssl-dev libyaml-dev libreadline6-dev zlib1g zlib1g-dev
+      ```
+    * On Fedora:
+      ```bash
+      $ dnf install -y gcc make bzip2 openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel autoconf bison ruby -y
       ```
 3) Run the following commands to build Ruby:
 ```bash
-# cd $(rbenv root)/plugins/ruby-build/bin/
-# ./ruby-build 3.0.1 $(rbenv root)/versions/ruby-3.0.1/
+$ cd $(rbenv root)/plugins/ruby-build/bin/
+$ ./ruby-build 3.0.1 $(rbenv root)/versions/ruby-3.0.1/
 ```
 
 > _I actually wound up using rvm rather than rbenv half way through this process, so the correct folder to install the newly built ruby may need verification!_
