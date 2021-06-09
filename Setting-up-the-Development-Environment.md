@@ -62,7 +62,7 @@ $ git clone https://github.com/rbenv/ruby-build.git "$(rbenv root)"/plugins/ruby
 3) Run the following commands to build Ruby:
 ```bash
 $ cd $(rbenv root)/plugins/ruby-build/bin/
-$ ./ruby-build 3.0.1 $(rbenv root)/versions/ruby-3.0.1/
+$ ./ruby-build 3.0.1 $(rbenv root)/versions/3.0.1/
 ```
 
 > _I actually wound up using rvm rather than rbenv half way through this process, so the correct folder to install the newly built ruby may need verification!_
