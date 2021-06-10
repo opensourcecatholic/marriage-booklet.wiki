@@ -36,11 +36,10 @@ We recommend installing [rbenv](https://github.com/rbenv/rbenv) and using it to
 install the correct version. Installation instructions can be found in the rbenv
 README.
 
-However on platforms such as Ubuntu 20.04, installing **rbenv** using `sudo apt install rbenv`
-will not be enough to then install the latest ruby 3.0.1 if you don't already have it installed,
-because the latest available version of ruby through the package manager is 2.7 (https://packages.ubuntu.com/focal/ruby/ruby2.7).
+On most platforms, you'll need to use the ruby-build plugin for rbenv to build the version of ruby you need, as documented in the [rbenv README](https://github.com/rbenv/rbenv#installing-ruby-versions).
 
-So you will probably have to build the latest version of ruby. Here are the steps to do so once rbenv is installed:
+Here are the steps to do so once rbenv is installed:
+
 1) Install _ruby-build_ tool:
 ```bash
 $ mkdir -p "$(rbenv root)"/plugins
@@ -59,36 +58,10 @@ $ git clone https://github.com/rbenv/ruby-build.git "$(rbenv root)"/plugins/ruby
       ```bash
       $ dnf install -y gcc make bzip2 openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel autoconf bison ruby -y
       ```
-3) Run the following commands to build Ruby:
+3) Run the following commands to build and install the correct version of Ruby:
 ```bash
-$ cd $(rbenv root)/plugins/ruby-build/bin/
-$ ./ruby-build 3.0.1 $(rbenv root)/versions/3.0.1/
+$ rbenv install 3.0.1
 ```
-
-> _I actually wound up using rvm rather than rbenv half way through this process, so the correct folder to install the newly built ruby may need verification!_
-> _I wound up doing this:_
-  ```bash
-  $ gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3 7D2BAF1CF37B13E2069D6956105BD0E739499BDB
-  $ curl -sSL https://get.rvm.io | bash -s stable
-  $ source ~/.rvm/scripts/rvm
-  $ rvm install 3.0.1
-  $ rvm use 3.0.1 --default
-  $ ruby -v
-  ```
-> _--JohnRDOrazio_
-_____
-> Another approach, alternative to _ruby-build_, seems to be _ruby-install_:
-   ```bash
-   $ cd /tmp
-   $ wget -O ruby-install-0.8.1.tar.gz https://github.com/postmodern/ruby-install/archive/v0.8.1.tar.gz
-   $ tar -xzvf ruby-install-0.8.1.tar.gz
-   $ cd ruby-install-0.8.1/
-   $ sudo make install
-   ```
-> Then you can install the latest ruby to rbenv:
-   ```bash
-   $ ruby-install --install-dir ~/.rbenv/versions/3.0.1 ruby 3.0.1
-   ```
 
 ### Bundler
 
