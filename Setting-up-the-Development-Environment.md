@@ -101,8 +101,8 @@ with the project's main branch (in Github there is now a very useful "fetch upst
 at the top of your fork's codebase) before creating the feature branch (otherwise you will have to 
 "fetch upstream" on the feature branch also).
 
-If you create your fork's feature branch remotely (through the Github interface),
-you should then test it locally before making a Pull Request out of it. In your local environment,
+Even if you created a feature branch on your fork remotely (i.e. through the Github interface),
+you should still test it locally before making a Pull Request out of it. In your local environment,
 issue a `git pull` to make sure everything is up to date, then checkout your feature branch
 (for example, if you called the feature branch 'patch-1', you would issue `git checkout patch-1`).
 
