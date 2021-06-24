@@ -86,6 +86,9 @@ Could not find rack-proxy-0.7.0 in any of the sources
 Run `bundle install` to install missing gems.
 ```
 
+You will also have to install node dependencies with `yarn install` before proceeding,
+in order for webpacker to function correctly.
+
 ### Run the App
 
 After dependencies are installed with Bundler, you can run the app in
