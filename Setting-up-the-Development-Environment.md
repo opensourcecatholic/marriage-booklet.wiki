@@ -75,6 +75,17 @@ correct location.
 After Bundler is installed, you can use it to install our dependencies with
 `bundle install`. Our dependencies are tracked in `Gemfile` and `Gemfile.lock`.
 
+Note that any time the `Gemfile` is updated with new dependencies,
+`bundle install` will need to be run again to install the new dependencies.
+If you haven't run `bundle install` after new dependencies are defined,
+you will probably get an error message when trying to `bundle exec rails server` (see below),
+similar to:
+
+```ruby
+Could not find rack-proxy-0.7.0 in any of the sources
+Run `bundle install` to install missing gems.
+```
+
 ### Run the App
 
 After dependencies are installed with Bundler, you can run the app in
