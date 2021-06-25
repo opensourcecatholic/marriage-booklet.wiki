@@ -1,0 +1,25 @@
+## Avoid hard coded strings
+Any user-facing string should be wrapped in an `I18n.t` function:
+```diff
+- <div>Hello world!</div>
++ <div><%= t('hello-world') %></div>
+```
+
+When new keys have been created in an `.html.erb` file or similar, 
+you can either add them manually to the locale files one by one:
+```
+config/locales/en.yml
+config/locales/it.yml
+config/locales/es.yml
+...
+```
+
+Or, to make life easier, you can use the *i18n-tasks* gem which has been added to the project.
+
+If for example you run `i18n-tasks missing`, you should get a list of the new keys you defined in the `.html.erb` file,
+but that have not yet been added to the *config/locales/* files.
+
+If you run `i18n-tasks add-missing`, the new keys will be automatically appended to each one of the *config/locale/* files.
+
+Then, once the *config/locale/* files have been committed, pushed, and merged into the project's main branch,
+the translations can be handled using the translation server https://translate.johnromanodorazio.com/ .
