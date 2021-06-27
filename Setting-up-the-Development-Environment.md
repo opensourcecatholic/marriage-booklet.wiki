@@ -63,6 +63,8 @@ $ git clone https://github.com/rbenv/ruby-build.git "$(rbenv root)"/plugins/ruby
 $ rbenv install 3.0.1
 ```
 
+Now, running `ruby --version` from within the application directory should give you something like `ruby 3.0.1p64 (2021-04-05 revision 0fb782ee38) [x86_64-linux]`, and running `rails --version` from the same directory should give you `Rails 6.1.3.2`.
+
 ### Bundler
 
 We use [Bundler](https://bundler.io/) to manage our ruby gems. You'll probably
