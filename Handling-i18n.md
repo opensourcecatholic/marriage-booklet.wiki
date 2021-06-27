@@ -22,4 +22,4 @@ but that have not yet been added to the *config/locales/* files.
 If you run `i18n-tasks add-missing`, the new keys will be automatically appended to each one of the *config/locale/* files.
 
 Then, once the *config/locale/* files have been committed, pushed, and merged into the project's main branch,
-the translations can be handled using the translation server https://translate.johnromanodorazio.com/ .
+the actual translation process can be handled using the translation server https://translate.johnromanodorazio.com/projects/marriage-booklet/ .
