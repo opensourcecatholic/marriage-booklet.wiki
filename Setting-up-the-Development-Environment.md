@@ -86,8 +86,22 @@ Could not find rack-proxy-0.7.0 in any of the sources
 Run `bundle install` to install missing gems.
 ```
 
+> _Does `bundle exec rails webpacker:install` need to be run, in order to make sure webpacker is installed correctly?_
+> _Or is it already "installed" when checking out that `main` branch?_ -_John D'Orazio_
+
 You will also have to install node dependencies with `yarn install` before proceeding,
 in order for webpacker to function correctly.
+
+Optional: To fix "unmet peer dependency" warnings,
+
+```bash
+$ yarn upgrade
+```
+When package.json and/or yarn.lock changes, such as when pulling down changes to your local environment in a team setting, be sure to keep your NPM packages up-to-date:
+
+```bash
+$ yarn install
+```
 
 ### Run the App
 
