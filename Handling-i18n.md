@@ -23,3 +23,4 @@ If you run `i18n-tasks add-missing`, the new keys will be automatically appended
 
 Then, once the *config/locale/* files have been committed, pushed, and merged into the project's main branch,
 the actual translation process can be handled using the translation server https://translate.johnromanodorazio.com/projects/marriage-booklet/ .
+This **Weblate** based translation server will automatically pick up any changes made to the `.yml` translation files in the project's `main` branch, and will push translations made on the translation server to a `weblate` branch. These can then be checked before merging back to the `main` branch.
