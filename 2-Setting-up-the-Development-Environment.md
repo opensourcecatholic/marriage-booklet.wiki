@@ -148,7 +148,7 @@ You should now be able to see the version of rails when running `rails --version
 
 
 > _Does `bundle exec rails webpacker:install` need to be run, in order to make sure webpacker is installed correctly?_
-> _Or is it already "installed" when checking out that `main` branch?_ -_John D'Orazio_
+> _Or is it already "installed" when checking out the `main` branch?_ -_John D'Orazio_
 
 You will also have to install node dependencies with `yarn install` before proceeding,
 in order for webpacker to function correctly.
