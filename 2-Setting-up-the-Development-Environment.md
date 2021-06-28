@@ -104,7 +104,7 @@ _You should now be able to install a ruby version._
 _(If this results in an error "No acceptable C compiler found in PATH", you must install **build-essential**, make sure you have all necessary dependencies installed:_
 ```bash
 ~$ sudo apt update
-~$ sudo apt install build-essential libssl-dev zlib1g-dev
+~$ sudo apt install build-essential libssl-dev zlib1g-dev libsqlite3-dev
 ```
 _Then try `rbenv install 3.0.1` again.)_
 
