@@ -116,7 +116,7 @@ Installed ruby-3.0.1 to ~/.rbenv/versions/3.0.1
 ***
 
 Now, running `ruby --version` from within the application directory should give you something like `ruby 3.0.1p64 (2021-04-05 revision 0fb782ee38) [x86_64-linux]`.
-You might not be able to run the `rails` command yet, until you have installed the bundler gem. Try running `rails --version` from the same directory, if you don't see `Rails 6.1.3.2` then continue to the next step.
+You might not be able to run the `rails` command yet, until you have installed the bundler gem. Try running `rails --version` from the same directory, if you don't see `Rails 6.1.3.2` then continue to the next two steps.
 
 ### Bundler
 
