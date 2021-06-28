@@ -4,8 +4,10 @@ Please check [[Setting up the Development Environment|2 Setting up the Developme
 If you're doing a fresh setup, please let us know if there is any useful information that can be added,
 to help get you going!
 
-Once you have your development environment set up, please check [[Handling i18n|3 Handling i18n]] before creating or editing any views.
+Once you have your development environment set up, please check [[Contributing patches|3 Contributing patches]] if you would like to start contributing some code to the project.
 
-And please check out / contribute to our [[How tos|4 How tos]] as you get involved in the project!
+When contributing patches, please check [[Handling i18n|4 Handling i18n]] before creating or editing any views with user facing strings.
+
+And please check out / contribute to our [[How tos|5 How tos]] as you get involved in the project!
 
 You probably won't need [[Setting up the Production Instance]] as much, as these are notes for the actual production instance on the [bibleget.io](bibleget.io) server (at least for the time being).
