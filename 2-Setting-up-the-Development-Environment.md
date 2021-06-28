@@ -36,34 +36,87 @@ We recommend installing [rbenv](https://github.com/rbenv/rbenv) and using it to
 install the correct version. Installation instructions can be found in the rbenv
 README.
 
-On most platforms, you'll need to use the ruby-build plugin for rbenv to build the version of ruby you need, as documented in the [rbenv README](https://github.com/rbenv/rbenv#installing-ruby-versions).
+***
 
-Here are the steps to do so once rbenv is installed:
-
-1) Install _ruby-build_ tool:
+_An example installation for Ubuntu 20.04 in a WSL2 instance on Windows, using **rbenv-installer**:_
 ```bash
-$ mkdir -p "$(rbenv root)"/plugins
-$ git clone https://github.com/rbenv/ruby-build.git "$(rbenv root)"/plugins/ruby-build
+~$ curl -fsSL https://github.com/rbenv/rbenv-installer/raw/HEAD/bin/rbenv-installer | bash
+~$ nano ~/.profile
 ```
-2) Install additional packages:
-    * On Debian/Ubuntu operating systems run:
-      ```bash
-      $ sudo apt install autoconf bison build-essential libssl-dev libyaml-dev libreadline6-dev zlib1g zlib1g-dev
-      ```
-    * On RedHat/CentOS/CloudLinux operating systems run:
-      ```bash
-      $ yum install autoconf bison build-essential libssl-dev libyaml-dev libreadline6-dev zlib1g zlib1g-dev
-      ```
-    * On Fedora:
-      ```bash
-      $ dnf install -y gcc make bzip2 openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel autoconf bison ruby -y
-      ```
-3) Run the following commands to build and install the correct version of Ruby:
+_Paste this at the end of the .profile file:_
 ```bash
-$ rbenv install 3.0.1
+# set PATH so it includes ~/.rbenv/shims if it exists
+if [ -d "$HOME/.rbenv/shims" ] ; then
+    PATH="$HOME/.rbenv/shims:$PATH"
+fi
+
+# set PATH so it includes ~/.rbenv/bin if it exists
+if [ -d "$HOME/.rbenv/bin" ] ; then
+    PATH="$HOME/.rbenv/bin:$PATH"
+fi
+```
+_(`CTRL-X` to save and `CTRL-O` to exit, if using **nano**.)_
+
+_Close the terminal window and open a new instance, so that the **PATH** variable is reinstantiated._
+_Verify the state of the installation:_
+```bash
+~$ curl -fsSL https://github.com/rbenv/rbenv-installer/raw/HEAD/bin/rbenv-doctor | bash
 ```
 
-Now, running `ruby --version` from within the application directory should give you something like `ruby 3.0.1p64 (2021-04-05 revision 0fb782ee38) [x86_64-linux]`, and running `rails --version` from the same directory should give you `Rails 6.1.3.2`.
+_You should see a message along the lines of:_
+```bash
+Checking for `rbenv' in PATH: ~/.rbenv/bin/rbenv
+Checking for rbenv shims in PATH: not found
+  The directory `~/.rbenv/shims' must be present in PATH for rbenv to work.
+  Please run `rbenv init' and follow the instructions.
+
+Checking `rbenv install` support: ~/.rbenv/plugins/ruby-build/bin/rbenv-install (ruby-build 20210611-1-g1b477ae)
+Counting installed Ruby versions: none
+  There aren't any Ruby versions installed under `~/.rbenv/versions'.
+  You can install Ruby versions like so: rbenv install 3.0.1
+Checking RubyGems settings: OK
+Auditing installed plugins: OK
+```
+
+_If you run `rbenv init` you may see a message like this:_
+```bash
+# Load rbenv automatically by appending
+# the following to ~/.bashrc:
+
+eval "$(rbenv init - bash)"
+```
+
+_It seems that ~/.bashrc can be read before */.profile, because when adding the above to .bashrc I was still getting an error "command rbenv not found"._
+_So I had to give the path to **rbenv** in my .bashrc:_
+```bash
+$ nano ~/.bashrc
+```
+_Paste this at the bottom:_
+```bash
+eval "$(~/.rbenv/bin/rbenv init - bash)"
+```
+_(`CTRL-X` to save and `CTRL-O` to exit, if using **nano**.)_
+
+_You should now be able to install a ruby version._
+```bash
+~$ rbenv install 3.0.1
+```
+_(If this results in an error "No acceptable C compiler found in PATH", you must install **build-essential**, make sure you have all necessary dependencies installed:_
+```bash
+~$ sudo apt update
+~$ sudo apt install build-essential libssl-dev zlib1g-dev
+```
+_Then try `rbenv install 3.0.1` again.)_
+
+_You should see output along these lines:_
+```bash
+Installing ruby-3.0.1...
+Installed ruby-3.0.1 to ~/.rbenv/versions/3.0.1
+```
+***
+
+Now, running `ruby --version` from within the application directory should give you something like `ruby 3.0.1p64 (2021-04-05 revision 0fb782ee38) [x86_64-linux]`.
+You might not be able to run the `rails` command yet, until you have installed the bundler gem. Try running `rails --version` from the same directory, if you don't see `Rails 6.1.3.2` then continue to the next step.
 
 ### Bundler
 
@@ -77,6 +130,9 @@ correct location.
 After Bundler is installed, you can use it to install our dependencies with
 `bundle install`. Our dependencies are tracked in `Gemfile` and `Gemfile.lock`.
 
+(Make sure you are in the project directory, wherever you cloned your fork to,
+for example `~/development/marriage-booklet/`.)
+
 Note that any time the `Gemfile` is updated with new dependencies,
 `bundle install` will need to be run again to install the new dependencies.
 If you haven't run `bundle install` after new dependencies are defined,
@@ -87,6 +143,9 @@ similar to:
 Could not find rack-proxy-0.7.0 in any of the sources
 Run `bundle install` to install missing gems.
 ```
+
+You should now be able to see the version of rails when running `rails --version`, with an output of `Rails 6.1.3.2`.
+
 
 > _Does `bundle exec rails webpacker:install` need to be run, in order to make sure webpacker is installed correctly?_
 > _Or is it already "installed" when checking out that `main` branch?_ -_John D'Orazio_
