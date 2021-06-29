@@ -144,8 +144,9 @@ Could not find rack-proxy-0.7.0 in any of the sources
 Run `bundle install` to install missing gems.
 ```
 
-You should now be able to see the version of rails when running `rails --version`, with an output of `Rails 6.1.3.2`.
-(If not, run `gem install rails`? Then try again?)
+You should now be able to see the version of rails when running `bundle exec rails --version`, with an output of `Rails 6.1.3.2`.
+(The **rails** gem is available through bundler so needs to be invoked through `bundle exec`.
+In order to be able to invoke `rails --version` directly, you would still need to install the rails gem directly with `gem install rails`.)
 
 
 > _Does `bundle exec rails webpacker:install` need to be run, in order to make sure webpacker is installed correctly?_
