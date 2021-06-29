@@ -145,6 +145,7 @@ Run `bundle install` to install missing gems.
 ```
 
 You should now be able to see the version of rails when running `rails --version`, with an output of `Rails 6.1.3.2`.
+(If not, run `gem install rails`? Then try again?)
 
 
 > _Does `bundle exec rails webpacker:install` need to be run, in order to make sure webpacker is installed correctly?_
