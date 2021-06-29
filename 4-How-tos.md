@@ -15,5 +15,5 @@ Each wedding booklet is referred to as a **project**.
 Each **project** has:
 * a **data model** associated with it
 * **views** which contain all the UI (forms, displays, basically the user facing booklet creation process and display of the results)
-* **controllers** which contain the application logic for handling the **views** (? did I get that right?)
+* **controllers** which contain the application logic for managing the **views** in relation to the **model** (? did I get that right?)
 * **routes** which make the views accessible to browser navigation
