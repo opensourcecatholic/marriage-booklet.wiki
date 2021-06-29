@@ -9,3 +9,11 @@ for example in `app/views/pages/myview.html.erb` you would put this at the botto
 ```ruby
 <%= javascript_pack_tag 'myview' %>
 ```
+
+### How we created the Project scaffolding (views, controllers, routes, models)
+Each wedding booklet is referred to as a **project**.
+Each **project** has:
+* a **data model** associated with it
+* **views** which contain all the UI (forms, displays, basically the user facing booklet creation process and display of the results)
+* **controllers** which contain the application logic for handling the **views** (? did I get that right?)
+* **routes** which make the views accessible to browser navigation
