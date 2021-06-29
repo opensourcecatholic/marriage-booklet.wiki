@@ -144,13 +144,31 @@ Could not find rack-proxy-0.7.0 in any of the sources
 Run `bundle install` to install missing gems.
 ```
 
+### Check your environment
+
 You should now be able to see the version of rails when running `bundle exec rails --version`, with an output of `Rails 6.1.3.2`.
 (The **rails** gem is available through bundler so needs to be invoked through `bundle exec`.
 In order to be able to invoke `rails --version` directly, you would still need to install the rails gem directly with `gem install rails`.)
 
+You can check your rails environment with `bundle exec rails about`, you should get an output something like:
+
+```bash
+About your application's environment
+Rails version             6.1.3.2
+Ruby version              ruby 3.0.1p64 (2021-04-05 revision 0fb782ee38) [x86_64-linux]
+RubyGems version          3.2.15
+Rack version              2.2.3
+Middleware                Webpacker::DevServerProxy, ActionDispatch::HostAuthorization, Rack::Sendfile, ActionDispatch::Static, ActionDispatch::Executor, ActiveSupport::Cache::Strategy::LocalCache::Middleware, Rack::Runtime, Rack::MethodOverride, ActionDispatch::RequestId, ActionDispatch::RemoteIp, Sprockets::Rails::QuietAssets, Rails::Rack::Logger, ActionDispatch::ShowExceptions, ActionDispatch::DebugExceptions, ActionDispatch::ActionableExceptions, ActionDispatch::Reloader, ActionDispatch::Callbacks, ActiveRecord::Migration::CheckPending, ActionDispatch::Cookies, ActionDispatch::Session::CookieStore, ActionDispatch::Flash, ActionDispatch::ContentSecurityPolicy::Middleware, ActionDispatch::PermissionsPolicy::Middleware, Rack::Head, Rack::ConditionalGet, Rack::ETag, Rack::TempfileReaper
+Application root          ~/development/marriage-booklet
+Environment               development
+Database adapter          sqlite3
+Database schema version   0
+```
 
 > _Does `bundle exec rails webpacker:install` need to be run, in order to make sure webpacker is installed correctly?_
 > _Or is it already "installed" when checking out the `main` branch?_ -_John D'Orazio_
+
+### NodeJS dependendencies
 
 You will also have to install node dependencies with `yarn install` before proceeding,
 in order for webpacker to function correctly.
