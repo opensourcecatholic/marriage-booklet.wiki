@@ -55,7 +55,7 @@ if [ -d "$HOME/.rbenv/bin" ] ; then
     PATH="$HOME/.rbenv/bin:$PATH"
 fi
 ```
-_(`CTRL-X` to save and `CTRL-O` to exit, if using **nano**.)_
+_(`CTRL-O` to save and `CTRL-X` to exit, if using **nano**.)_
 
 _Close the terminal window and open a new instance, so that the **PATH** variable is reinstantiated._
 _Verify the state of the installation:_
@@ -95,7 +95,7 @@ _Paste this at the bottom:_
 ```bash
 eval "$(~/.rbenv/bin/rbenv init - bash)"
 ```
-_(`CTRL-X` to save and `CTRL-O` to exit, if using **nano**.)_
+_(`CTRL-O` to save and `CTRL-X` to exit, if using **nano**.)_
 
 _You should now be able to install a ruby version._
 ```bash
