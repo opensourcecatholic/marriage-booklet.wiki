@@ -86,7 +86,7 @@ _If you run `rbenv init` you may see a message like this:_
 eval "$(rbenv init - bash)"
 ```
 
-_It seems that ~/.bashrc can be read before */.profile, because when adding the above to .bashrc I was still getting an error "command rbenv not found"._
+_It seems that ~/.bashrc can be read before ~/.profile, because when adding the above to .bashrc I was still getting an error "command rbenv not found"._
 _So I had to give the path to **rbenv** in my .bashrc:_
 ```bash
 $ nano ~/.bashrc
