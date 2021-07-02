@@ -17,3 +17,8 @@ Each **project** has:
 * **views** which contain all the UI (forms, displays, basically the user facing booklet creation process and display of the results)
 * **controllers** which contain the application logic for managing the **views** in relation to the **model** (? did I get that right?)
 * **routes** which make the views accessible to browser navigation
+
+```bash
+$ bundle exec rails generate scaffold Project liturgy:integer weddingdate:datetime church:string city:string celebrantNamePrefix:string celebrantFirstName:string celebrantLastName:string brideFirstName:string brideLastName:string groomFirstName:string groomLastName:string
+$ bundle exec rails db:migrate RAILS_ENV=development
+```
