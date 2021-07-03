@@ -148,7 +148,7 @@ Run `bundle install` to install missing gems.
 
 You should now be able to see the version of rails when running `bundle exec rails --version`, with an output of `Rails 6.1.3.2`.
 (Since the **rails** gem is made available through **bundler**, it needs to be invoked with `bundle exec`.
-In order to be able to invoke `rails --version` directly, you would still need to install the rails gem directly with `gem install rails`.)
+In order to be able to invoke `rails --version` directly, you can run `bundle --binstubs` which will install executables to the `bin` folder which are simply wrappers for the `bundle exec` commands.)
 
 You can check your rails environment with `bundle exec rails about`. You should get an output something like:
 
