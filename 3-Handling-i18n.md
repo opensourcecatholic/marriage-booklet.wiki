@@ -29,7 +29,7 @@ This **Weblate** based translation server will automatically pick up any changes
 
 --------
 
-In order to be able to access the Rails I18n API from javascript, I added the `i18n.js` gem to the Gemfile and ran `bundle install`.
+In order to be able to access the Rails I18n API from javascript, I added the `i18n-js` gem to the Gemfile and ran `bundle install`.
 
 I also ran `yarn add i18n-js`.
 
