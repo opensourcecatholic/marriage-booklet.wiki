@@ -2,10 +2,22 @@ This is a [Rails](https://rubyonrails.org/) app.
 
 **New to Rails?** Checkout the video "Rails 5: The Tour" on <https://rubyonrails.org/> as an introduction.
 
-[Rails Guides](https://guides.rubyonrails.org/) has a getting started guide as well as detailed guides about other Rails components,
+[Rails Guides](https://guides.rubyonrails.org/) has a getting started guide 
+as well as detailed guides about other Rails components,
 like Active Record and routing.
 
-## Development Environment
+In order to set up the development environment, the following steps will be taken:
+
+1. [Clone a fork of the project repository](#clone-a-fork-of-the-project-repository)
+2. [Install Ruby](#install-ruby)
+3. [Install Bundler](#install-bundler)
+4. [Install ruby gem dependencies](#install-ruby-gem-dependencies)
+5. [Check your environment](#check-your-environment)
+6. [Install NodeJS dependendencies](#install-nodejs-dependencies)
+7. [Compile assets](#compile-assets)
+8. [Run the App](#run-the-app)
+
+### Clone a fork of the project repository
 
 As an example, we will clone the **marriage-booklet** project to our **home** directory under a **development** subdirectory.
 Please adjust any of the following instructions based on the folder you choose to develop under.
