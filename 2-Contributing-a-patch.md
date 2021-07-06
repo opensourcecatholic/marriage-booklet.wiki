@@ -1,7 +1,4 @@
 
-
-## Testing and contributing a patch for a new feature or a bugfix
-
 If you would like to contribute some code to the project, 
 you can do so by creating a branch of your fork with the code you  would like to contribute.
 If you try to make an edit directly in the project's Github repo,
