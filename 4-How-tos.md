@@ -22,3 +22,7 @@ Each **project** has:
 $ bundle exec rails generate scaffold Project liturgy:integer weddingdate:datetime church:string city:string celebrantNamePrefix:string celebrantFirstName:string celebrantLastName:string brideFirstName:string brideLastName:string groomFirstName:string groomLastName:string
 $ bundle exec rails db:migrate RAILS_ENV=development
 ```
+
+|      «            GO BACK TO THE PREVIOUS SECTION           |           CONTINUE TO THE NEXT SECTION           »      |
+|:-------------------------------------|--------------------------------:|
+|      [[3 Handling i18n]]  |  [[Setting up the production instance]]       |
