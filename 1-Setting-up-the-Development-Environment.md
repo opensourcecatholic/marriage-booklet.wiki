@@ -212,3 +212,6 @@ but will ensure you use the correct version of dependencies
 in case there are multiple versions installed.
 
 Once the server is running, you can open it in a browser at <http://127.0.0.1:3000>.
+
+* CONTINUE TO THE NEXT SECTION: [[2 Contributing a patch]]
+* GO BACK TO THE PREVIOUS SECTION: [[Home]]
