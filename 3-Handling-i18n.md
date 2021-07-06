@@ -59,3 +59,7 @@ And now I see in the console:
 ```
 
 Which means it is working.
+
+|      «            GO BACK TO THE PREVIOUS SECTION           |           CONTINUE TO THE NEXT SECTION           »      |
+|:-------------------------------------|--------------------------------:|
+|      [[2 Contributing a patch]]  |  [[4 How tos]]       |
