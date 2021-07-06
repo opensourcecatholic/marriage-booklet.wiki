@@ -184,6 +184,12 @@ When package.json and/or yarn.lock changes, such as when pulling down changes to
 $ yarn install
 ```
 
+### Compile assets
+Yarn should have installed webpacker, so now you should compile the `JS` and `CSS` assets for the application:
+```bash
+$ bundle exec rails webpacker:compile
+```
+
 ### Run the App
 
 After dependencies are installed with Bundler, you can run the app in
