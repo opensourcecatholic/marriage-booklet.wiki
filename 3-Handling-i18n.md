@@ -25,7 +25,7 @@ Then, once the *config/locale/* files have been committed, pushed, and merged in
 the actual translation process can be handled using the translation server https://translate.johnromanodorazio.com/projects/marriage-booklet/ .
 This **Weblate** based translation server will automatically pick up any changes made to the `.yml` translation files in the project's `main` branch, and will push translations made on the translation server to a `weblate` branch. These can then be checked before merging back to the `main` branch.
 
-**HINT**: if you would like to use `i18n-tasks` directly without `bundle exec i18n-tasks`, run `bundle --binstubs`. This will create a `/bin` executable which is a wrapper for `bundle exec` commands.
+**HINT**: if you would like to use `i18n-tasks` directly without `bundle exec i18n-tasks`, run `bundle binstubs i18n-tasks`. This will create a `/bin/i18n-tasks` executable which is a wrapper for `bundle exec i18n-tasks`.
 
 --------
 
