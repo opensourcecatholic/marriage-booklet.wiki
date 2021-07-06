@@ -13,7 +13,7 @@ In order to set up the development environment, the following steps will be take
 3. [Install Bundler](#install-bundler)
 4. [Install ruby gem dependencies](#install-ruby-gem-dependencies)
 5. [Check your environment](#check-your-environment)
-6. [Install NodeJS dependendencies](#install-nodejs-dependencies)
+6. [Install NodeJS dependencies](#install-nodejs-dependencies)
 7. [Compile assets](#compile-assets)
 8. [Run the App](#run-the-app)
 
