@@ -26,7 +26,7 @@ $ cd marriage-booklet
 (Substitute _YourGithubUsername_ with your Github username or with whatever url your fork refers to, such as an organization perhaps).
 The project will now be cloned in a **marriage-booklet** subfolder of the **development** folder.
 
-### Ruby
+### Install Ruby
 
 The first thing you'll need is the correct version of Ruby. We track this in the
 `.ruby-version` file, and tools like [rbenv](https://github.com/rbenv/rbenv) can
@@ -118,14 +118,14 @@ Installed ruby-3.0.1 to ~/.rbenv/versions/3.0.1
 Now, running `ruby --version` from within the application directory should give you something like `ruby 3.0.1p64 (2021-04-05 revision 0fb782ee38) [x86_64-linux]`.
 You probably won't be able to run the `rails` command yet, until you have installed the rails gem. However we use **bundler** to manage our ruby gems, so you will have to continue through the next two steps before being able to check your `rails --version`.
 
-### Bundler
+### Install Bundler
 
 We use [Bundler](https://bundler.io/) to manage our ruby gems. You'll probably
 need to install this gem. If you used rbenv to install Ruby, you should be able
 to run `gem install bundler` without sudo and bundler should be installed to the
 correct location.
 
-### Dependencies
+### Install ruby gem dependencies
 
 After Bundler is installed, you can use it to install our dependencies with
 `bundle install`. Our dependencies are tracked in `Gemfile` and `Gemfile.lock`.
@@ -168,7 +168,7 @@ Database schema version   0
 > _Does `bundle exec rails webpacker:install` need to be run, in order to make sure webpacker is installed correctly?_
 > _Or is it already "installed" when checking out the `main` branch?_ -_John D'Orazio_
 
-### NodeJS dependendencies
+### Install NodeJS dependendencies
 
 You will also have to install node dependencies with `yarn install` before proceeding,
 in order for webpacker to function correctly.
@@ -185,16 +185,18 @@ $ yarn install
 ```
 
 ### Compile assets
-Yarn should have installed webpacker, so now you should compile the `JS` and `CSS` assets for the application:
+Now that yarn has installed webpacker, you should compile the `JS` and `CSS` assets for the application:
 ```bash
 $ bundle exec rails webpacker:compile
 ```
 
 ### Run the App
 
-After dependencies are installed with Bundler, you can run the app in
-development mode with `bundle exec rails server`. The `bundle exec` part isn't
-always required, but will ensure you use the correct version of dependencies in
-case there are multiple versions installed.
+After all dependencies are installed with Bundler and Yarn and assets have been compiled, 
+you can run the app in development mode with `bundle exec rails server`. 
+
+The `bundle exec` part isn't always required, 
+but will ensure you use the correct version of dependencies 
+in case there are multiple versions installed.
 
 Once the server is running, you can open it in a browser at <http://127.0.0.1:3000>.
