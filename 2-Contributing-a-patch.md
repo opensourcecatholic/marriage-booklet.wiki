@@ -1,3 +1,5 @@
+
+
 ## Testing and contributing a patch for a new feature or a bugfix
 
 If you would like to contribute some code to the project, 
@@ -30,5 +32,8 @@ but you will be given the option of committing the changes to a new branch on yo
 This is a simple and fast way of creating a patch on your fork, against which you can create a PR.
 
 ## Creating unit tests
+When using the scaffolding generator, basic unit tests for the routes and views are created automatically.
 
-
+|      «            GO BACK TO THE PREVIOUS SECTION           |           CONTINUE TO THE NEXT SECTION           »      |
+|:-------------------------------------|--------------------------------:|
+|      [[1 Setting up the development environment]]  |  [[3 Handling i18n]]       |
