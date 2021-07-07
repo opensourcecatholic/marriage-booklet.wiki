@@ -183,6 +183,41 @@ You will also have to install node dependencies with `yarn install` before proce
 in order for webpacker to function correctly. This requires that you have a version of node >= 12.13.0,
 seeing that the `tailwindcss@2.1.4` module that we use has this requirement.
 
+Check your version of node: `node --version`. If it's less than `12.13.0`,
+then we recommend to use `nvm` (and optionally `avm`) to manage the version of **node** for the project.
+We track the version of **node** required for the project in the `.node-version` file,
+which can be used by `avm` to switch automatically to the correct version of node.
+
+**How to install `nvm`:**
+
+You can follow the [instructions in the README](https://github.com/nvm-sh/nvm#installing-and-updating) of the nvm github repo.
+Basically these are the steps:
+
+1. Install nvm
+```bash
+$ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.38.0/install.sh | bash
+```
+
+2. Check if the installation is successful
+```bash
+$ command -v nvm
+```
+This should output `nvm` if the installation was successful.
+If instead you see no output, try closing your terminal and opening again.
+Since **nvm** writes to your `~/.bashrc` or `~/.bash_profile` or `~/.profile` 
+so as to load **nvm** on login, you may need to start a fresh terminal session
+in order to load **nvm** correctly.
+
+> _In my case, I was getting **nvm** as output right away, but not when opening a new terminal._
+> _**nvm** had written to my `~/.bashrc`, but for some reason it wasn't getting picked up for a new terminal session._
+> _I simply copied what **nvm** wrote to my `~/.bashrc` and pasted it in my `~/.bash_profile`, commenting it out in `~/.bashrc`:_
+```bash
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+```
+> After that **nvm** was picked up when starting a new terminal session, and I correctly get the output **nvm** from `command -v nvm`.
+
 Optional: To fix "unmet peer dependency" warnings,
 
 ```bash
