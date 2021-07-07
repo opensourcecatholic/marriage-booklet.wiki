@@ -216,7 +216,8 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 ```
-> After that **nvm** was picked up when starting a new terminal session, and I correctly get the output **nvm** from `command -v nvm`.
+> _After that **nvm** was picked up when starting a new terminal session, and I correctly get the output **nvm** from `command -v nvm`._
+> _The correct fix in situations like this however is probably [this one](https://serverfault.com/a/496513/271987)._
 
 Optional: To fix "unmet peer dependency" warnings,
 
