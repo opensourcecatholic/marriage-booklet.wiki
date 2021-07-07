@@ -209,15 +209,23 @@ so as to load **nvm** on login, you may need to start a fresh terminal session
 in order to load **nvm** correctly.
 
 > _In my case, I was getting **nvm** as output right away, but not when opening a new terminal._
-> _**nvm** had written to my `~/.bashrc`, but for some reason it wasn't getting picked up for a new terminal session._
-> _I simply copied what **nvm** wrote to my `~/.bashrc` and pasted it in my `~/.bash_profile`, commenting it out in `~/.bashrc`:_
-```bash
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-```
-> _After that **nvm** was picked up when starting a new terminal session, and I correctly get the output **nvm** from `command -v nvm`._
-> _The correct fix in situations like this however is probably [this one](https://serverfault.com/a/496513/271987)._
+> _**nvm** had written to my `~/.bashrc`, which was not however getting picked up for a new terminal session._
+> _In cases like this you can either copy what **nvm** wrote to `~/.bashrc` and paste it in into `~/.bash_profile`, commenting it out in `~/.bashrc`:_
+> ```bash
+> export NVM_DIR="$HOME/.nvm"
+> [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+> [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+> ```
+> _Or better yet, the correct fix in situations like this is probably [this one](https://serverfault.com/a/496513/271987)._
+> _Basically just make sure that `~/.bash_profile` is loading `~/.bashrc`. Copy this into `~/.bash_profile`: _
+> ```bash
+> # include .bashrc if it exists
+> if [ -f "$HOME/.bashrc" ]; then
+>     . "$HOME/.bashrc"
+> fi
+> ```
+> _I wound up using this last solution, and leaving what **nvm** wrote to `~/.bashrc` in `~/.bashrc`._
+> _Now when loading a new terminal session, I am correctly seeing **nvm** as output when issuing `command -v nvm`._
 
 Optional: To fix "unmet peer dependency" warnings,
 
