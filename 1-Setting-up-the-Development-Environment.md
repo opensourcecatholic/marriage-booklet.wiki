@@ -216,8 +216,7 @@ you may need to start a fresh terminal session in order to load **nvm** correctl
 > [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 > [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 > ```
-> _Or better yet, the correct fix in situations like this is probably [this one](https://serverfault.com/a/496513/271987)._
-> _Basically just make sure that `~/.bash_profile` is loading `~/.bashrc`. Copy this into `~/.bash_profile`: _
+> _Or better yet, the correct fix in situations like this is probably [this one](https://serverfault.com/a/496513/271987). Basically just make sure that `~/.bash_profile` is loading `~/.bashrc`. Copy this into `~/.bash_profile`:_
 > ```bash
 > # include .bashrc if it exists
 > if [ -f "$HOME/.bashrc" ]; then
