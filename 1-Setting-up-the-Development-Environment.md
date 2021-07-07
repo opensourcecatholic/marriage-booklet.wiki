@@ -180,7 +180,7 @@ Database schema version   0
 ### Install NodeJS dependencies
 
 You will also have to install node dependencies with `yarn install` before proceeding,
-in order for webpacker to function correctly. This requires that you have a version of `node >= 12.13.0`,
+in order for webpacker to function correctly. However this requires that you have a version of `node >= 12.13.0`,
 seeing that the `tailwindcss@2.1.4` module that we use has this requirement.
 
 Check your version of node: `node --version`. If it's less than `12.13.0`,
@@ -229,14 +229,23 @@ you may need to start a fresh terminal session in order to load **nvm** correctl
 
 3. Install the required version of **node**: while in the project directory, issuing `nvm install` should pick up on the version of node that we use from the `.nvmrc` file, and should give output something like this:
 ```bash
-Found '~/development/marriage-booklet/.nvmrc' with version <12.22.3>
-Downloading and installing node v12.22.3...
-Downloading https://nodejs.org/dist/v12.22.3/node-v12.22.3-linux-x64.tar.xz...
+Found '~/development/marriage-booklet/.nvmrc' with version <12.18.2>
+Downloading and installing node v12.18.2...
+Downloading https://nodejs.org/dist/v12.18.2/node-v12.18.2-linux-x64.tar.xz...
 ################################################################################################# 100,0%
 Computing checksum with sha256sum
 Checksums matched!
-Now using node v12.22.3 (npm v6.14.13)
+Now using node v12.18.2 (npm v6.14.13)
 ```
+
+4. You can optionally use `avm` to automatically switch to the correct version of node upon entering the project's directory: 
+```bash
+$ npm install -g avn avn-nvm avn-n
+$ avn setup
+```
+Make sure you use **npm** and not **yarn** in this case, otherwise you will probably run into a lot of issues!
+
+Exit and restart the terminal, now when you `cd` into the `marriage-booklet` directory, you should automatically switch to the correct version of `node` for the project.
 
 Optional: To fix "unmet peer dependency" warnings,
 
