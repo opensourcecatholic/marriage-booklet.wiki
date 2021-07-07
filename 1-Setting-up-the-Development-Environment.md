@@ -205,8 +205,8 @@ $ command -v nvm
 This should output `nvm` if the installation was successful.
 If instead you see no output, try closing your terminal and opening again.
 Since **nvm** writes to your `~/.bashrc` or `~/.bash_profile` or `~/.profile` 
-so as to load **nvm** on login, you may need to start a fresh terminal session
-in order to load **nvm** correctly.
+so as to load **nvm** when starting a terminal session, 
+you may need to start a fresh terminal session in order to load **nvm** correctly.
 
 > _In my case, I was getting **nvm** as output right away, but not when opening a new terminal._
 > _**nvm** had written to my `~/.bashrc`, which was not however getting picked up for a new terminal session._
