@@ -229,13 +229,13 @@ you may need to start a fresh terminal session in order to load **nvm** correctl
 
 3. Install the required version of **node**: while in the project directory, issuing `nvm install` should pick up on the version of node that we use from the `.nvmrc` file, and should give output something like this:
 ```bash
+Found '~/development/marriage-booklet/.nvmrc' with version <12.22.3>
 Downloading and installing node v12.22.3...
 Downloading https://nodejs.org/dist/v12.22.3/node-v12.22.3-linux-x64.tar.xz...
-######################################################################### 100.0%
+################################################################################################# 100,0%
 Computing checksum with sha256sum
 Checksums matched!
-Now using node v12.22.3 (npm v6.12.0)
-Creating default alias: default -> 12.22.3 (-> v12.22.3)
+Now using node v12.22.3 (npm v6.14.13)
 ```
 
 Optional: To fix "unmet peer dependency" warnings,
