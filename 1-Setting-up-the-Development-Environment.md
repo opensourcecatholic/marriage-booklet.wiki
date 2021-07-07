@@ -185,9 +185,12 @@ seeing that the `tailwindcss@2.1.4` module that we use has this requirement.
 
 Check your version of node: `node --version`. If it's less than `12.13.0`,
 then we recommend to use `nvm` (and optionally `avm`) to manage the version of **node** for the project.
+
 We track the version of **node** required for the project both in the `.nvmrc` file and in the `.node-version` file.
+
 `.nvmrc` can be used by `nvm` to automatically detect the desired version to be installed, when issuing `nvm install`, without having to manually specify the version of node to install.
-`.node-version` can be used by `avm` to switch automatically to the correct version of node as soon as you enter the directory.
+
+`.node-version` can be used by `avm` to switch automatically to the correct version of node as soon as you enter the directory (and optionally install the version of node if not yet installed).
 
 **How to install `nvm`:**
 
