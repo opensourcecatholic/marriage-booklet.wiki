@@ -180,13 +180,14 @@ Database schema version   0
 ### Install NodeJS dependencies
 
 You will also have to install node dependencies with `yarn install` before proceeding,
-in order for webpacker to function correctly. This requires that you have a version of node >= 12.13.0,
+in order for webpacker to function correctly. This requires that you have a version of `node >= 12.13.0`,
 seeing that the `tailwindcss@2.1.4` module that we use has this requirement.
 
 Check your version of node: `node --version`. If it's less than `12.13.0`,
 then we recommend to use `nvm` (and optionally `avm`) to manage the version of **node** for the project.
-We track the version of **node** required for the project in the `.node-version` file,
-which can be used by `avm` to switch automatically to the correct version of node.
+We track the version of **node** required for the project both in the `.nvmrc` file and in the `.node-version` file.
+`.nvmrc` can be used by `nvm` to automatically detect the desired version to be installed, when issuing `nvm install`, without having to manually specify the version of node to install.
+`.node-version` can be used by `avm` to switch automatically to the correct version of node as soon as you enter the directory.
 
 **How to install `nvm`:**
 
@@ -225,6 +226,17 @@ you may need to start a fresh terminal session in order to load **nvm** correctl
 > ```
 > _I wound up using this last solution, and leaving what **nvm** wrote to `~/.bashrc` in `~/.bashrc`._
 > _Now when loading a new terminal session, I am correctly seeing **nvm** as output when issuing `command -v nvm`._
+
+3. Install the required version of **node**: while in the project directory, issuing `nvm install` should pick up on the version of node that we use from the `.nvmrc` file, and should give output something like this:
+```bash
+Downloading and installing node v12.22.3...
+Downloading https://nodejs.org/dist/v12.22.3/node-v12.22.3-linux-x64.tar.xz...
+######################################################################### 100.0%
+Computing checksum with sha256sum
+Checksums matched!
+Now using node v12.22.3 (npm v6.12.0)
+Creating default alias: default -> 12.22.3 (-> v12.22.3)
+```
 
 Optional: To fix "unmet peer dependency" warnings,
 
