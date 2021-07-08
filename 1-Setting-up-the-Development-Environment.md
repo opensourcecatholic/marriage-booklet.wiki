@@ -267,6 +267,12 @@ Now that yarn has installed webpacker, you should compile the `JS` and `CSS` ass
 $ bundle exec rails webpacker:compile
 ```
 
+If you're trying to refresh assets that have been previously compiled:
+```bash
+$ bundle exec rails webpacker:clobber
+$ bundle exec rails webpacker:compile
+```
+
 ### Run the App
 
 After all dependencies are installed with Bundler and Yarn and assets have been compiled, 
