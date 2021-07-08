@@ -49,8 +49,10 @@ $ nano Gemfile
 
 ```bash
 $ bundle
-$ bundle exec rails webpacker:install
+$ bundle exec rails webpacker:install:erb
 ```
+Adding `:erb` onto the end will not only enable `webpack`, but will enable you to sprinkle erb templating into javascript files
+and still let them be picked up by `webpacker`.
 
 We also add some more useful gems:
 ```bash
@@ -67,11 +69,6 @@ $ rails new marriage-booklet --webpack --skip-sprockets
 This creates a rails project, enabling webpack and disabling the traditional rails asset pipeline.
 When the project is generated like this, it is not necessary to run `bin/rails g webpacker:install` afterwards.
 -->
-
-```bash
-$ rails webpacker:install:erb
-```
-This enables you to sprinkle erb templating into javascript files.
 
 ### How the Project scaffolding (views, controllers, routes, models) was created
 Each wedding booklet is referred to as a **project**.
