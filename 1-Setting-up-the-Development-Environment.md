@@ -215,7 +215,7 @@ Basically these are the steps:
 
    > _In my case, I was getting **nvm** as output right away, but not when opening a new terminal._
    > _**nvm** had written to my `~/.bashrc`, which was not however getting picked up for a new terminal session._
-   > _In cases like this you can either copy what **nvm** wrote to `~/.bashrc` and paste it in into `~/.bash_profile`, commenting it out in `~/.bashrc`:_
+   > _In cases like this you can either copy what **nvm** wrote to `~/.bashrc` and paste it into `~/.bash_profile`, commenting it out in `~/.bashrc`:_
    > ```bash
    > export NVM_DIR="$HOME/.nvm"
    > [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
