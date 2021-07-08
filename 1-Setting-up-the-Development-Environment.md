@@ -193,7 +193,7 @@ We track the version of **node** required for the project both in the `.nvmrc` f
 * `.nvmrc` can be used by `nvm` to automatically detect the desired version to be installed, when issuing `nvm install`, without having to manually specify the version of node to install
 * `.node-version` can be used by `avm` to switch automatically to the correct version of node as soon as you enter the directory (and optionally install the version of node if not yet installed)
 
-**How to install `nvm`:**
+**How to install `nvm` (and optionally `avm`):**
 
 You can follow the [instructions in the README](https://github.com/nvm-sh/nvm#installing-and-updating) of the nvm github repo.
 Basically these are the steps:
