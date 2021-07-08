@@ -32,18 +32,34 @@ Since we use bundler, we don't use the `--webpack` option when creating the proj
 Instead we add the `webpacker` gem to the gemfile.
 
 ```bash
+$ rails new marriage-booklet
+$ cd marriage-booklet
+$ gem install bundler
 $ bundle init
 $ nano Gemfile
+```
 
+```diff
 #Gemfile
 ---
-# Transpile app-like JavaScript. Read more: https://github.com/rails/webpacker
-gem 'webpacker', github: 'rails/webpacker', ref: 'b6c2180'
++# Transpile app-like JavaScript. Read more: https://github.com/rails/webpacker
++gem 'webpacker', github: 'rails/webpacker', ref: 'b6c2180'
 ---
+```
 
+```bash
 $ bundle
 $ bundle exec rails webpacker:install
 ```
+
+We also add some more useful gems:
+```bash
+$ bundle add 'inline_svg' --version '1.7.2'
+$ bundle add 'i18n-js'
+$ bundle add 'i18n-tasks' --version '~> 0.9.34' --group "development, test"
+$ bundle
+```
+
 <!--
 ```bash
 $ rails new marriage-booklet --webpack --skip-sprockets
