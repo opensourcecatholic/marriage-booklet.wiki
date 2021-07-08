@@ -7,7 +7,7 @@ then add a tag for it in the view using `javascript_pack_tag` (recommended at th
 for example in `app/views/pages/myview.html.erb` you would put this at the bottom:
 
 ```ruby
-<%= javascript_pack_tag 'myview' %>
+<%= javascript_packs_with_chunks_tag 'myview' %>
 ```
 
 ### How the basic project was created
