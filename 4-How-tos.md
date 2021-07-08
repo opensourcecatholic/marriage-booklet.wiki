@@ -23,7 +23,7 @@ $ rails webpacker:install:erb
 ```
 This enables you to sprinkle erb templating into javascript files.
 
-### How we created the Project scaffolding (views, controllers, routes, models)
+### How the Project scaffolding (views, controllers, routes, models) was created
 Each wedding booklet is referred to as a **project**.
 Each **project** has:
 * a **data model** associated with it
