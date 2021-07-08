@@ -1,3 +1,10 @@
+# Table of Contents
+
+* [How to add javascript for a single view](#how-to-add-javascript-for-a-single-view)
+* [How to add a stylesheet for a specific resource](#how-to-add-a-stylesheet-for-a-specific-resource)
+* [How the basic project was created](#how-the-basic-project-was-created)
+* [How the Project scaffolding was created](#how-the-project-scaffolding-views-controllers-routes-models-was-created)
+
 ### How to add javascript for a single view
 Javascript that is served for the whole application can be found in `app/javascript/packs/application.js`.
 However you might not want all javascript to be served for the whole application,
