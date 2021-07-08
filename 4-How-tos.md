@@ -28,11 +28,29 @@ However, seeing we are using **`webpack`** for our assets, _how do we create a s
 
 ### How the basic project was created
 
+Since we use bundler, we don't use the `--webpack` option when creating the project.
+Instead we add the `webpacker` gem to the gemfile.
+
+```bash
+$ bundle init
+$ nano Gemfile
+
+#Gemfile
+---
+# Transpile app-like JavaScript. Read more: https://github.com/rails/webpacker
+gem 'webpacker', github: 'rails/webpacker', ref: 'b6c2180'
+---
+
+$ bundle
+$ bundle exec rails webpacker:install
+```
+<!--
 ```bash
 $ rails new marriage-booklet --webpack --skip-sprockets
 ```
 This creates a rails project, enabling webpack and disabling the traditional rails asset pipeline.
 When the project is generated like this, it is not necessary to run `bin/rails g webpacker:install` afterwards.
+-->
 
 ```bash
 $ rails webpacker:install:erb
