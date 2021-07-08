@@ -22,11 +22,53 @@ issue a `git pull` to make sure everything is up to date, then checkout your fea
 Now you can run the app again to test your feature: `bundle exec rails server`, and once the server
 is running, open your browser at <http://127.0.0.1:3000>.
 
-## Creating a patch from the source repo
+## Creating a patch
+
+### Directly on the source repo on Github
 If you only need to create a simple patch with a small fix, you can do so by editing any file directly from Github,
 on the project's source repository. When you try to save the changes, you will not be able to commit them directly to the source repo,
 but you will be given the option of committing the changes to a new branch on your fork.
 This is a simple and fast way of creating a patch on your fork, against which you can create a PR.
+
+### On your local fork
+You can easily create a patch branch from your local fork.
+
+If you are intending on creating a patch that is a bugfix,
+if for example it fixes a bug for which there is an issue,
+we suggest you create a branch that starts with `fix/`,
+this will allow the PR that will be made from your branch
+to be tagged automatically as **`bugfix`**.
+
+Similarly, if you're intending on creating a patch that adds a feature,
+for example if it implements an enhancement that was requested in an issue,
+we suggest you create a branch that starts with `feature/`,
+this will allow the PR that will be made from your branch
+to be tagged automatically as **`enhancement`**.
+
+To create your local branch, first make sure your local repo is up to date.
+Easiest way to do this now is:
+1. From the github page for your fork, click on **Fetch upstream** -> **Fetch and merge**.
+2. From the command line, make sure you are on the main branch `git checkout main`, and issue a `git pull`.
+
+Now you can create the new branch, which will branched from `main`:
+```bash
+$ git checkout -b fix/issue-51
+```
+
+This will create the branch and check it out. You are now working inside the `fix/issue-51` branch
+(or whatever you have called it).
+
+Make your changes, and make only the changes that are required for the exact fix or feature in the issue you are addressing.
+Once you have made your changes, add the files to be committed:
+1. You can see a list of the files that have been changed by issuing `git status`
+2. You can add only the changed files which you wish to be committed for this PR one at a time with `git add path/to/changed/file/for/PR`
+3. Add a short but significant commit message that explains what your changes are doing: `git commit -m "move styles to webpack/javascript/stylesheets"`
+4. Push your committed changes to your remote fork: `git push -u origin fix/issue-51`
+5. If you navigate the main project github repo, you should see a message about recent pushes to a branch on your fork,
+   asking if you want to start a Pull Request from this branch. Click on Start a Pull Request.
+6. You can give the Pull Request a title (probably not much different from the commit message for your changes),
+   and you can add some further explanation in the body. If you add the phrase "fixes #51",
+   then issue 51 will be linked to this PR, and if the PR is merged then the issue will be automatically closed.
 
 ## Creating unit tests
 When using the scaffolding generator, basic unit tests for the routes and views are created automatically.
