@@ -10,6 +10,15 @@ for example in `app/views/pages/myview.html.erb` you would put this at the botto
 <%= javascript_packs_with_chunks_tag 'myview' %>
 ```
 
+### How to add a stylesheet for a specific resource
+
+With the traditional rails **asset pipeline**, scaffolding a new resource with a scaffolding generator
+will automatically create a `.css` (or `.scss`) file that applies to that specific resource,
+under `app/assets/stylesheets`. For example, when scaffolding the `projects` resource,
+`app/assets/stylesheets/projects.scss` was created.
+
+However, seeing we are using **`webpack`** for our assets, _how do we create a stylesheet for a specific resource now?_
+
 ### How the basic project was created
 
 ```bash
