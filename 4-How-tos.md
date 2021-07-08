@@ -46,7 +46,9 @@ $ nano Gemfile
 +gem 'webpacker', github: 'rails/webpacker', ref: 'b6c2180'
 ---
 ```
+`Ctrl-O` to save and `Ctrl-X` to exit, if using nano.
 
+Then:
 ```bash
 $ bundle
 $ bundle exec rails webpacker:install:erb
