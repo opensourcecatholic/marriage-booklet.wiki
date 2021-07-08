@@ -10,6 +10,19 @@ for example in `app/views/pages/myview.html.erb` you would put this at the botto
 <%= javascript_pack_tag 'myview' %>
 ```
 
+### How the basic project was created
+
+```bash
+$ rails new marriage-booklet --webpack --skip-sprockets
+```
+This creates a rails project, enabling webpack and disabling the traditional rails asset pipeline.
+When the project is generated like this, it is not necessary to run `bin/rails g webpacker:install` afterwards.
+
+```bash
+$ rails webpacker:install:erb
+```
+This enables you to sprinkle erb templating into javascript files.
+
 ### How we created the Project scaffolding (views, controllers, routes, models)
 Each wedding booklet is referred to as a **project**.
 Each **project** has:
