@@ -212,23 +212,23 @@ Basically these are the steps:
    so as to load **nvm** when starting a terminal session, 
    you may need to start a fresh terminal session in order to load **nvm** correctly.
 
-> _In my case, I was getting **nvm** as output right away, but not when opening a new terminal._
-> _**nvm** had written to my `~/.bashrc`, which was not however getting picked up for a new terminal session._
-> _In cases like this you can either copy what **nvm** wrote to `~/.bashrc` and paste it in into `~/.bash_profile`, commenting it out in `~/.bashrc`:_
-> ```bash
-> export NVM_DIR="$HOME/.nvm"
-> [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-> [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-> ```
-> _Or better yet, the correct fix in situations like this is probably [this one](https://serverfault.com/a/496513/271987). Basically just make sure that `~/.bash_profile` is loading `~/.bashrc`. Copy this into `~/.bash_profile`:_
-> ```bash
-> # include .bashrc if it exists
-> if [ -f "$HOME/.bashrc" ]; then
->     . "$HOME/.bashrc"
-> fi
-> ```
-> _I wound up using this last solution, and leaving what **nvm** wrote to `~/.bashrc` in `~/.bashrc`._
-> _Now when loading a new terminal session, I am correctly seeing **nvm** as output when issuing `command -v nvm`._
+   > _In my case, I was getting **nvm** as output right away, but not when opening a new terminal._
+   > _**nvm** had written to my `~/.bashrc`, which was not however getting picked up for a new terminal session._
+   > _In cases like this you can either copy what **nvm** wrote to `~/.bashrc` and paste it in into `~/.bash_profile`, commenting it out in `~/.bashrc`:_
+   > ```bash
+   > export NVM_DIR="$HOME/.nvm"
+   > [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+   > [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+   > ```
+   > _Or better yet, the correct fix in situations like this is probably [this one](https://serverfault.com/a/496513/271987). Basically just make sure that `~/.bash_profile` is loading `~/.bashrc`. Copy this into `~/.bash_profile`:_
+   > ```bash
+   > # include .bashrc if it exists
+   > if [ -f "$HOME/.bashrc" ]; then
+   >     . "$HOME/.bashrc"
+   > fi
+   > ```
+   > _I wound up using this last solution, and leaving what **nvm** wrote to `~/.bashrc` in `~/.bashrc`._
+   > _Now when loading a new terminal session, I am correctly seeing **nvm** as output when issuing `command -v nvm`._
 
 3. Install the required version of **node**: while in the project directory, issuing `nvm install` should pick up on the version of node that we use from the `.nvmrc` file, and should give output something like this:
    ```bash
@@ -250,14 +250,16 @@ Basically these are the steps:
 
    Exit and restart the terminal, now when you `cd` into the `marriage-booklet` directory, you should automatically switch to the correct version of `node` for the project.
 
-** How to install yarn **
+**How to install yarn**
+
 Of course you also need to have `yarn` installed. You can check if you have **yarn** by issuing `yarn --version`.
 This should give you something like `1.22.5`. If you don't have yarn, installing it is as simple as this:
 ```bash
 $ npm install -g yarn
 ```
 
-** Install node dependencies **
+**Install node dependencies**
+
 The node dependencies, managed by **yarn**, are defined in `package.json` and `yarn.lock`.
 So now that you have all the tools in place, you should install the node dependencies
 from the project directory if you haven't done so yet:
@@ -269,7 +271,7 @@ _Optional: To fix "unmet peer dependency" warnings, issuing `yarn upgrade` might
 _This should update all of the packages to the highest possible version allowed in `package.json`,_
 _while maintaining compatibility between the packages in the dependency tree._
 
-** Refresh node dependencies **
+**Refresh node dependencies**
 
 When `package.json` and/or `yarn.lock' changes adding new dependencies, such as when pulling changes into your local environment from the remote repo in a team setting, be sure to keep your NPM packages up-to-date:
 
