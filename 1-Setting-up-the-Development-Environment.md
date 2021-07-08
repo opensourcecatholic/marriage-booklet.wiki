@@ -198,19 +198,19 @@ You can follow the [instructions in the README](https://github.com/nvm-sh/nvm#in
 Basically these are the steps:
 
 1. Install nvm
-```bash
-$ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.38.0/install.sh | bash
-```
+   ```bash
+   $ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.38.0/install.sh | bash
+   ```
 
 2. Check if the installation is successful
-```bash
-$ command -v nvm
-```
-This should output `nvm` if the installation was successful.
-If instead you see no output, try closing your terminal and opening again.
-Since **nvm** writes to your `~/.bashrc` or `~/.bash_profile` or `~/.profile` 
-so as to load **nvm** when starting a terminal session, 
-you may need to start a fresh terminal session in order to load **nvm** correctly.
+   ```bash
+   $ command -v nvm
+   ```
+   This should output `nvm` if the installation was successful.
+   If instead you see no output, try closing your terminal and opening again.
+   Since **nvm** writes to your `~/.bashrc` or `~/.bash_profile` or `~/.profile` 
+   so as to load **nvm** when starting a terminal session, 
+   you may need to start a fresh terminal session in order to load **nvm** correctly.
 
 > _In my case, I was getting **nvm** as output right away, but not when opening a new terminal._
 > _**nvm** had written to my `~/.bashrc`, which was not however getting picked up for a new terminal session._
@@ -231,31 +231,47 @@ you may need to start a fresh terminal session in order to load **nvm** correctl
 > _Now when loading a new terminal session, I am correctly seeing **nvm** as output when issuing `command -v nvm`._
 
 3. Install the required version of **node**: while in the project directory, issuing `nvm install` should pick up on the version of node that we use from the `.nvmrc` file, and should give output something like this:
-```bash
-Found '~/development/marriage-booklet/.nvmrc' with version <12.18.2>
-Downloading and installing node v12.18.2...
-Downloading https://nodejs.org/dist/v12.18.2/node-v12.18.2-linux-x64.tar.xz...
-################################################################################################# 100,0%
-Computing checksum with sha256sum
-Checksums matched!
-Now using node v12.18.2 (npm v6.14.13)
-```
+   ```bash
+   Found '~/development/marriage-booklet/.nvmrc' with version <12.22.3>
+   Downloading and installing node v12.22.3...
+   Downloading https://nodejs.org/dist/v12.22.3/node-v12.22.3-linux-x64.tar.xz...
+   ################################################################################################# 100,0%
+   Computing checksum with sha256sum
+   Checksums matched!
+   Now using node v12.22.3 (npm v6.14.13)
+   ```
 
 4. You can optionally use `avm` to automatically switch to the correct version of node upon entering the project's directory: 
+   ```bash
+   $ npm install -g avn avn-nvm avn-n
+   $ avn setup
+   ```
+   Make sure you use **npm** and not **yarn** in this case, otherwise you will probably run into a lot of issues!
+
+   Exit and restart the terminal, now when you `cd` into the `marriage-booklet` directory, you should automatically switch to the correct version of `node` for the project.
+
+** How to install yarn **
+Of course you also need to have `yarn` installed. You can check if you have **yarn** by issuing `yarn --version`.
+This should give you something like `1.22.5`. If you don't have yarn, installing it is as simple as this:
 ```bash
-$ npm install -g avn avn-nvm avn-n
-$ avn setup
+$ npm install -g yarn
 ```
-Make sure you use **npm** and not **yarn** in this case, otherwise you will probably run into a lot of issues!
 
-Exit and restart the terminal, now when you `cd` into the `marriage-booklet` directory, you should automatically switch to the correct version of `node` for the project.
-
-Optional: To fix "unmet peer dependency" warnings,
-
+** Install node dependencies **
+The node dependencies, managed by **yarn**, are defined in `package.json` and `yarn.lock`.
+So now that you have all the tools in place, you should install the node dependencies
+from the project directory if you haven't done so yet:
 ```bash
-$ yarn upgrade
+$ yarn install
 ```
-When package.json and/or yarn.lock changes, such as when pulling down changes to your local environment in a team setting, be sure to keep your NPM packages up-to-date:
+
+_Optional: To fix "unmet peer dependency" warnings, issuing `yarn upgrade` might help to fix._
+_This should update all of the packages to the highest possible version allowed in `package.json`,_
+_while maintaining compatibility between the packages in the dependency tree._
+
+** Refresh node dependencies **
+
+When `package.json` and/or `yarn.lock' changes adding new dependencies, such as when pulling changes into your local environment from the remote repo in a team setting, be sure to keep your NPM packages up-to-date:
 
 ```bash
 $ yarn install
