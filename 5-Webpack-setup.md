@@ -14,8 +14,10 @@ This page can be updated (or archived and a new page created) as things evolve i
 
 ### Blog posts
 * May 16 2018 : https://medium.com/rubyinside/hot-module-reloading-with-webpacker-b663643a60b1
+* June 19 2018 : https://medium.com/@jeffrey.allen.lewis/development-servers-compared-webpack-dev-server-vs-webpack-serve-no-its-not-missing-an-r-745fc5f78c0a
 * May 19 2020 : https://mariochavez.io/desarrollo/2020/05/19/from-the-asset-pipeline-to-webpack/
 * June 17 2021 : https://dev.to/davidteren/getting-started-with-rails-6-1-tailwindcss-jit-webpacker-postcss-8-25g7
+
 
 ### Issues from the source repos and Stackoverflow
 * webpacker support for webpack v4 : https://github.com/rails/webpacker/issues/1295#issuecomment-846858970
@@ -40,6 +42,8 @@ Based on the information from the above literature, we can come to these conclus
    * In that case, latest possible version of webpack that we can use is `webpack 4.46.0` released [Jan 11 2021](https://github.com/webpack/webpack/releases?after=v5.20.2)
    * Latest possible version of `webpack-cli` is `4.7.2` (^4.2.0 in package.json results in 4.7.2 in yarn.lock)
    * Latest possible version of `webpack-dev-server` is `3.11..2`
+
+2. Should `webpack-dev-server` be switched out with `webpack-serve`? See @jeffrey.allen.lewis's blogpost on medium.com from June 2018
 
 **`package.json`**:
 
