@@ -30,3 +30,10 @@ This page can be updated (or archived and a new page created) as things evolve i
 
 Based on the information from the above literature, we can come to these conclusions for our setup:
 
+**`yarn.lock`**: (see https://github.com/rails/webpacker/issues/1295#issuecomment-846858970)
+
+```bash
+webpack "^4.44.1"
+webpack-cli "^4.0.0"
+webpack-dev-server@^3.11.0:
+```
