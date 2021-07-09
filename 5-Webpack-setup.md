@@ -36,7 +36,7 @@ Based on the information from the above literature, we can come to these conclus
 
 1. `webpacker v5` is not compatible with `webpack v5`
    * Compatibility with `webpack v5` is being introduced in `webpacker v6` which is not yet stable.
-   * Probably best to stick for now with the latest stable version of `webpacker v5.4.0`
+   * Probably best to stick for now with the latest stable version of `webpacker v5.4.0` (and this is what [David Teren did too](https://dev.to/davidteren/getting-started-with-rails-6-1-tailwindcss-jit-webpacker-postcss-8-25g7))
    * In that case, latest possible version of webpack that we can use is `webpack 4.46.0` released [Jan 11 2021](https://github.com/webpack/webpack/releases?after=v5.20.2)
    * Latest possible version of `webpack-cli` is `4.7.2` (^4.2.0 in package.json results in 4.7.2 in yarn.lock)
    * Latest possible version of `webpack-dev-server` is `3.11..2`
