@@ -37,7 +37,7 @@ Based on the information from the above literature, we can come to these conclus
 ```bash
 webpack "^4.46.0"
 webpack-cli "^4.0.0"
-webpack-dev-server@^3.11.0:
+webpack-dev-server@^3.11.2:
 ```
 
 **Patch webpacker**: https://github.com/rails/webpacker/issues/1295#issuecomment-756027589
