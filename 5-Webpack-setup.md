@@ -1,0 +1,32 @@
+Seeing it's a kind of a tricky setup to handle, here are some notes on how webpack is setup and why, for current and future reference.
+
+This page can be updated (or archived and a new page created) as things evolve in the webpack / node ecosystem.
+
+# Current state as of July 2021
+
+## Useful literature
+
+### Sources
+* https://github.com/rails/webpacker#readme -> current stable version of gem = [v5.4.0](https://rubygems.org/gems/webpacker)
+* https://github.com/webpack/webpack#readme -> current stable version on NPM = [v5.44.0](https://npmjs.com/package/webpack)
+* https://www.npmjs.com/package/webpack-dev-server -> current stable version on NPM v3.11.2
+* https://www.npmjs.com/package/webpack-cli -> current stable version on NPM v4.7.2
+
+### Blog posts
+* https://dev.to/davidteren/getting-started-with-rails-6-1-tailwindcss-jit-webpacker-postcss-8-25g7
+* https://medium.com/rubyinside/hot-module-reloading-with-webpacker-b663643a60b1
+* https://mariochavez.io/desarrollo/2020/05/19/from-the-asset-pipeline-to-webpack/
+
+
+### Issues and PR's in the repo
+* Add Tailwind CSS ([PR #16](https://github.com/opensourcecatholic/marriage-booklet/pull/16))
+* enable hot module reloading ([Issue #21](https://github.com/opensourcecatholic/marriage-booklet/issues/21))
+* enable hot module reloading ([PR #18](https://github.com/opensourcecatholic/marriage-booklet/pull/58))
+* where and how to serve or include stylesheets with webpacker [PR #50](https://github.com/opensourcecatholic/marriage-booklet/pull/50)
+* move app/assets/stylesheets to app/javascript/stylesheets ([PR #52](https://github.com/opensourcecatholic/marriage-booklet/pull/52))
+* `assets pipeline` vs `webpack` ([Issue #57](https://github.com/opensourcecatholic/marriage-booklet/issues/57))
+
+## Versions and configurations
+
+Based on the information from the above literature, we can come to these conclusions for our setup:
+
