@@ -20,6 +20,7 @@ This page can be updated (or archived and a new page created) as things evolve i
 ### Issues from the source repos and Stackoverflow
 * webpacker support for webpack v4 : https://github.com/rails/webpacker/issues/1295#issuecomment-846858970
 * Error "The command moved into a separate package: @webpack-cli/serve" : https://stackoverflow.com/a/64947711/394921
+* Webpacker 6.x - Compatibility with Webpack 5 : https://github.com/rails/webpacker/issues/2757
 
 ### Issues and PR's in the repo
 * Add Tailwind CSS ([PR #16](https://github.com/opensourcecatholic/marriage-booklet/pull/16))
