@@ -43,7 +43,7 @@ Based on the information from the above literature, we can come to these conclus
    * Latest possible version of `webpack-cli` is `4.7.2` (^4.2.0 in package.json results in 4.7.2 in yarn.lock)
    * Latest possible version of `webpack-dev-server` is `3.11..2`
 
-2. Should `webpack-dev-server` be switched out with `webpack-serve`? See @jeffrey.allen.lewis's blogpost on medium.com from June 2018
+2. Should `webpack-dev-server` be switched out with `webpack-serve`? See @jeffrey.allen.lewis's blogpost on medium.com from June 2018, and see [webpacker PR #2783](https://github.com/rails/webpacker/pull/2783)
 
 **`package.json`**:
 
