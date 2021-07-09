@@ -33,32 +33,46 @@ In order to be able to access the Rails I18n API from javascript, I added the `i
 
 I also ran `yarn add i18n-js`.
 
-However, since we use webpacker, in order to succeed in importing `i18n-js`, we have to route it through an `index.js.erb` file, which means that we have to enable `erb` files on webpacker. (Got the idea from [this gist](https://gist.github.com/bazzel/ecdff4718962e57c2d5569cf01d332fe) seeing it wasn't working when just following the instructions in the [README for the source code of the gem](https://github.com/fnando/i18n-js).)
+I generated the basic configuration file with `bundle exec rails generate i18n:js:config`. This creates `config/i18n-js.yml`, though it's pretty empty, it just has some comments to give you somewhat of an idea.
 
-So I also ran `bundle exec rails webpacker:install:erb`.
+I added this to the `config/i18n-js.yml`:
 
-Then I created `app\javascript\i18n-js\index.js.erb` with these contents:
-
-```ruby
-import I18n from "i18n-js"
-/* rails-erb-loader-dependencies ./../config/locales/*/
-I18n.translations = <%= I18n::JS.filtered_translations.to_json %>;
-export default I18n
+```yml
+translations:
+  - file: "app/packs/src/translations.js"
+export_i18n_js: false
 ```
 
-Then in `app/javascript/packs/application.js` I added this line:
+This will prevent an `i18n.js` file from being unnecessarily created at `public/javascript/`. We don't need that, because webpack will take care of serving all of our javascript.
 
-```javascript
-import I18n from 'i18n-js/index.js.erb'
-console.log(I18n.t('hello'));
+Then I enabled the middleware in 'config/application.rb`:
+
+```diff
+config.i18n.default_locale = :en
++ config.middleware.use I18n::JS::Middleware
 ```
 
-And now I see in the console:
-```console
-[missing "en.hello" translation]  application.js 5
+Then I ran `bundle exec rails i18n:js:export`, which activates the middleware and generates the `translation.js` file at `app/packs/src/` as we instructed it in the `config/i18n-js.yml` file.
+
+Then in `app/javascript/packs/application.js` I added:
+
+```diff
+import "@fortawesome/fontawesome-free/css/all"
+import 'jquery-ujs'
++ import I18n from 'i18n-js'
++ window.I18n = I18n
 ```
 
-Which means it is working.
+And in `app/views/layout/application.html.erb` I added:
+```diff
+    <%= yield %>
++   <script>
++     I18n.translations = <%== I18n::JS.filtered_translations.to_json %>;
++   </script>
+```
+
+Now the `I18n` object is available in a browser console, and `I18n.translations` is correctly loaded with the translation strings.
+
 
 |      «            GO BACK TO THE PREVIOUS SECTION           |           CONTINUE TO THE NEXT SECTION           »      |
 |:-------------------------------------|--------------------------------:|
