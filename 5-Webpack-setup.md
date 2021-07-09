@@ -11,6 +11,9 @@ This page can be updated (or archived and a new page created) as things evolve i
 * https://github.com/webpack/webpack#readme -> current stable version on NPM = [v5.44.0](https://npmjs.com/package/webpack)
 * https://www.npmjs.com/package/webpack-dev-server -> current stable version on NPM v3.11.2
 * https://www.npmjs.com/package/webpack-cli -> current stable version on NPM v4.7.2
+* https://www.npmjs.com/package/webpack-plugin-serve -> current stable version on NPM v1.4.1
+* https://www.npmjs.com/package/webpack-serve -> current stable version on NPM v4.0.0
+* https://www.npmjs.com/package/webpack-nano -> current stable version on NPM v1.1.1
 
 ### Blog posts
 * May 16 2018 : https://medium.com/rubyinside/hot-module-reloading-with-webpacker-b663643a60b1
