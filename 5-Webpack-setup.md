@@ -13,9 +13,9 @@ This page can be updated (or archived and a new page created) as things evolve i
 * https://www.npmjs.com/package/webpack-cli -> current stable version on NPM v4.7.2
 
 ### Blog posts
-* https://medium.com/rubyinside/hot-module-reloading-with-webpacker-b663643a60b1 (latest update May 16 2018)
-* https://mariochavez.io/desarrollo/2020/05/19/from-the-asset-pipeline-to-webpack/ (latest update May 19 2020)
-* https://dev.to/davidteren/getting-started-with-rails-6-1-tailwindcss-jit-webpacker-postcss-8-25g7 (latest update June 17 2021)
+* May 16 2018 : https://medium.com/rubyinside/hot-module-reloading-with-webpacker-b663643a60b1
+* May 19 2020 : https://mariochavez.io/desarrollo/2020/05/19/from-the-asset-pipeline-to-webpack/
+* June 17 2021 : https://dev.to/davidteren/getting-started-with-rails-6-1-tailwindcss-jit-webpacker-postcss-8-25g7
 
 ### Issues from the source repos and Stackoverflow
 * webpacker support for webpack v4 : https://github.com/rails/webpacker/issues/1295#issuecomment-846858970
