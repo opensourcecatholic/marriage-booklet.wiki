@@ -17,6 +17,8 @@ This page can be updated (or archived and a new page created) as things evolve i
 * https://medium.com/rubyinside/hot-module-reloading-with-webpacker-b663643a60b1
 * https://mariochavez.io/desarrollo/2020/05/19/from-the-asset-pipeline-to-webpack/
 
+### Issues from the source repos
+* webpacker support for webpack v4 : https://github.com/rails/webpacker/issues/1295#issuecomment-846858970
 
 ### Issues and PR's in the repo
 * Add Tailwind CSS ([PR #16](https://github.com/opensourcecatholic/marriage-booklet/pull/16))
@@ -30,10 +32,10 @@ This page can be updated (or archived and a new page created) as things evolve i
 
 Based on the information from the above literature, we can come to these conclusions for our setup:
 
-**`yarn.lock`**: (see https://github.com/rails/webpacker/issues/1295#issuecomment-846858970)
+**`package.json`**:
 
 ```bash
-webpack "^4.44.1"
+webpack "^4.46.0"
 webpack-cli "^4.0.0"
 webpack-dev-server@^3.11.0:
 ```
