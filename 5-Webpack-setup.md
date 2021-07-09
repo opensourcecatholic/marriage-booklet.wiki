@@ -19,6 +19,7 @@ This page can be updated (or archived and a new page created) as things evolve i
 * May 16 2018 : https://medium.com/rubyinside/hot-module-reloading-with-webpacker-b663643a60b1
 * June 19 2018 : https://medium.com/@jeffrey.allen.lewis/development-servers-compared-webpack-dev-server-vs-webpack-serve-no-its-not-missing-an-r-745fc5f78c0a
 * May 19 2020 : https://mariochavez.io/desarrollo/2020/05/19/from-the-asset-pipeline-to-webpack/
+* July 9 2020: https://andre.arko.net/2020/07/09/rails-6-with-webpack-in-appassets-and-no-sprockets/
 * June 17 2021 : https://dev.to/davidteren/getting-started-with-rails-6-1-tailwindcss-jit-webpacker-postcss-8-25g7
 
 
