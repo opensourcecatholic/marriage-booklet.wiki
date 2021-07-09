@@ -6,7 +6,7 @@ Any user-facing string should be wrapped in an `I18n.t` function:
 ```
 
 When new keys have been created in an `.html.erb` file or similar, 
-you can either add them manually to the locale files one by one:
+you could go into each translation file and add them manually:
 ```
 config/locales/en.yml
 config/locales/it.yml
@@ -14,7 +14,7 @@ config/locales/es.yml
 ...
 ```
 
-Or, to make life easier, you can use the *i18n-tasks* gem which has been added to the project.
+But we can do better. To make life easier, you can use the *i18n-tasks* gem which has been added to the project.
 
 If for example you run `bundle exec i18n-tasks missing`, you should get a list of the new keys you defined in the `.html.erb` file,
 but that have not yet been added to the *config/locales/* files.
