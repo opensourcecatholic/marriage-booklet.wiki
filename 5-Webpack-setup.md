@@ -34,11 +34,18 @@ This page can be updated (or archived and a new page created) as things evolve i
 
 Based on the information from the above literature, we can come to these conclusions for our setup:
 
+1. `webpacker v5` is not compatible with `webpack v5`
+   * Compatibility with `webpack v5` is being introduced in `webpacker v6` which is not yet stable.
+   * Probably best to stick for now with the latest stable version of `webpacker v5.4.0`
+   * In that case, latest possible version of webpack that we can use is `webpack 4.46.0` released [Jan 11 2021](https://github.com/webpack/webpack/releases?after=v5.20.2)
+   * Latest possible version of `webpack-cli` is `4.7.2` (^4.2.0 in package.json results in 4.7.2 in yarn.lock)
+   * Latest possible version of `webpack-dev-server` is `3.11..2`
+
 **`package.json`**:
 
 ```bash
 webpack "^4.46.0"
-webpack-cli "^4.0.0"
+webpack-cli "^4.7.2"
 webpack-dev-server@^3.11.2:
 ```
 
