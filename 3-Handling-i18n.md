@@ -27,7 +27,7 @@ This **Weblate** based translation server will automatically pick up any changes
 
 **HINT**: we have added a binstub for i18n-tasks using `bundle binstubs i18n-tasks` and checked it into the repo. So now you don't have to run `bundle exec i18n-tasks _task_` each time, you can simply run `i18n-tasks _task_`.
 
-**IMPORTANT**  Every time translations are completed and pulled in from the weblate server, it's probably a good idea to update the `app/packs/src/translation.js` file used by `i18n-js` by issuing `bundle exec rails i18n:js:export`.
+**IMPORTANT**  Every time translations are completed and pulled in from the weblate server, it's probably a good idea to update the `app/packs/src/translation.js` file used by `i18n-js` by issuing `bundle exec rails i18n:js:export`. Don't forget to add commit and push. (You might want to do this on a feature branch!)
 
 --------
 
