@@ -37,3 +37,5 @@ webpack "^4.44.1"
 webpack-cli "^4.0.0"
 webpack-dev-server@^3.11.0:
 ```
+
+**Patch webpacker**: https://github.com/rails/webpacker/issues/1295#issuecomment-756027589
