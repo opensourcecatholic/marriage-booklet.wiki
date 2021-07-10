@@ -124,3 +124,16 @@ However, after still running into some problems, I decided to try going beyond D
    * after moving all `js` and `css` and `scss` to the new webpack packs directory tree, I completely remove `app/assets`
 
 4. Since anything in the `app/packs/entrypoints` directory will be considered it's own entrypoint, I wound up removing the `import 'application.scss'` from `application.js`, since `application.scss` will be it's own entrypoint, and `css` will be compiled in it's own tree compared to the `js` entrypoints.
+
+## Current problems to resolve
+
+As is atm, running `bin/webpack-dev-server` successfully starts the **devServer** on port 3035
+
+Running `bundle exec rails server` in other terminal window successfully loads the application at **localhost:3000**, and assets are viewed correctly. Every time a page is accessed, you can see the asset compilation successful in the **devServer** terminal window.
+
+However there are a few problems:
+
+1. Running `bundle exec rails webpacker:compile` results in multiple errors like this: `ERROR in Conflict: Multiple assets emit different content to the same filename js/.br`. Seeing the `.br` extension in all these errors tells me that **brotli compression** is somehow involved in this. 
+   * does it have to do with `application.scss` and `application.js` having the same name? Perhaps we need to implement a loader to account for this, see for example the webpack page about [webpack page about advanced / multiple entrypoint setups](https://webpack.js.org/guides/entry-advanced/).
+   * [This issue](https://github.com/webpack-contrib/compression-webpack-plugin/issues/245) might not be the same problem but could give a little bit of insight into the situation, for example using the directive `deleteOriginalAssets`. Do we need to implement this directive for production / testing?
+   * [This issue with pretty much the same error](https://github.com/webpack/webpack/issues/12463) also shows using a loader such as `mini-css-extract-plugin`, perhaps we need to implement this?
