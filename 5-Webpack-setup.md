@@ -7,7 +7,8 @@ This page can be updated (or archived and a new page created) as things evolve i
 * [Useful literature](#useful-literature)
 * [Versions and configurations](#versions-and-configurations)
 * [Actual setup](#actual-setup)
-* [Current problems to resolve](#current-problems-to-resolve)
+* [Current problems to solve](#current-problems-to-solve)
+* [Attempts to solve problem 1](#attempts-to-solve-problem-1)
 
 ## Useful literature
 
@@ -130,7 +131,7 @@ However, after still running into some problems, I decided to try going beyond D
 
 4. Since anything in the `app/packs/entrypoints` directory will be considered it's own entrypoint, I wound up removing the `import 'application.scss'` from `application.js`, since `application.scss` will be it's own entrypoint, and `css` will be compiled in it's own tree compared to the `js` entrypoints.
 
-## Current problems to resolve
+## Current problems to solve
 
 As is atm, running `bin/webpack-dev-server` successfully starts the **devServer** on port 3035
 
@@ -167,7 +168,7 @@ webpackJsonpCallback @ jsonp chunk loading:522
 (anonymous) @ startup:1
 ```
 
-## Attempts to solve error 1
+## Attempts to solve problem 1
 
 * Following the instructions on the webpack page about [advanced / multiple entrypoint setups](https://webpack.js.org/guides/entry-advanced/) does not fix the problem, it kind of adds to it. I wound up getting this error in **devServer**:
   ```
