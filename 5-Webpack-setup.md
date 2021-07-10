@@ -148,6 +148,8 @@ However there are a few problems:
      :x: _see [Attempts to solve problem 1](#attempts-to-solve-problem-1) below_
    * [This issue](https://github.com/webpack-contrib/compression-webpack-plugin/issues/245) might not be the same problem but could give a little bit of insight into the situation, for example using the directive `deleteOriginalAssets`. Do we need to implement this directive for production / testing?
    * [This issue with pretty much the same error](https://github.com/webpack/webpack/issues/12463) also shows using a loader such as `mini-css-extract-plugin`, perhaps we need to implement this?
+     
+     :x: _I don't think this is the case actually, see [Attempts to solve problem 1](#attempts-to-solve-problem-1) below_
 
 #### 2. Uncaught TypeError: __webpack_require__.r is not a function
    When accessing the home page, there are no console errors. However, when clicking on "Get Started" which takes us to `projects/new`, we get this console error:
