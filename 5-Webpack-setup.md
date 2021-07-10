@@ -142,3 +142,27 @@ However there are a few problems:
    * does it have to do with `application.scss` and `application.js` having the same name? Perhaps we need to implement a loader to account for this, see for example the webpack page about [webpack page about advanced / multiple entrypoint setups](https://webpack.js.org/guides/entry-advanced/).
    * [This issue](https://github.com/webpack-contrib/compression-webpack-plugin/issues/245) might not be the same problem but could give a little bit of insight into the situation, for example using the directive `deleteOriginalAssets`. Do we need to implement this directive for production / testing?
    * [This issue with pretty much the same error](https://github.com/webpack/webpack/issues/12463) also shows using a loader such as `mini-css-extract-plugin`, perhaps we need to implement this?
+2. When accessing the home page, there are no console errors. However, when clicking on "Get Started" which takes us to `projects/new`, we get this console error:
+```console
+Uncaught TypeError: __webpack_require__.r is not a function
+    at Object../app/packs/entrypoints/application.js (application-58b85550e45f37423b6c.js:67)
+    at __webpack_require__ (bootstrap:24)
+    at __webpack_exec__ (application-58b85550e45f37423b6c.js:110)
+    at application-58b85550e45f37423b6c.js:111
+    at Function.__webpack_require__.O (chunk loaded:25)
+    at application-58b85550e45f37423b6c.js:112
+    at webpackJsonpCallback (jsonp chunk loading:522)
+    at Array.forEach (<anonymous>)
+    at jsonp chunk loading:535
+    at jsonp chunk loading:536
+./app/packs/entrypoints/application.js @ application-58b85550e45f37423b6c.js:67
+__webpack_require__ @ bootstrap:24
+__webpack_exec__ @ application-58b85550e45f37423b6c.js:110
+(anonymous) @ application-58b85550e45f37423b6c.js:111
+__webpack_require__.O @ chunk loaded:25
+(anonymous) @ application-58b85550e45f37423b6c.js:112
+webpackJsonpCallback @ jsonp chunk loading:522
+(anonymous) @ jsonp chunk loading:535
+(anonymous) @ jsonp chunk loading:536
+(anonymous) @ startup:1
+```
