@@ -55,7 +55,7 @@ Based on the information from the above literature, we could come to these concl
 However, after still running into some problems, I decided to try going beyond David Teren's blog, and checking out Webpacker v6:
 
 1. Add to the Gemfile `gem 'webpacker', github: 'rails/webpacker', ref: '863e07b'` (which is the [ref that corresponds to v6.0.0.beta.7](https://github.com/rails/webpacker/tree/v6.0.0.beta.7))
-2. `bundle exec rails webpacker:install` . This will create the following directory tree, as per the latest Webpacker README:
+2. `bundle exec rails webpacker:install` . This will create the following directory tree, as per the latest [Webpacker README](https://github.com/rails/webpacker#usage):
    
    ```
    app/packs:
