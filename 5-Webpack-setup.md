@@ -121,5 +121,6 @@ However, after still running into some problems, I decided to try going beyond D
    * commenting out `require "sprockets/railtie"` in `config/application.rb`
    * commenting out any and all references to `config.assets` in `config/environments/development.rb` and `config/environments/production.rb`
    * completely removing `config/initializers/assets.rb`
-   
+   * after moving all `js` and `css` and `scss` to the new webpack packs directory tree, I completely remove `app/assets`
 
+4. Since anything in the `app/packs/entrypoints` directory will be considered it's own entrypoint, I wound up removing the `import 'application.scss'` from `application.js`, since `application.scss` will be it's own entrypoint, and `css` will be compiled in it's own tree compared to the `js` entrypoints.
