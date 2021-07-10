@@ -131,6 +131,8 @@ However, after still running into some problems, I decided to try going beyond D
 
 4. Since anything in the `app/packs/entrypoints` directory will be considered it's own entrypoint, I wound up removing the `import 'application.scss'` from `application.js`, since `application.scss` will be it's own entrypoint, and `css` will be compiled in it's own tree compared to the `js` entrypoints.
 
+5. If there were any `javascript_packs_with_chunks_tag` helpers, these had to be changed back to `javascript_pack_tag`, and same for **stylesheet** helpers, because with Webpacker v6 + Webpack v5 the `with_chunks` was removed and is handled automatically for what I can gather.
+
 ## Current problems to solve
 
 As is atm, running `bin/webpack-dev-server` successfully starts the **devServer** on port 3035
