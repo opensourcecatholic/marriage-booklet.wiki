@@ -143,7 +143,7 @@ However there are a few problems:
 
 #### 1. ERROR in Conflict: Multiple assets emit different content to the same filename js/.br
    Running `bundle exec rails webpacker:compile` results in multiple such errors like this. Seeing the `.br` extension in all these errors tells me that **brotli compression** is somehow involved in this. 
-   * does it have to do with `application.scss` and `application.js` having the same name? Perhaps we need to implement a loader to account for this, see for example the webpack page about [webpack page about advanced / multiple entrypoint setups](https://webpack.js.org/guides/entry-advanced/).
+   * does it have to do with `application.scss` and `application.js` having the same name? Perhaps we need to implement a loader to account for this, see for example the webpack page about [webpack page about advanced / multiple entrypoint setups](https://webpack.js.org/guides/entry-advanced/). :x: _see [Attempts to solve problem 1](#attempts-to-solve-problem-1) below_
    * [This issue](https://github.com/webpack-contrib/compression-webpack-plugin/issues/245) might not be the same problem but could give a little bit of insight into the situation, for example using the directive `deleteOriginalAssets`. Do we need to implement this directive for production / testing?
    * [This issue with pretty much the same error](https://github.com/webpack/webpack/issues/12463) also shows using a loader such as `mini-css-extract-plugin`, perhaps we need to implement this?
 
