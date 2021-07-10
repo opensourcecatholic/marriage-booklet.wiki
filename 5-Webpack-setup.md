@@ -189,7 +189,14 @@ However there are a few problems:
    ```html
    <svg><!-- SVG file not found: 'cover.svg' --></svg>
    ```
-   (Or `SVG file not found: 'images/cover.svg'`, `SVG file not found: 'media/images/cover.svg'`, etc. when trying these different paths)
+   _(Or `SVG file not found: 'images/cover.svg'`, `SVG file not found: 'media/images/cover.svg'`, etc. when trying these different paths)_
+   
+   Trying to use `image_pack_tag` is no different:
+   ```rails
+   <img src="<%= asset_pack_path 'images/cover.svg' %>" class="mx-auto" style="max-height: 90vh; filter: drop-shadow( 4px 2px 3px rgba(0, 0, 0, 0.3));" />
+   ```
+   Results in a fatal error being generated `Webpacker::Manifest::MissingEntryError in Pages#home`
+   > `Webpacker can't find images/cover.svg in /home/johnrdorazio/development/marriage-booklet/public/packs/manifest.json.`
 
 ## Attempts to solve problem 1
 
