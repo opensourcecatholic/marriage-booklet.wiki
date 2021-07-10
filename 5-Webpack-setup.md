@@ -4,6 +4,11 @@ This page can be updated (or archived and a new page created) as things evolve i
 
 # Current state as of July 2021
 
+* [Useful literature](#useful-literature)
+* [Versions and configurations](#versions-and-configurations)
+* [Actual setup](#actual-setup)
+* [Current problems to resolve](#current-problems-to-resolve)
+
 ## Useful literature
 
 ### Sources
