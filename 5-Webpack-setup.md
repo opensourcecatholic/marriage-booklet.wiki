@@ -116,6 +116,10 @@ However, after still running into some problems, I decided to try going beyond D
    
    At one point I had manually patched webpacker so that it would be compatible with the newer `webpack-serve` instead of the older `webpack-dev-server`, you can find the patch here: https://github.com/rails/webpacker/pull/2783/files (is this still required for webpacker v6.0.0.beta.7, or has it already been merged? I would say, it's no longer necessary and it's already in the lastest versions, because the patch was merged to `main` on November 19 2020 whereas `v6.0.0.beta.7` was tagged and released on April 22 2021). I got the original idea to apply this patch after getting the error `The CLI moved into a separate package: webpack-cli. Please install 'webpack-cli' in addition to webpack itself to use the CLI`. Searching for an answer brought me to [Webpacker Issue #1295](https://github.com/rails/webpacker/issues/1295#issuecomment-756027589) which offered the patch as a solution.
    
-   
+3. In order to get assets to compile correctly, without errors, I had to disable sprockets completely. So I had to remove anything that might have invoked sprockets in any way. After trial and error and reading blog posts and repo issues and stackoverflow posts, I wound up:
+   * removing `sass-rails` from the Gemfile
+   * commenting out `require "sprockets/railtie"` in `config/application.rb`
+   * commenting out any and all references to `config.assets` in `config/environments/development.rb` and `config/environments/production.rb`
+   * completely removing `config/initializers/assets.rb`
    
 
