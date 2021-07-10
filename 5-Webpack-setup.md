@@ -166,3 +166,14 @@ webpackJsonpCallback @ jsonp chunk loading:522
 (anonymous) @ jsonp chunk loading:536
 (anonymous) @ startup:1
 ```
+
+## Attempts to solve error 1
+
+* Following the instructions on the webpack page about [advanced / multiple entrypoint setups](https://webpack.js.org/guides/entry-advanced/) does not fix the problem, it kind of adds to it. I wound up getting this error in **devServer**:
+  ```
+  ERROR in ./app/packs/entrypoints/application.scss
+  Module build failed (from ./node_modules/mini-css-extract-plugin/dist/loader.js):
+  ModuleBuildError: Module build failed (from ./node_modules/sass-loader/dist/cjs.js):
+  SassError: expected "{".
+  ```
+  And from [this issue](https://github.com/webpack-contrib/sass-loader/issues/867#issuecomment-791556705) I find that webpacker should be already handling the `.css|.scss` loading, so by adding the configuration to `base.js` you're simply duplicating and creating problems.
