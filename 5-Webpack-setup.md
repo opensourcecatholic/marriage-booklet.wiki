@@ -139,35 +139,39 @@ Running `bundle exec rails server` in other terminal window successfully loads t
 
 However there are a few problems:
 
-1. Running `bundle exec rails webpacker:compile` results in multiple errors like this: `ERROR in Conflict: Multiple assets emit different content to the same filename js/.br`. Seeing the `.br` extension in all these errors tells me that **brotli compression** is somehow involved in this. 
+#### 1. ERROR in Conflict: Multiple assets emit different content to the same filename js/.br
+   Running `bundle exec rails webpacker:compile` results in multiple such errors like this. Seeing the `.br` extension in all these errors tells me that **brotli compression** is somehow involved in this. 
    * does it have to do with `application.scss` and `application.js` having the same name? Perhaps we need to implement a loader to account for this, see for example the webpack page about [webpack page about advanced / multiple entrypoint setups](https://webpack.js.org/guides/entry-advanced/).
    * [This issue](https://github.com/webpack-contrib/compression-webpack-plugin/issues/245) might not be the same problem but could give a little bit of insight into the situation, for example using the directive `deleteOriginalAssets`. Do we need to implement this directive for production / testing?
    * [This issue with pretty much the same error](https://github.com/webpack/webpack/issues/12463) also shows using a loader such as `mini-css-extract-plugin`, perhaps we need to implement this?
-2. When accessing the home page, there are no console errors. However, when clicking on "Get Started" which takes us to `projects/new`, we get this console error:
-```console
-Uncaught TypeError: __webpack_require__.r is not a function
-    at Object../app/packs/entrypoints/application.js (application-58b85550e45f37423b6c.js:67)
-    at __webpack_require__ (bootstrap:24)
-    at __webpack_exec__ (application-58b85550e45f37423b6c.js:110)
-    at application-58b85550e45f37423b6c.js:111
-    at Function.__webpack_require__.O (chunk loaded:25)
-    at application-58b85550e45f37423b6c.js:112
-    at webpackJsonpCallback (jsonp chunk loading:522)
-    at Array.forEach (<anonymous>)
-    at jsonp chunk loading:535
-    at jsonp chunk loading:536
-./app/packs/entrypoints/application.js @ application-58b85550e45f37423b6c.js:67
-__webpack_require__ @ bootstrap:24
-__webpack_exec__ @ application-58b85550e45f37423b6c.js:110
-(anonymous) @ application-58b85550e45f37423b6c.js:111
-__webpack_require__.O @ chunk loaded:25
-(anonymous) @ application-58b85550e45f37423b6c.js:112
-webpackJsonpCallback @ jsonp chunk loading:522
-(anonymous) @ jsonp chunk loading:535
-(anonymous) @ jsonp chunk loading:536
-(anonymous) @ startup:1
-```
-3. Cannot access image resources in rails views. According to the [webpacker README](https://github.com/rails/webpacker#usage),
+
+#### 2. Uncaught TypeError: __webpack_require__.r is not a function
+   When accessing the home page, there are no console errors. However, when clicking on "Get Started" which takes us to `projects/new`, we get this console error:
+   ```console
+   Uncaught TypeError: __webpack_require__.r is not a function
+       at Object../app/packs/entrypoints/application.js (application-58b85550e45f37423b6c.js:67)
+       at __webpack_require__ (bootstrap:24)
+       at __webpack_exec__ (application-58b85550e45f37423b6c.js:110)
+       at application-58b85550e45f37423b6c.js:111
+       at Function.__webpack_require__.O (chunk loaded:25)
+       at application-58b85550e45f37423b6c.js:112
+       at webpackJsonpCallback (jsonp chunk loading:522)
+       at Array.forEach (<anonymous>)
+       at jsonp chunk loading:535
+       at jsonp chunk loading:536
+   ./app/packs/entrypoints/application.js @ application-58b85550e45f37423b6c.js:67
+   __webpack_require__ @ bootstrap:24
+   __webpack_exec__ @ application-58b85550e45f37423b6c.js:110
+   (anonymous) @ application-58b85550e45f37423b6c.js:111
+   __webpack_require__.O @ chunk loaded:25
+   (anonymous) @ application-58b85550e45f37423b6c.js:112
+   webpackJsonpCallback @ jsonp chunk loading:522
+   (anonymous) @ jsonp chunk loading:535
+   (anonymous) @ jsonp chunk loading:536
+   (anonymous) @ startup:1
+   ```
+#### 3. Cannot access image resources in rails views
+   According to the [webpacker README](https://github.com/rails/webpacker#usage),
    > If you want to link a static asset for <img /> tag, you can use the asset_pack_path helper:
    > ```rails
    > <img src="<%= asset_pack_path 'images/logo.svg' %>" />
