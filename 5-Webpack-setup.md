@@ -203,6 +203,10 @@ However there are a few problems:
    ```
    Results in a fatal error being generated `Webpacker::Manifest::MissingEntryError in Pages#home`
    > `Webpacker can't find images/cover.svg in /home/johnrdorazio/development/marriage-booklet/public/packs/manifest.json.`
+   
+   Others seem to have had similar problems, which they seem to have found workarounds for: https://github.com/rails/webpacker/issues/2144
+
+   However these workarounds don't seem to be working now? I've tried pretty much all of them with every combination I could conceive.
 
 ## Attempts to solve problem 1
 
