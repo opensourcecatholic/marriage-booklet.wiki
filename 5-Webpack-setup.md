@@ -173,26 +173,26 @@ However there are a few problems:
 #### 3. Cannot access image resources in rails views
    According to the [webpacker README](https://github.com/rails/webpacker#usage),
    > If you want to link a static asset for <img /> tag, you can use the asset_pack_path helper:
-   > ```rails
+   > ```ruby
    > <img src="<%= asset_pack_path 'images/logo.svg' %>" />
    > ```
    > Or use the dedicated helper:
-   > ```rails
+   > ```ruby
    > <%= image_pack_tag 'application.png', size: '16x10', alt: 'Edit Entry' %>
    > <%= image_pack_tag 'picture.png', srcset: { 'picture-2x.png' => '2x' } %>
    > ```
    However, this does not seem to be working. The `inline-svg` gem should provide a similar `inline_svg_pack_tag(file_name, options={})`, which does not succeed in inlining `app/packs/images/cover.svg` with:
-   ```rails
+   ```ruby
    <%= inline_svg_pack_tag("cover.svg", class: "mx-auto", style: "max-height: 90vh; filter: drop-shadow( 4px 2px 3px rgba(0, 0, 0, 0.3));") %>
    ```
    In the page source I see:
-   ```html
+   ```ruby
    <svg><!-- SVG file not found: 'cover.svg' --></svg>
    ```
    _(Or `SVG file not found: 'images/cover.svg'`, `SVG file not found: 'media/images/cover.svg'`, etc. when trying these different paths)_
    
    Trying to use `image_pack_tag` is no different:
-   ```rails
+   ```ruby
    <img src="<%= asset_pack_path 'images/cover.svg' %>" class="mx-auto" style="max-height: 90vh; filter: drop-shadow( 4px 2px 3px rgba(0, 0, 0, 0.3));" />
    ```
    Results in a fatal error being generated `Webpacker::Manifest::MissingEntryError in Pages#home`
