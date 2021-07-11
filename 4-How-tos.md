@@ -59,9 +59,9 @@ and still let them be picked up by `webpacker`.
 
 We also add some more useful gems:
 ```bash
-$ bundle add 'inline_svg' --version '1.7.2'
-$ bundle add 'i18n-js'
-$ bundle add 'i18n-tasks' --version '~> 0.9.34' --group "development, test"
+$ bundle add 'inline_svg' --version '~> 1.7'
+$ bundle add 'i18n-js' --version '~> 3.8'
+$ bundle add 'i18n-tasks' --version '~> 0.9' --group "development, test"
 $ bundle
 ```
 
