@@ -4,6 +4,7 @@
 * [How to add a stylesheet for a specific resource](#how-to-add-a-stylesheet-for-a-specific-resource)
 * [How the basic project was created](#how-the-basic-project-was-created)
 * [How the Home page was created](#how-the-home-page-was-created)
+* [How the Tailwind css framework was added](#how-the-tailwind-css-framework-was-added)
 * [How the Project scaffolding was created](#how-the-project-scaffolding-views-controllers-routes-models-was-created)
 
 ### How to add javascript for a single view
@@ -129,6 +130,11 @@ $ git commit -m "add home page"
 
 Now if you spin up the app with `rails server` and access `localhost:3000`,
 you should see 'Hello World!'.
+
+### How the Tailwind css framework was added
+```bash
+$ yarn add tailwindcss
+```
 
 ### How the Project scaffolding (views, controllers, routes, models) was created
 
