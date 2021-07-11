@@ -133,7 +133,7 @@ you should see 'Hello World!'.
 
 ### How the Tailwind css framework was added
 ```bash
-$ yarn add tailwindcss
+$ yarn add tailwindcss@comp
 $ nano postcss.config.js
 ```
 
