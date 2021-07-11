@@ -229,6 +229,10 @@ ActiveStorage.start()
 </html>
 ```
 
+Now you can start up `bin/webpack-dev-server` in one terminal window, it should compile successfully,
+and then start up `rails s` in another terminal window. Now when accessing `localhost:3000`
+you should see "Hello World!" with a black background and white text.
+
 ### How the Project scaffolding (views, controllers, routes, models) was created
 
 Each wedding booklet is referred to as a **project**.
