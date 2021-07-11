@@ -114,9 +114,9 @@ However, after still running into some problems, I decided to try going beyond D
      },
    ```
    
-   As you can see, I also removed `webpack-dev-server` so as to use the newer `webpack-serve`. Seeing that the README for `webpack-serve` on NPM suggested to use `webpack-plugin-serve` with `webpack-nano`, I wounded up doing `yarn add --dev webpack-plugin-server webpack-nano`.
+   I had also removed `webpack-dev-server` so as to use the newer `webpack-serve`. Seeing that the README for `webpack-serve` on NPM suggested to use `webpack-plugin-serve` with `webpack-nano`, I wounded up doing `yarn add --dev webpack-plugin-server webpack-nano`.
    
-   I'm not sure why `webpack-dev-server` is still in there? Maybe it was added back in by `bundle exec rails webpacker:install`? What are we using in the end? Maybe we can get rid of it again?
+   But I'm not sure why `webpack-dev-server` is still in there? Maybe it was added back in by `bundle exec rails webpacker:install`? What are we using in the end, `webpack-dev-server` or `webpack-serve`? Maybe we can get rid of it again?
    
    Webpacker does ship it's own `bin/webpack-dev-server` binstub, [as per the README](https://github.com/rails/webpacker#development).
    
