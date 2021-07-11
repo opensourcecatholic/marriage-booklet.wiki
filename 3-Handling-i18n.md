@@ -14,7 +14,7 @@ config/locales/es.yml
 ...
 ```
 
-But we can do better. To make life easier, you can use the ***i18n-tasks*** gem which has been added to the project.
+But we can do better. To make life easier, you can use the [i18n-tasks](https://rubygems.org/gems/i18n-tasks/) gem which has been added to the project.
 
 If for example you run `bundle exec i18n-tasks missing`, you should get a list of the new keys you defined in the `.html.erb` file,
 but that have not yet been added to the *config/locales/* files.
