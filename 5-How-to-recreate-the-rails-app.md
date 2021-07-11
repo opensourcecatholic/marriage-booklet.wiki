@@ -87,7 +87,7 @@ Create `app/controllers/pages_controller.rb`:
 $ touch app/controllers/pages_controller.rb
 ```
 
-**/\* app/controllers/pages_controller.rb *\/**
+**/\* app/controllers/pages_controller.rb \*/**
 ```diff
 + class PagesController < ApplicationController
 +   def home
