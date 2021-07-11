@@ -7,26 +7,50 @@
 
 ### Initialize the rails app
 
+This will take for granted that you have an active ruby environment, for example with 'rbenv global 3.0.1'.
+
+You also need to have at least the 'rails' gem installed ('gem install rails').
+
 ```bash
-#taking for granted you have an active ruby environment, for example with 'rbenv global 3.0.1'
-#you also need to have at least the 'rails' gem installed ('gem install rails')
 $ rails new marriage-booklet --webpacker=erb --skip-sprockets
-# This creates a rails project, enabling webpack and disabling the traditional rails asset pipeline.
-# When the project is generated like this, it is not necessary to run `bin/rails g webpacker:install` afterwards.
-# This will also initialize a .git repository, create a .ruby-version file and generate a Gemfile
-# So basically bundler is already installed and ready to use
+```
+
+This creates a rails project, enabling webpack and disabling the traditional rails asset pipeline.
+
+When the project is generated like this, it is not necessary to run `bin/rails g webpacker:install` afterwards.
+
+This will also initialize a .git repository, create a .ruby-version file and generate a Gemfile.
+
+So basically bundler is already installed and ready to use.
+
+```bash
 $ cd marriage-booklet
 $ nano Gemfile
-#uncomment bcrypt, will be useful for creating user logins
-# `Ctrl-O` to save and `Ctrl-X` to exit, if using nano.
+```
+
+```diff
+/* Gemfile */
+# Use Active Model has_secure_password
+-# gem 'bcrypt', '~> 3.1.7'
++ gem 'bcrypt', '~> 3.1.7'
+```
+`Ctrl-O` to save and `Ctrl-X` to exit, if using nano.
+
+```bash
 $ bundle
-# This will install the bcrypt gem
-# We also add some more useful gems:
+```
+
+This will install the bcrypt gem, which will be useful for user accounts and logins.
+
+Let's add some more useful gems:
+
+```bash
 $ bundle add 'inline_svg' --version '~> 1.7'
 $ bundle add 'i18n-js' --version '~> 3.8'
 $ bundle add 'i18n-tasks' --version '~> 0.9' --group 'development, test'
-# No need to run `bundle` or `bundle install` after using `bundle add`
 ```
+
+No need to run `bundle` or `bundle install` after using `bundle add`.
 
 Now if you spin up with `rails server` (or `rails s` for short) and access `localhost:3000`,
 you should see the welcome to the rails app page.
