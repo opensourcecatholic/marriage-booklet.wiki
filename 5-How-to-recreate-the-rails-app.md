@@ -255,6 +255,21 @@ environment.loaders.prepend('erb', erb)
 module.exports = environment
 ```
 
+Let's test that everything is working:
+```bash
+$ nano app/views/pages/home.html.erb
+```
+
+**home.html.erb**
+```diff
+<h1>Hello World!</h1>
++<div class="text-center">
++        <button id="#click-me" class="p-5 m-4 text-xl text-green-800 bg-green-200 hover:text-green-900 hover:bg-green-100 font-bold uppercase rounded-md inline-block">
++            <i class="fas fa-hand-point-right  mr-3"></i>Click me!
++        </button>
++</div>
+```
+
 Let's commit to the local git repo:
 ```bash
 $ git add .
@@ -262,6 +277,10 @@ $ git commit -m "import jquery + fontawesome"
 ```
 
 ### Enable I18n
+We have already added the `i18n-js` gem. Now we need to add the yarn package:
+```bash
+$ yarn add i18n-js
+```
 
 ### Create the Projects scaffolding
 
