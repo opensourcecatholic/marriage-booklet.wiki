@@ -3,7 +3,8 @@
 3. [Import the Tailwind css framework](#import-the-tailwind-css-framework)
 4. [Import jQuery and Fontawesome](#import-jquery-and-fontawesome)
 5. [Enable I18n](#enable-i18n)
-6. [Create the Projects scaffolding](#create-the-projects-scaffolding)
+6. [Enable i18n-js](#enable-i18n-js)
+7. [Create the Projects scaffolding](#create-the-projects-scaffolding)
 
 ### Initialize the rails app
 
@@ -441,6 +442,8 @@ Let's test that everything is working. Run `bin/webpack-dev-server` and `rails s
 * Opening `localhost:3000/es` in our browser, we should see `Hola Mundo!` and the green button with `Haz click en mi!`
 * Opening `localhost:3000/it` in our browser, we should see `Ciao Mondo!` and the green button with `Cliccami!`
 * Opening `localhost:3000` in our browser should default to English
+
+### Enable i18n-js
 
 Now let's deal with the Javascript side of things. We have already added the `i18n-js` gem. Now we need to add the yarn package:
 ```console
