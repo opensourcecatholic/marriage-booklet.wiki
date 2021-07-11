@@ -159,6 +159,37 @@ Initialize the base tailwind configuration:
 $ npx tailwindcss init --full
 ```
 
+Import the tailwind framework:
+```bash
+$ mkdir app/javascript/packs/stylesheets
+$ nano app/javascript/packs/stylesheets/application.scss
+```
+
+```diff
+/* app/javascript/packs/stylesheets/application.scss */
++ @import "tailwindcss/base";
++ @import "tailwindcss/components";
++ @import "tailwindcss/utilities";
+```
+
+```diff
+/* app/javascript/packs/application.js */
+// This file is automatically compiled by Webpack, along with any other files
+// present in this directory. You're encouraged to place your actual application logic in
+// a relevant structure within app/javascript and only use these pack files to reference
+// that code so it'll be compiled.
+
+import Rails from "@rails/ujs"
+import Turbolinks from "turbolinks"
+import * as ActiveStorage from "@rails/activestorage"
+import "channels"
++ import "stylesheets/application"
+
+Rails.start()
+Turbolinks.start()
+ActiveStorage.start()
+```
+
 ### How the Project scaffolding (views, controllers, routes, models) was created
 
 Each wedding booklet is referred to as a **project**.
