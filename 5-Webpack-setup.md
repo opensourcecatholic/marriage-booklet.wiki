@@ -178,7 +178,7 @@ However there are a few problems:
    ```
 #### 3. Cannot access image resources in rails views
    According to the [webpacker README](https://github.com/rails/webpacker#usage),
-   > If you want to link a static asset for <img /> tag, you can use the asset_pack_path helper:
+   > If you want to link a static asset for `<img />` tag, you can use the `asset_pack_path` helper:
    > ```ruby
    > <img src="<%= asset_pack_path 'images/logo.svg' %>" />
    > ```
