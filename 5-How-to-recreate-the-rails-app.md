@@ -296,13 +296,11 @@ $ cp $(i18n-tasks gem-path)/templates/config/i18n-tasks.yml config/
 ```
 
 Copy rspec test to test for missing and unused translations as part of the suite (optional):
-
 ```console
 $ cp $(i18n-tasks gem-path)/templates/rspec/i18n_spec.rb spec/
 ```
 
-
-We just need to set things up.
+Now let's create our base setup and manage our routing.
 
 **/\* app/controllers/application_controller.rb \*/**
 ```diff
@@ -360,6 +358,12 @@ end
 <%= javascript_packs_with_chunks_tag 'hello_erb' %>
 ```
 
+Let's create translation files for Italian and Spanish:
+```console
+$ cp config/locales/en.yml config/locales/es.yml
+$ cp config/locales/en.yml config/locales/it.yml
+```
+
 Let's create an `i18n-tasks` binstub to make life easier:
 ```bash
 $ bundle binstubs i18n-tasks
@@ -390,10 +394,51 @@ $ i18n-tasks add-missing
 
 We should see an output similar to the one above, saying instead `Added two keys`.
 
+Let's go ahead and translate our strings:
 
+**/\* en.yml \*/**
+```diff
+---
+en:
+  hello: Hello world
+  pages:
+    home:
+-     clickMe: Clickme
+-     helloWorld: Helloworld
++     clickMe: Click me
++     helloWorld: Hello World
+```
+
+**/\* it.yml \*/**
+```diff
+---
+it:
+  hello: Hello world
+  pages:
+    home:
+-     clickMe: Click me
+-     helloWorld: Hello World
++     clickMe: Cliccami
++     helloWorld: Ciao Mondo
+```
+
+**/\* es.yml \*/**
+```diff
+---
+es:
+  hello: Hello world
+  pages:
+    home:
+-     clickMe: Click me
+-     helloWorld: Hello World
++     clickMe: Haz click en mi
++     helloWorld: Hola Mundo
+```
+
+Let's test that everything is working. Run `bin/webpack-dev-server` and `rails s`, then open `localhost:3000/es`.
 
 Now let's deal with the Javascript side of things. We have already added the `i18n-js` gem. Now we need to add the yarn package:
-```bash
+```console
 $ yarn add i18n-js
 ```
 
