@@ -159,6 +159,23 @@ Initialize the base tailwind configuration:
 $ npx tailwindcss init --full
 ```
 
+Add the official tailwind plugins:
+
+```bash
+$ yarn add @tailwindcss/typography @tailwindcss/forms @tailwindcss/line-clamp @tailwindcss/aspect-ratio
+$ nano tailwind.config.js
+```
+
+```diff
+/* tailwind.config.js */
+  plugins: [
++   require('@tailwindcss/forms'),
++   require('@tailwindcss/typography'),
++   require('@tailwindcss/aspect-ratio'),
++   require('@tailwindcss/line-clamp')
+  ],
+```
+
 Import the tailwind framework into the CSS workflow:
 ```bash
 $ mkdir app/javascript/stylesheets
