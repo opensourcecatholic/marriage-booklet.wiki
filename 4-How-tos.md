@@ -26,4 +26,4 @@ However, seeing we are using **`webpack`** for our assets, _how do we create a s
 
 |      «            GO BACK TO THE PREVIOUS SECTION           |           CONTINUE TO THE NEXT SECTION           »      |
 |:-------------------------------------|--------------------------------:|
-|      [[3 Handling i18n]]  |  [[Setting up the production instance]]       |
+|      [[3 Handling i18n]]  |  [[5 How to recreate the rails app]]       |
