@@ -134,7 +134,7 @@ you should see 'Hello World!'.
 ### How the Tailwind css framework was added
 Other than a PostCSS 7 compatible version of Tailwind, we'll add all of our `yarn` packages in one go
 ```bash
-$ yarn add tailwindcss@npm:@tailwindcss/postcss7-compat postcss@^7 autoprefixer@^9 @tailwindcss/typography @tailwindcss/forms @tailwindcss/line-clamp @tailwindcss/aspect-ratio jquery font-awesome
+$ yarn add tailwindcss@npm:@tailwindcss/postcss7-compat postcss@^7 autoprefixer@^9 @tailwindcss/typography @tailwindcss/forms @tailwindcss/line-clamp @tailwindcss/aspect-ratio
 $ nano postcss.config.js
 ```
 
@@ -232,6 +232,41 @@ ActiveStorage.start()
 Now you can start up `bin/webpack-dev-server` in one terminal window, it should compile successfully,
 and then start up `rails s` in another terminal window. Now when accessing `localhost:3000`
 you should see "Hello World!" with a black background and white text.
+
+Import jQuery and Fontawesome:
+```bash
+$ yarn add jquery @fortawesome/fontawesome-free
+$ nano app/javascript/packs/application.js
+```
+
+```diff
+/* app/javascript/packs/application.js */
+  import "channels"
++ import "@fortawesome/fontawesome-free/css/all"
+  import "stylesheets/application"
+```
+
+```bash
+$ nano config/webpack/environment.js
+```
+
+```diff
+/* config/webpack.environment.js */
+const { environment } = require('@rails/webpacker')
+const erb = require('./loaders/erb')
+
++const webpack = require('webpack')
++environment.plugins.prepend('Provide',
++    new webpack.ProvidePlugin({
++        $: 'jquery/src/jquery',
++        jQuery: 'jquery/src/jquery',
++    })
++)
+
+environment.loaders.prepend('erb', erb)
+module.exports = environment
+```
+
 
 ### How the Project scaffolding (views, controllers, routes, models) was created
 
