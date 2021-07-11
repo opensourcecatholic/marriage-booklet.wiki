@@ -132,8 +132,9 @@ Now if you spin up the app with `rails server` and access `localhost:3000`,
 you should see 'Hello World!'.
 
 ### How the Tailwind css framework was added
+Other than a PostCSS 7 compatible version of Tailwind, we'll add all of our `yarn` packages in one go
 ```bash
-$ yarn add tailwindcss@npm:@tailwindcss/postcss7-compat postcss@^7 autoprefixer@^9
+$ yarn add tailwindcss@npm:@tailwindcss/postcss7-compat postcss@^7 autoprefixer@^9 @tailwindcss/typography @tailwindcss/forms @tailwindcss/line-clamp @tailwindcss/aspect-ratio jquery font-awesome
 $ nano postcss.config.js
 ```
 
@@ -162,7 +163,6 @@ $ npx tailwindcss init --full
 Add the official tailwind plugins:
 
 ```bash
-$ yarn add @tailwindcss/typography @tailwindcss/forms @tailwindcss/line-clamp @tailwindcss/aspect-ratio
 $ nano tailwind.config.js
 ```
 
