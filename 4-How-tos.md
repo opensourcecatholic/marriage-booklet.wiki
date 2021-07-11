@@ -35,6 +35,8 @@ Instead we add the `webpacker` gem to the gemfile.
 #taking for granted you have an active ruby environment, for example with 'rbenv global 3.0.1'
 #you also need to have at least the 'rails' gem installed ('gem install rails')
 $ rails new marriage-booklet
+#this will also initialize a .git repository, create a .ruby-version file and generate a Gemfile
+#so bundler is already installed and ready to use
 $ cd marriage-booklet
 $ nano Gemfile
 #uncomment bcrypt, will be useful for creating user logins
