@@ -11,7 +11,7 @@ This will take for granted that you have an active ruby environment, for example
 
 You also need to have at least the 'rails' gem installed (`gem install rails`).
 
-```bash
+```console
 $ rails new marriage-booklet --webpacker=erb --skip-sprockets
 ```
 
@@ -23,7 +23,7 @@ This will also initialize a `.git` repository, create a `.ruby-version` file and
 
 So basically bundler is already installed and ready to use.
 
-```bash
+```console
 $ cd marriage-booklet
 $ nano Gemfile
 ```
@@ -39,7 +39,7 @@ $ nano Gemfile
 From now on, when there is diff syntax highlighting, we won't tell you to use `nano` beforehand,
 you can just use the editor of your choice.
 
-```bash
+```console
 $ bundle
 ```
 
@@ -47,7 +47,7 @@ This will install the bcrypt gem, which will be useful for user accounts and log
 
 Let's add some more useful gems:
 
-```bash
+```console
 $ bundle add 'inline_svg' --version '~> 1.7'
 $ bundle add 'i18n-js' --version '~> 3.8'
 $ bundle add 'i18n-tasks' --version '~> 0.9' --group 'development, test'
@@ -60,13 +60,13 @@ you should see the welcome to the rails app page.
 
 Let's also track our node version:
 
-```bash
+```console
 $ echo "12.22.3" > .node-version
 $ echo "12.22.3" > .nvmrc
 ```
 
 Let's commit our initial app state to the local git repo:
-```bash
+```console
 $ git add .
 $ git commit -m "create app"
 ```
@@ -83,7 +83,7 @@ end
 ```
 
 Create `app/controllers/pages_controller.rb`:
-```bash
+```console
 $ touch app/controllers/pages_controller.rb
 ```
 
@@ -101,7 +101,7 @@ $ touch app/controllers/pages_controller.rb
 ```
 
 For simplicity sake, you can use this ready made patch:
-```bash
+```console
 $ curl https://patch-diff.githubusercontent.com/raw/opensourcecatholic/marriage-booklet/pull/7.patch | git apply
 ```
 
@@ -109,14 +109,14 @@ Now if you spin up the app with `rails server` and access `localhost:3000`,
 you should see 'Hello World!'.
 
 Let's commit to the local git repo:
-```bash
+```console
 $ git add .
 $ git commit -m "create homepage"
 ```
 
 ### Import the Tailwind css framework
 Other than a PostCSS 7 compatible version of Tailwind, we'll add all of our `yarn` packages in one go
-```bash
+```console
 $ yarn add tailwindcss@npm:@tailwindcss/postcss7-compat postcss@^7 autoprefixer@^9 @tailwindcss/typography @tailwindcss/forms @tailwindcss/line-clamp @tailwindcss/aspect-ratio
 ```
 
@@ -138,7 +138,7 @@ module.exports = {
 ```
 
 Initialize the base tailwind configuration:
-```bash
+```console
 $ npx tailwindcss init --full
 ```
 
@@ -155,7 +155,7 @@ Add the official tailwind plugins:
 ```
 
 Import the tailwind framework into the CSS workflow:
-```bash
+```console
 $ mkdir app/javascript/stylesheets
 ```
 
@@ -211,13 +211,13 @@ and then start up `rails s` in another terminal window. Now when accessing `loca
 you should see "Hello World!" with a black background and white text.
 
 Let's commit to the local git repo:
-```bash
+```console
 $ git add .
 $ git commit -m "import tailwind"
 ```
 
 ### Import jQuery and Fontawesome
-```bash
+```console
 $ yarn add jquery @fortawesome/fontawesome-free
 ```
 
@@ -281,13 +281,26 @@ and when clicking on the button you should get an alert "Hello World from Erb!",
 this means that jQuery is working!
 
 Let's commit to the local git repo:
-```bash
+```console
 $ git add .
 $ git commit -m "import jquery + fontawesome"
 ```
 
 ### Enable I18n
-Rails 6 already includes the I18n API at it's core. So we don't need to add anything extra.
+Rails 6 already includes the I18n API at it's core. We have also already added the `i18n-tasks` gem.
+
+Copy the default configuration file for `i18n-tasks`:
+
+```console
+$ cp $(i18n-tasks gem-path)/templates/config/i18n-tasks.yml config/
+```
+
+Copy rspec test to test for missing and unused translations as part of the suite (optional):
+
+```console
+$ cp $(i18n-tasks gem-path)/templates/rspec/i18n_spec.rb spec/
+```
+
 
 We just need to set things up.
 
@@ -346,6 +359,38 @@ end
 </div>
 <%= javascript_packs_with_chunks_tag 'hello_erb' %>
 ```
+
+Let's create an `i18n-tasks` binstub to make life easier:
+```bash
+$ bundle binstubs i18n-tasks
+```
+
+Now instead of running `bundle exec i18n-tasks _task_`, we can simply run `i18n-tasks _task_`.
+
+Let's check for the translation keys we added to `home.html.erb`:
+```bash
+$ i18n-tasks missing
+```
+
+We should get output something like this:
+```bash
+Missing translations (2) | i18n-tasks v0.9.34
++--------+-----------------------+----------------------------------+
+| Locale | Key                   | Value in other locales or source |
++--------+-----------------------+----------------------------------+
+|  all   | pages.home.clickMe    | app/views/pages/home.html.erb:4  |
+|  all   | pages.home.helloWorld | app/views/pages/home.html.erb:1  |
++--------+-----------------------+----------------------------------+
+```
+
+Let's add the missing keys to our translation files:
+```bash
+$ i18n-tasks add-missing
+```
+
+We should see an output similar to the one above, saying instead `Added two keys`.
+
+
 
 Now let's deal with the Javascript side of things. We have already added the `i18n-js` gem. Now we need to add the yarn package:
 ```bash
