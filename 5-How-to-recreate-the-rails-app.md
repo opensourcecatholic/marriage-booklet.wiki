@@ -28,13 +28,16 @@ $ cd marriage-booklet
 $ nano Gemfile
 ```
 
+**/\* Gemfile \*/**
 ```diff
-/* Gemfile */
 # Use Active Model has_secure_password
 -# gem 'bcrypt', '~> 3.1.7'
 + gem 'bcrypt', '~> 3.1.7'
 ```
 `Ctrl-O` to save and `Ctrl-X` to exit, if using nano.
+
+From now on, when there is diff syntax highlighting, we won't tell you to use `nano` beforehand,
+you can just use the editor of your choice.
 
 ```bash
 $ bundle
@@ -71,33 +74,33 @@ $ git commit -m "create app"
 ### Create the Home page
 First of all we need to create the home page:
 
+**/\* config/routes.rb \*/
 ```diff
-#config/routes.rb
 Rails.application.routes.draw do
   # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html
 + root to: 'pages#home'
 end
 ```
 
+Create `app/controllers/pages_controller.rb`:
 ```bash
 $ touch app/controllers/pages_controller.rb
-$ nano app/controllers/pages_controller.rb
 ```
 
+**/\* app/controllers/pages_controller.rb *\/**
 ```diff
-#app/controllers/pages_controller.rb
 + class PagesController < ApplicationController
 +   def home
 +   end
 + end
 ```
 
+**/\* app/views/pages/home.html.erb \*/**
 ```diff
-#app/views/pages/home.html.erb
 + <h1>Hello World!</h1>
 ```
 
-For simplicity sake, you could just do this:
+For simplicity sake, you can use this ready made patch:
 ```bash
 $ curl https://patch-diff.githubusercontent.com/raw/opensourcecatholic/marriage-booklet/pull/7.patch | git apply
 $ git add .
@@ -117,11 +120,10 @@ $ git commit -m "create homepage"
 Other than a PostCSS 7 compatible version of Tailwind, we'll add all of our `yarn` packages in one go
 ```bash
 $ yarn add tailwindcss@npm:@tailwindcss/postcss7-compat postcss@^7 autoprefixer@^9 @tailwindcss/typography @tailwindcss/forms @tailwindcss/line-clamp @tailwindcss/aspect-ratio
-$ nano postcss.config.js
 ```
 
+**/\* postcss.config.js \*/**
 ```diff
-#postcss.config.js
 module.exports = {
   plugins: [
 +   require('tailwindcss'),
@@ -144,12 +146,8 @@ $ npx tailwindcss init --full
 
 Add the official tailwind plugins:
 
-```bash
-$ nano tailwind.config.js
-```
-
+**/\* tailwind.config.js \*/**
 ```diff
-/* tailwind.config.js */
   plugins: [
 +   require('@tailwindcss/forms'),
 +   require('@tailwindcss/typography'),
@@ -161,18 +159,17 @@ $ nano tailwind.config.js
 Import the tailwind framework into the CSS workflow:
 ```bash
 $ mkdir app/javascript/stylesheets
-$ nano app/javascript/stylesheets/application.scss
 ```
 
+**/\* app/javascript/stylesheets/application.scss \*/**
 ```diff
-/* app/javascript/stylesheets/application.scss */
 + @import "tailwindcss/base";
 + @import "tailwindcss/components";
 + @import "tailwindcss/utilities";
 ```
 
+**/\* app/javascript/packs/application.js \*/**
 ```diff
-/* app/javascript/packs/application.js */
 // This file is automatically compiled by Webpack, along with any other files
 // present in this directory. You're encouraged to place your actual application logic in
 // a relevant structure within app/javascript and only use these pack files to reference
@@ -189,8 +186,8 @@ Turbolinks.start()
 ActiveStorage.start()
 ```
 
+**/\* app/views/layouts/application.html.erb \*/**
 ```diff
-/* app/views/layouts/application.html.erb */
 <!DOCTYPE html>
 <html>
   <head>
@@ -224,20 +221,16 @@ $ git commit -m "import tailwind"
 ### Import jQuery and Fontawesome
 ```bash
 $ yarn add jquery @fortawesome/fontawesome-free
-$ nano app/javascript/packs/application.js
 ```
 
+**/\* app/javascript/packs/application.js \*/**
 ```diff
-/* app/javascript/packs/application.js */
   import "channels"
 + import "@fortawesome/fontawesome-free/css/all"
   import "stylesheets/application"
 ```
 
-```bash
-$ nano config/webpack/environment.js
-```
-
+**/\* config/webpack/environment.js \*/**
 ```diff
 /* config/webpack.environment.js */
 const { environment } = require('@rails/webpacker')
@@ -256,11 +249,8 @@ module.exports = environment
 ```
 
 Let's test that everything is working:
-```bash
-$ nano app/views/pages/home.html.erb
-```
 
-**home.html.erb**
+**/\* app/views/pages/home.html.erb \*/**
 ```diff
 <h1>Hello World!</h1>
 +<div class="text-center">
@@ -271,11 +261,7 @@ $ nano app/views/pages/home.html.erb
 +<%= javascript_packs_with_chunks_tag 'hello_erb' %>
 ```
 
-```bash
-$ nano app/javascript/packs/hello_erb.js.erb
-```
-
-**app/javascript/packs/hello_erb.js.erb**
+**/\* app/javascript/packs/hello_erb.js.erb \*/**
 ```diff
 // Run this example by adding <%%= javascript_pack_tag 'hello_erb' %> to the head of your layout file,
 // like app/views/layouts/application.html.erb. Don't forget to uncomment erb tag after adding it to your layout file.
@@ -305,10 +291,9 @@ $ git commit -m "import jquery + fontawesome"
 ### Enable I18n
 Rails 6 already includes the I18n API at it's core. So we don't need to add anything extra.
 
-We just need to set things up. From now on, where there's diff syntax highlighting,
-we won't indicate `nano path/to/file/being/edited`, we'll take that for granted.
+We just need to set things up.
 
-**app/controllers/application_controller.rb**
+**/\* app/controllers/application_controller.rb \*/**
 ```diff
 class ApplicationController < ActionController::Base
 +  def default_url_options
@@ -325,7 +310,7 @@ class ApplicationController < ActionController::Base
 end
 ```
 
-**config/application.rb**
+**/\* config/application.rb \*/**
 ```diff
     # Don't generate system test files.
     config.generators.system_tests = nil
@@ -338,7 +323,7 @@ end
 end
 ```
 
-**config/routes.rb**
+**/\* config/routes.rb \*/**
 ```diff
 Rails.application.routes.draw do
   # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html
@@ -351,7 +336,7 @@ Rails.application.routes.draw do
 end
 ```
 
-**app/views/pages/home.html.erb**
+**/\* app/views/pages/home.html.erb \*/**
 ```diff
 -<h1>Hello World!</h1>
 +<h1><%= t('pages.home.helloWorld') %>!</h1>
@@ -371,8 +356,7 @@ $ yarn add i18n-js
 
 Let's generate the basic configuration file with `bundle exec rails generate i18n:js:config`. This creates `config/i18n-js.yml`, though it's pretty empty, it just has some comments to give you somewhat of an idea.
 
-We add this to `config/i18n-js.yml`:
-
+**/\* config/i18n-js.yml \*/**
 ```diff
 +translations:
 +  - file: "app/javascript/src/translations.js"
@@ -381,24 +365,24 @@ We add this to `config/i18n-js.yml`:
 
 This will prevent an `i18n.js` file from being unnecessarily created at `public/javascript/`. We don't need that, because webpack will take care of serving all of our javascript.
 
-Then we enable the middleware in `config/application.rb`:
+Then we enable the middleware:
 
+**/\* config/application.rb \*/**
 ```diff
 config.i18n.default_locale = :en
 + config.middleware.use I18n::JS::Middleware
 ```
 
-Then we ran `bundle exec rails i18n:js:export`, which activates the middleware and generates the `translation.js` file at `app/javascript/src/` as we instructed it in the `config/i18n-js.yml` file.
+Then we run `bundle exec rails i18n:js:export`, which activates the middleware and generates the `translation.js` file at `app/javascript/src/` as we instructed it in the `config/i18n-js.yml` file.
 
-Then in `app/packs/application.js` we add:
-
+**/\* app/packs/application.js \*/**
 ```diff
 import "@fortawesome/fontawesome-free/css/all"
 + import I18n from 'i18n-js'
 + window.I18n = I18n
 ```
 
-And in `app/views/layout/application.html.erb` we add:
+**/\* app/views/layout/application.html.erb \*/**
 ```diff
     <%= yield %>
 +   <script>
