@@ -78,6 +78,13 @@ $ bundle add 'i18n-tasks' --version '~> 0.9' --group 'development, test'
 Now if you spin up with `rails server` or `rails s` and access `localhost:3000`,
 you should see the welcome to the rails app page.
 
+Let's also track our node version:
+
+```bash
+$ echo "12.22.3" > .node-version
+$ echo "12.22.3" > .nvmrc
+```
+
 Let's commit our initial app state to the local git repo:
 ```bash
 $ git add .
