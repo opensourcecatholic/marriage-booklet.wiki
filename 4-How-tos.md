@@ -190,6 +190,27 @@ Turbolinks.start()
 ActiveStorage.start()
 ```
 
+```diff
+/* app/views/layouts/application.html.erb */
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>WeddingBooklet</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload' %>
++   <%= stylesheet_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
+    <%= javascript_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
+  </head>
+
+  <body>
+    <%= yield %>
+  </body>
+</html>
+```
+
 ### How the Project scaffolding (views, controllers, routes, models) was created
 
 Each wedding booklet is referred to as a **project**.
