@@ -74,7 +74,7 @@ $ git commit -m "create app"
 ### Create the Home page
 First of all we need to create the home page:
 
-**/\* config/routes.rb \*/
+**/\* config/routes.rb \*/**
 ```diff
 Rails.application.routes.draw do
   # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html
