@@ -75,6 +75,9 @@ $ bundle add 'i18n-js' --version '~> 3.8'
 $ bundle add 'i18n-tasks' --version '~> 0.9' --group 'development, test'
 ```
 
+Now if you spin up with `rails server` or `rails s` and access `localhost:3000`,
+you should see the welcome to the rails app page.
+
 Let's commit our initial app state to the local git repo:
 ```bash
 $ git add .
@@ -116,6 +119,9 @@ $ curl https://patch-diff.githubusercontent.com/raw/opensourcecatholic/marriage-
 $ git add .
 $ git commit -m "add home page"
 ```
+
+Now if you spin up the app with `rails server` and access `localhost:3000`,
+you should see 'Hello World!'.
 
 ### How the Project scaffolding (views, controllers, routes, models) was created
 
