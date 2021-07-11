@@ -47,7 +47,7 @@ export_i18n_js: false
 
 This will prevent an `i18n.js` file from being unnecessarily created at `public/javascript/`. We don't need that, because webpack will take care of serving all of our javascript.
 
-Then I enabled the middleware in 'config/application.rb`:
+Then I enabled the middleware in `config/application.rb`:
 
 ```diff
 config.i18n.default_locale = :en
