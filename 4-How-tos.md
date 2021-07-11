@@ -3,6 +3,7 @@
 * [How to add javascript for a single view](#how-to-add-javascript-for-a-single-view)
 * [How to add a stylesheet for a specific resource](#how-to-add-a-stylesheet-for-a-specific-resource)
 * [How the basic project was created](#how-the-basic-project-was-created)
+* [How the Home page was created](#how-the-home-page-was-created)
 * [How the Project scaffolding was created](#how-the-project-scaffolding-views-controllers-routes-models-was-created)
 
 ### How to add javascript for a single view
@@ -107,6 +108,13 @@ $ nano app/controllers/pages_controller.rb
 ```diff
 #app/views/pages/home.html.erb
 + <h1>Hello World!</h1>
+```
+
+For simplicity sake, you could just do this:
+```bash
+$ curl https://patch-diff.githubusercontent.com/raw/opensourcecatholic/marriage-booklet/pull/7.patch | git apply
+$ git add .
+$ git commit -m "add home page"
 ```
 
 ### How the Project scaffolding (views, controllers, routes, models) was created
