@@ -19,7 +19,7 @@ This creates a rails project, enabling webpack and disabling the traditional rai
 
 When the project is generated like this, it is not necessary to run `bin/rails g webpacker:install` afterwards.
 
-This will also initialize a .git repository, create a .ruby-version file and generate a Gemfile.
+This will also initialize a `.git` repository, create a `.ruby-version` file and generate a Gemfile.
 
 So basically bundler is already installed and ready to use.
 
