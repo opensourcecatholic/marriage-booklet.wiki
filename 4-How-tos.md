@@ -154,6 +154,11 @@ module.exports = {
 }
 ```
 
+Initialize the base tailwind configuration:
+```bash
+$ npx tailwindcss init --full
+```
+
 ### How the Project scaffolding (views, controllers, routes, models) was created
 
 Each wedding booklet is referred to as a **project**.
