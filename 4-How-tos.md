@@ -36,8 +36,8 @@ Instead we add the `webpacker` gem to the gemfile.
 #you also need to have at least the 'rails' gem installed ('gem install rails')
 $ rails new marriage-booklet
 $ cd marriage-booklet
-$ gem install bundler
 $ nano Gemfile
+#uncomment bcrypt, will be useful for creating user logins
 ```
 
 ```diff
@@ -67,7 +67,7 @@ $ bundle
 
 <!--
 ```bash
-$ rails new marriage-booklet --webpack --skip-sprockets
+$ rails new marriage-booklet --webpacker=erb --skip-sprockets
 ```
 This creates a rails project, enabling webpack and disabling the traditional rails asset pipeline.
 When the project is generated like this, it is not necessary to run `bin/rails g webpacker:install` afterwards.
