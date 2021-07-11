@@ -471,7 +471,7 @@ config.i18n.default_locale = :en
 
 Then we run `bundle exec rails i18n:js:export`, which activates the middleware and generates the `translation.js` file at `app/javascript/src/` as we instructed it in the `config/i18n-js.yml` file.
 
-**/\* app/packs/application.js \*/**
+**/\* app/javascript/packs/application.js \*/**
 ```diff
 import "@fortawesome/fontawesome-free/css/all"
 + import I18n from 'i18n-js'
@@ -487,6 +487,60 @@ import "@fortawesome/fontawesome-free/css/all"
 ```
 
 Now the `I18n` object is available in a browser console, and `I18n.translations` is correctly loaded with the translation strings.
+
+Let's test:
+
+**/\* app/javascript/packs/hello_erb.js.erb \*/**
+```diff
+// Run this example by adding <%%= javascript_pack_tag 'hello_erb' %> to the head of your layout file,
+// like app/views/layouts/application.html.erb. Don't forget to uncomment erb tag after adding it to your layout file.
+
+<% name = 'Erb' %>
+jQuery(document).ready(() => {
+    $(document).on('click', '#click-me', () => {
+-       console.log('Hello world from <%= name %>');
+-       alert('Hello world from <%= name %>!');
++       console.log(I18n.t('pages.home.helloWorldFrom', { name: '<%= name %>' }));
++       alert(I18n.t('pages.home.helloWordFrom', { name: '<%= name %>' }));
+    });
+});
+```
+
+Run `i18n-tasks add-missing`, the new `pages.home.helloWordFrom` key should be added to all translation files.
+
+Let's edit our translations:
+```diff
+diff --git a/config/locales/en.yml b/config/locales/en.yml
+index c762e26..e2404b1 100644
+--- a/config/locales/en.yml
++++ b/config/locales/en.yml
+@@ -4,4 +4,5 @@ en:
+   pages:
+     home:
+       clickMe: Click me
++      helloWorldFrom: Hello World from %{name}!
+       helloWorld: Hello World
+diff --git a/config/locales/es.yml b/config/locales/es.yml
+index d4983e7..7142359 100644
+--- a/config/locales/es.yml
++++ b/config/locales/es.yml
+@@ -4,4 +4,5 @@ es:
+   pages:
+     home:
+       clickMe: Haz click en mi
++      helloWorldFrom: Hola Mundo desde %{name}!
+       helloWorld: Hola Mundo
+diff --git a/config/locales/it.yml b/config/locales/it.yml
+index 06bc6ab..6fcc1ba 100644
+--- a/config/locales/it.yml
++++ b/config/locales/it.yml
+@@ -4,4 +4,5 @@ it:
+   pages:
+     home:
+       clickMe: Cliccami
++      helloWorldFrom: Ciao Mondo da %{name}!
+       helloWorld: Ciao Mondo
+```
 
 ### Create the Projects scaffolding
 
