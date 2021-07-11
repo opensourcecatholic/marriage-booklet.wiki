@@ -72,7 +72,37 @@ This creates a rails project, enabling webpack and disabling the traditional rai
 When the project is generated like this, it is not necessary to run `bin/rails g webpacker:install` afterwards.
 -->
 
+### How the Home page was created
+First of all we need to create the home page:
+
+```diff
+#config/routes.rb
+Rails.application.routes.draw do
+  # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html
++ root to: 'pages#home'
+end
+```
+
+```bash
+$ touch app/controllers/pages_controller.rb
+$ nano app/controllers/pages_controller.rb
+```
+
+```diff
+#app/controllers/pages_controller.rb
++ class PagesController < ApplicationController
++   def home
++   end
++ end
+```
+
+```diff
+#app/views/pages/home.html.erb
++ <h1>Hello World!</h1>
+```
+
 ### How the Project scaffolding (views, controllers, routes, models) was created
+
 Each wedding booklet is referred to as a **project**.
 Each **project** has:
 * a **data model** associated with it
