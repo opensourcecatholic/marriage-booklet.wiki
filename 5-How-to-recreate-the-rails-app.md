@@ -107,6 +107,12 @@ $ git commit -m "add home page"
 Now if you spin up the app with `rails server` and access `localhost:3000`,
 you should see 'Hello World!'.
 
+Let's commit to the local git repo:
+```bash
+$ git add .
+$ git commit -m "create homepage"
+```
+
 ### Import the Tailwind css framework
 Other than a PostCSS 7 compatible version of Tailwind, we'll add all of our `yarn` packages in one go
 ```bash
@@ -209,6 +215,12 @@ Now you can start up `bin/webpack-dev-server` in one terminal window, it should 
 and then start up `rails s` in another terminal window. Now when accessing `localhost:3000`
 you should see "Hello World!" with a black background and white text.
 
+Let's commit to the local git repo:
+```bash
+$ git add .
+$ git commit -m "import tailwind"
+```
+
 ### Import jQuery and Fontawesome
 ```bash
 $ yarn add jquery @fortawesome/fontawesome-free
@@ -241,6 +253,12 @@ const erb = require('./loaders/erb')
 
 environment.loaders.prepend('erb', erb)
 module.exports = environment
+```
+
+Let's commit to the local git repo:
+```bash
+$ git add .
+$ git commit -m "import jquery + fontawesome"
 ```
 
 ### Enable I18n
