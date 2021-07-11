@@ -42,6 +42,14 @@ $ nano Gemfile
 #uncomment bcrypt, will be useful for creating user logins
 ```
 
+<!--
+```bash
+$ rails new marriage-booklet --webpacker=erb --skip-sprockets
+```
+This creates a rails project, enabling webpack and disabling the traditional rails asset pipeline.
+When the project is generated like this, it is not necessary to run `bin/rails g webpacker:install` afterwards.
+-->
+
 ```diff
 #Gemfile
 ---
@@ -66,13 +74,11 @@ $ bundle add 'i18n-js' --version '~> 3.8'
 $ bundle add 'i18n-tasks' --version '~> 0.9' --group 'development, test'
 ```
 
-<!--
+Let's commit our initial app state to the local git repo:
 ```bash
-$ rails new marriage-booklet --webpacker=erb --skip-sprockets
+$ git add .
+$ git commit -m "create app"
 ```
-This creates a rails project, enabling webpack and disabling the traditional rails asset pipeline.
-When the project is generated like this, it is not necessary to run `bin/rails g webpacker:install` afterwards.
--->
 
 ### How the Home page was created
 First of all we need to create the home page:
