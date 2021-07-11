@@ -205,7 +205,7 @@ ActiveStorage.start()
   </head>
 
 - <body>
-+ <body class="bg-black text-white font-sans">
++ <body class="bg-black text-white text-center text-2xl font-sans">
     <%= yield %>
   </body>
 </html>
