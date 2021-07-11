@@ -161,12 +161,12 @@ $ npx tailwindcss init --full
 
 Import the tailwind framework:
 ```bash
-$ mkdir app/javascript/packs/stylesheets
-$ nano app/javascript/packs/stylesheets/application.scss
+$ mkdir app/javascript/stylesheets
+$ nano app/javascript/stylesheets/application.scss
 ```
 
 ```diff
-/* app/javascript/packs/stylesheets/application.scss */
+/* app/javascript/stylesheets/application.scss */
 + @import "tailwindcss/base";
 + @import "tailwindcss/components";
 + @import "tailwindcss/utilities";
