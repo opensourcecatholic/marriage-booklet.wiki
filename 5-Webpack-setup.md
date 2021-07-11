@@ -207,6 +207,8 @@ However there are a few problems:
    Others seem to have had similar problems, which they seem to have found workarounds for: https://github.com/rails/webpacker/issues/2144
 
    However these workarounds don't seem to be working now? I've tried pretty much all of them with every combination I could conceive.
+   
+   Perhaps we could consider keeping the assets pipeline for **image** assets? Then we have to re-enable sprockets, and see if there are still some issues there.
 
 ## Attempts to solve problem 1
 
