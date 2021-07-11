@@ -32,8 +32,11 @@ Since we use bundler, we don't use the `--webpack` option when creating the proj
 Instead we add the `webpacker` gem to the gemfile.
 
 ```bash
-$ rails new marriage-booklet
+$ mkdir marriage-booklet
 $ cd marriage-booklet
+$ rbenv local 3.0.1
+#this last command will create the .ruby-version file
+$ rails new marriage-booklet
 $ gem install bundler
 $ bundle init
 $ nano Gemfile
