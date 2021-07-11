@@ -159,7 +159,7 @@ Initialize the base tailwind configuration:
 $ npx tailwindcss init --full
 ```
 
-Import the tailwind framework:
+Import the tailwind framework into the CSS workflow:
 ```bash
 $ mkdir app/javascript/stylesheets
 $ nano app/javascript/stylesheets/application.scss
@@ -205,7 +205,8 @@ ActiveStorage.start()
     <%= javascript_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
   </head>
 
-  <body>
+- <body>
++ <body class="bg-black text-white font-sans">
     <%= yield %>
   </body>
 </html>
