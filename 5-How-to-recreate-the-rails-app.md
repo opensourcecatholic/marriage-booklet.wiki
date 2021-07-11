@@ -103,8 +103,6 @@ $ touch app/controllers/pages_controller.rb
 For simplicity sake, you can use this ready made patch:
 ```bash
 $ curl https://patch-diff.githubusercontent.com/raw/opensourcecatholic/marriage-booklet/pull/7.patch | git apply
-$ git add .
-$ git commit -m "add home page"
 ```
 
 Now if you spin up the app with `rails server` and access `localhost:3000`,
