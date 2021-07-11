@@ -137,7 +137,7 @@ However, after still running into some problems, I decided to try going beyond D
 
 As is atm, running `bin/webpack-dev-server` successfully starts the **devServer** on port 3035
 
-Running `bundle exec rails server` in other terminal window successfully loads the application at **localhost:3000**, and assets are viewed correctly. Every time a page is accessed, you can see the asset compilation successful in the **devServer** terminal window.
+Running `bundle exec rails server` in another terminal window successfully loads the application at **localhost:3000**, and assets are viewed correctly. Every time a page is accessed, you can see the asset compilation successful in the **devServer** terminal window.
 
 However there are a few problems:
 
