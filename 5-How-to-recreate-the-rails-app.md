@@ -268,7 +268,33 @@ $ nano app/views/pages/home.html.erb
 +            <i class="fas fa-hand-point-right  mr-3"></i>Click me!
 +        </button>
 +</div>
++<%= javascript_packs_with_chunks_tag 'hello_erb' %>
 ```
+
+```bash
+$ nano app/javascript/packs/hello_erb.js.erb
+```
+
+**app/javascript/packs/hello_erb.js.erb**
+```diff
+// Run this example by adding <%%= javascript_pack_tag 'hello_erb' %> to the head of your layout file,
+// like app/views/layouts/application.html.erb. Don't forget to uncomment erb tag after adding it to your layout file.
+
+<% name = 'Erb' %>
+-console.log('Hello world from <%= name %>');
++jQuery(document).ready(() => {
++    $(document).on('click', '#click-me', () => {
++        console.log('Hello world from <%= name %>');
++        alert('Hello world from <%= name %>!');
++    });
++});
+```
+
+Now run `bin/webpack-dev-server` in one window, and `rails s` in another,
+and fire up `localhost:3000`. You should now see a green button
+with a pointing finger icon (this means **Fontawesome** is working),
+and when clicking on the button you should get an alert "Hello World from Erb!",
+this means that jQuery is working!
 
 Let's commit to the local git repo:
 ```bash
