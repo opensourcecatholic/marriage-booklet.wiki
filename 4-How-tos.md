@@ -63,7 +63,7 @@ We also add some more useful gems:
 ```bash
 $ bundle add 'inline_svg' --version '~> 1.7'
 $ bundle add 'i18n-js' --version '~> 3.8'
-$ bundle add 'i18n-tasks' --version '~> 0.9' --group "development, test"
+$ bundle add 'i18n-tasks' --version '~> 0.9' --group 'development, test'
 ```
 
 <!--
