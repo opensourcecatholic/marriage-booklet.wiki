@@ -303,10 +303,110 @@ $ git commit -m "import jquery + fontawesome"
 ```
 
 ### Enable I18n
-We have already added the `i18n-js` gem. Now we need to add the yarn package:
+Rails 6 already includes the I18n API at it's core. So we don't need to add anything extra.
+
+We just need to set things up. From now on, where there's diff syntax highlighting,
+we won't indicate `nano path/to/file/being/edited`, we'll take that for granted.
+
+**app/controllers/application_controller.rb**
+```diff
+class ApplicationController < ActionController::Base
++  def default_url_options
++    { locale: I18n.locale }
++  end
++
++  around_action :switch_locale
++
++  def switch_locale(&action)
++    locale = params[:locale] || I18n.default_locale
++    I18n.with_locale(locale, &action)
++  end
++
+end
+```
+
+**config/application.rb**
+```diff
+    # Don't generate system test files.
+    config.generators.system_tests = nil
+
++   # Permitted locales available for the application: start with English and Italian
++   config.i18n.available_locales = [:en, :it, :es]
++   # Set a default locale as fallback in any case
++   config.i18n.default_locale = :en
+  end
+end
+```
+
+**config/routes.rb**
+```diff
+Rails.application.routes.draw do
+  # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html
++ get '/:locale' => 'pages#home'
+  root to: 'pages#home'
++
++ scope "/:locale" do
++   resources :projects
++ end
+end
+```
+
+**app/views/pages/home.html.erb**
+```diff
+-<h1>Hello World!</h1>
++<h1><%= t('pages.home.helloWorld') %>!</h1>
+<div class="text-center">
+        <button id="click-me" class="p-5 m-4 text-xl text-green-800 bg-green-200 hover:text-green-900 hover:bg-green-100 font-bold uppercase rounded-md inline-block">
+-            <i class="fas fa-hand-point-right  mr-3"></i>Click me!
++            <i class="fas fa-hand-point-right  mr-3"></i><%= t('pages.home.clickMe') %>
+        </button>
+</div>
+<%= javascript_packs_with_chunks_tag 'hello_erb' %>
+```
+
+Now let's deal with the Javascript side of things. We have already added the `i18n-js` gem. Now we need to add the yarn package:
 ```bash
 $ yarn add i18n-js
 ```
+
+Let's generate the basic configuration file with `bundle exec rails generate i18n:js:config`. This creates `config/i18n-js.yml`, though it's pretty empty, it just has some comments to give you somewhat of an idea.
+
+We add this to `config/i18n-js.yml`:
+
+```diff
++translations:
++  - file: "app/javascript/src/translations.js"
++export_i18n_js: false
+```
+
+This will prevent an `i18n.js` file from being unnecessarily created at `public/javascript/`. We don't need that, because webpack will take care of serving all of our javascript.
+
+Then we enable the middleware in `config/application.rb`:
+
+```diff
+config.i18n.default_locale = :en
++ config.middleware.use I18n::JS::Middleware
+```
+
+Then we ran `bundle exec rails i18n:js:export`, which activates the middleware and generates the `translation.js` file at `app/javascript/src/` as we instructed it in the `config/i18n-js.yml` file.
+
+Then in `app/packs/application.js` we add:
+
+```diff
+import "@fortawesome/fontawesome-free/css/all"
++ import I18n from 'i18n-js'
++ window.I18n = I18n
+```
+
+And in `app/views/layout/application.html.erb` we add:
+```diff
+    <%= yield %>
++   <script>
++     I18n.translations = <%== I18n::JS.filtered_translations.to_json %>;
++   </script>
+```
+
+Now the `I18n` object is available in a browser console, and `I18n.translations` is correctly loaded with the translation strings.
 
 ### Create the Projects scaffolding
 
