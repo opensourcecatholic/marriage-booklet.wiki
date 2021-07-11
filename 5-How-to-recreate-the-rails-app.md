@@ -435,7 +435,12 @@ es:
 +     helloWorld: Hola Mundo
 ```
 
-Let's test that everything is working. Run `bin/webpack-dev-server` and `rails s`, then open `localhost:3000/es`.
+Let's test that everything is working. Run `bin/webpack-dev-server` and `rails s`.
+
+* Opening `localhost:3000/en` in our browser, we should see `Hello World!` and the green button with `Click me!`
+* Opening `localhost:3000/es` in our browser, we should see `Hola Mundo!` and the green button with `Haz click en mi!`
+* Opening `localhost:3000/it` in our browser, we should see `Ciao Mondo!` and the green button with `Cliccami!`
+* Opening `localhost:3000` in our browser should default to English
 
 Now let's deal with the Javascript side of things. We have already added the `i18n-js` gem. Now we need to add the yarn package:
 ```console
