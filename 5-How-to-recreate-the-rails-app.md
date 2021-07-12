@@ -116,7 +116,7 @@ $ git commit -m "create homepage"
 ```
 
 ### Import the Tailwind css framework
-Other than a PostCSS 7 compatible version of Tailwind, we'll add all of our `yarn` packages in one go
+Other than a PostCSS 7 compatible version of Tailwind, we'll add all of our tailwind related `yarn` packages in one go
 ```console
 $ yarn add tailwindcss@npm:@tailwindcss/postcss7-compat postcss@^7 autoprefixer@^9 @tailwindcss/typography @tailwindcss/forms @tailwindcss/line-clamp @tailwindcss/aspect-ratio
 ```
