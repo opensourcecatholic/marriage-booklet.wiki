@@ -8,7 +8,7 @@
 
 ### Initialize the rails app
 
-This will take for granted that you have an active ruby environment, for example with 'rbenv global 3.0.1`.
+This will take for granted that you have an active ruby environment, for example with `rbenv global 3.0.1`.
 
 You also need to have at least the 'rails' gem installed (`gem install rails`).
 
