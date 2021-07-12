@@ -484,6 +484,7 @@ _Which means we don't need `I18n.translations = <%== I18n::JS.filtered_translati
 _However it does not seem that `I18n` in javascript is picking up the **actual** language, set from the URL._
 _So perhaps we need to use `erb` templating here below to set the current locale._
 _And yet, when trying to do this, I'm either ever seeing only English even when accessing for example `localhost:3000/it`, or I'm getting English on document ready and Italian aftwerwards..._
+
 **/\* app/views/layout/application.html.erb \*/**
 ```diff
     <%= yield %>
