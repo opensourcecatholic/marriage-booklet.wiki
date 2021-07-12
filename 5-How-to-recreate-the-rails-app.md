@@ -469,15 +469,21 @@ config.i18n.default_locale = :en
 + config.middleware.use I18n::JS::Middleware
 ```
 
-Then we run `bundle exec rails i18n:js:export`, which activates the middleware and generates the `translation.js` file at `app/javascript/src/` as we instructed it in the `config/i18n-js.yml` file.
+Then we run `bundle exec rails i18n:js:export`, which activates the middleware and generates the `translations.js` file at `app/javascript/src/` as we instructed it in the `config/i18n-js.yml` file.
 
 **/\* app/javascript/packs/application.js \*/**
 ```diff
 import "@fortawesome/fontawesome-free/css/all"
 + import I18n from 'i18n-js'
 + window.I18n = I18n
++ import 'src/translations.js'
 ```
 
+_NOTE : I'm still working on this area of things. If we use `import 'src/translations.js'` above, this should automatically set `I18n.translations`._
+_Which means we don't need `I18n.translations = <%== I18n::JS.filtered_translations.to_json %>;` below._
+_However it does not seem that `I18n` in javascript is picking up the **actual** language, set from the URL._
+_So perhaps we need to use `erb` templating here below to set the current locale._
+_And yet, when trying to do this, I'm either ever seeing only English even when accessing for example `localhost:3000/it`, or I'm getting English on document ready and Italian aftwerwards..._
 **/\* app/views/layout/application.html.erb \*/**
 ```diff
     <%= yield %>
