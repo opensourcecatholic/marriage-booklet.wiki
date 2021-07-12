@@ -10,7 +10,7 @@
 
 This will take for granted that you have an active ruby environment, for example with `rbenv global 3.0.1`.
 
-You also need to have at least the 'rails' gem installed (`gem install rails`).
+You also need to have at least the `rails` gem installed (`gem install rails`).
 
 ```console
 $ rails new marriage-booklet --webpacker=erb --skip-sprockets
