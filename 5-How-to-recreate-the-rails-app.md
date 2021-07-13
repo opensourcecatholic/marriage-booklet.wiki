@@ -52,6 +52,7 @@ Let's add some more useful gems:
 $ bundle add 'inline_svg' --version '~> 1.7'
 $ bundle add 'i18n-js' --version '~> 3.8'
 $ bundle add 'i18n-tasks' --version '~> 0.9' --group 'development, test'
+$ bundle add 'rails-i18n' --version '~> 6.0' --group 'development, test'
 ```
 
 No need to run `bundle` or `bundle install` after using `bundle add`.
