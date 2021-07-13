@@ -606,8 +606,25 @@ Each wedding booklet is referred to as a **project**.
 Each **project** has:
 * a **data model** associated with it
 * **views** which contain all the UI (forms, displays, basically the user facing booklet creation process and display of the results)
-* **controllers** which contain the application logic for managing the **views** in relation to the **model** (? did I get that right?)
+* **controllers** which contain the application logic for managing the **views** in relation to the **model**
 * **routes** which make the views accessible to browser navigation
+
+But first, for added security, we want our resource IDs to be UUIDs (see here for more information: https://pawelurbanek.com/uuid-order-rails).
+
+Let's create the following file:
+
+```bash
+$ touch config/initializers/generators.rb
+```
+
+**/\* config/initializers/generators.rb \*/**
+```diff
++Rails.application.config.generators do |g|
++  g.orm :active_record, primary_key_type: :uuid
++end
+```
+
+Now when we run our scaffolding generators, `ID` fields will automatically be generated as `UUID` fields. And consequently, our resources will be accessed as `localhost:3000/en/projects/b436517a-e294-4211-8312-8576933f2db1` instead of `localhost:3000/en/projects/1`. This can prevent scanning techniques that try to gain access to user's resources / projects by checking one ID at a time starting from 1,2,3 etc.
 
 ```bash
 $ bundle exec rails generate scaffold Project liturgy:integer weddingdate:datetime church:string city:string celebrantNamePrefix:string celebrantFirstName:string celebrantLastName:string brideFirstName:string brideLastName:string groomFirstName:string groomLastName:string
