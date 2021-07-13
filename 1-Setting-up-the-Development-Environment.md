@@ -156,6 +156,13 @@ Could not find rack-proxy-0.7.0 in any of the sources
 Run `bundle install` to install missing gems.
 ```
 
+Since we are using the latest stable version of the `webpacker` gem, you can optionally patch `lib/webpacker/dev_server_runner.rb` so as to allow you to use the `webpack-serve` yarn package instead of the `webpack-dev-server` yarn package when running the `bin/webpack-dev-server` binstub:
+
+```bash
+$ cd $(rbenv prefix)/lib/ruby/gems/3.0.0/gems/webpacker-5.4.0
+$ curl https://github.com/rails/webpacker/commit/31b7a6f31e38d0d45b0e2ab162f28db1afc5ffac.patch | patch -p1
+```
+
 ### Check your environment
 
 You should now be able to see the version of rails when running `bundle exec rails --version`, with an output of `Rails 6.1.3.2`.
