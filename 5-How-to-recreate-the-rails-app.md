@@ -49,7 +49,6 @@ This will install the bcrypt gem, which will be useful for user accounts and log
 Let's add some more useful gems:
 
 ```console
-$ bundle add 'activeuuid'
 $ bundle add 'inline_svg' --version '~> 1.7'
 $ bundle add 'rails-i18n' --version '~> 6.0'
 $ bundle add 'i18n-js' --version '~> 3.8'
