@@ -243,7 +243,7 @@ Basically these are the steps:
    ```
 
 4. You can optionally use `avm` to automatically switch to the correct version of node upon entering the project's directory.
-   Note that this will probably require usage of Node 10 for first setup! (See [here](https://github.com/wbyoung/avn/issues/105)): `nvm install 10.24.1`
+   ***Note that this will probably require usage of Node 10 for first setup! (See [here](https://github.com/wbyoung/avn/issues/105)): `nvm install 10.24.1`***
    ```bash
    $ npm install -g avn avn-nvm avn-n
    $ avn setup
