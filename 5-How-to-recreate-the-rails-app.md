@@ -9,7 +9,7 @@
 
 ### Prepare the Database
 
-You will need to have **PostgreSQL** installed (`sudo apt install postgresql libpq-dev`) and running (`sudo service postgresql start`).
+You will need to have **PostgreSQL** >= v9.3 installed (`sudo apt install postgresql libpq-dev`) and running (`sudo service postgresql start`).
 
 > _If you are installing **PostgreSQL** for the first time, a default user `postgres` will be created, and will be locked._
 > _You will need to set a password for this user: first run `sudo -u postgres psql template1`, then at the Postgres CLI type `\password`._
@@ -30,19 +30,33 @@ You will need to have **PostgreSQL** installed (`sudo apt install postgresql lib
 > _Restart the **PostgreSQL** service `sudo service postgresql restart` and test that the password is working: `psql -U postgres`._
 > _You should be prompted for the password, and it should be accepted as you set it in the previous steps._
 
-Let's create a database user `marriagebooklet` for our application: 
+Let's create a database user `marriage_booklet` for our application: 
 ```bash
-$ sudo createuser -U postgres -d -e -E -l -P -r -s marriagebooklet
+$ sudo createuser -U postgres -d -e -E -l -P -r -s marriage_booklet
 ```
 
 You'll be prompted twice for a password for the new user, then you will be prompted for the `postgres` user password.
 You should then see something like this:
 ```sql
 SELECT pg_catalog.set_config('search_path', '', false);
-CREATE ROLE marriagebooklet PASSWORD '[password-hash-here]' SUPERUSER CREATEDB CREATEROLE INHERIT LOGIN;
+CREATE ROLE marriage_booklet PASSWORD '[password-hash-here]' SUPERUSER CREATEDB CREATEROLE INHERIT LOGIN;
 ```
 
-Test that you can log into the **PostgreSQL CLI** as the new user: `psql -U marriagebooklet template1`.
+Test that you can log into the **PostgreSQL CLI** as the new user: `psql -U marriage_booklet template1`.
+
+Let's create an environment variable with the database password: edit your `~/.bash_profile` or `~/.bashrc` and add these lines at the end:
+```bash
+export MARRIAGE_BOOKLET_DATABASE_USER="marriage_booklet"
+export MARRIAGE_BOOKLET_DATABASE_PASSWORD="[password-here]"
+```
+
+Close your terminal and open a new terminal for the environment variable to be picked up.
+Double check that the environment variables are available: 
+
+```bash
+echo $MARRIAGE_BOOKLET_DATABASE_USER
+echo $MARRIAGE_BOOKLET_DATABASE_PASSWORD
+```
 
 ### Initialize the rails app
 
@@ -62,8 +76,53 @@ This will also initialize a `.git` repository, create a `.ruby-version` file and
 
 So basically bundler is already installed and ready to use.
 
+For first thing let's complete the database setup.
+
 ```console
 $ cd marriage-booklet
+$ nano config/database.yml
+```
+
+You may find that a username of `marriage_booklet` has been inserted automatically, though it's probably commented out.
+Go ahead and uncomment it, you can either leave it as `marriage_booklet` or, even better, use the environment variable we created.
+Same goes for the password. You can leave the database names as is.
+```diff
+development:
+  <<: *default
+  database: marriage_booklet_development
+
+  # The specified database role being used to connect to postgres.
+  # To create additional roles in postgres see `$ createuser --help`.
+  # When left blank, postgres will use the default role. This is
+  # the same name as the operating system user running Rails.
+- #username: marriage_booklet
++ username: <%= ENV['MARRIAGE_BOOKLET_DATABASE_USER'] %>
+
+  # The password associated with the postgres role (username).
+- #password:
++ password: <%= ENV['MARRIAGE_BOOKLET_DATABASE_PASSWORD'] %>
+
+# Warning: The database defined as "test" will be erased and
+# re-generated from your development database when you run "rake".
+# Do not set this db to the same as development or production.
+test:
+  <<: *default
+  database: marriage_booklet_test
+- #username: marriage_booklet
+- #password: 
++ username: <%= ENV['MARRIAGE_BOOKLET_DATABASE_USER'] %>
++ password: <%= ENV['MARRIAGE_BOOKLET_DATABASE_PASSWORD'] %>
+
+production:
+  <<: *default
+  database: marriage_booklet_production
+- #username: marriage_booklet
+- #password:
++ username: <%= ENV['MARRIAGE_BOOKLET_DATABASE_USER'] %>
++ password: <%= ENV['MARRIAGE_BOOKLET_DATABASE_PASSWORD'] %>
+```
+
+```bash
 $ nano Gemfile
 ```
 
@@ -87,7 +146,6 @@ This will install the bcrypt gem, which will be useful for user accounts and log
 Let's add some more useful gems:
 
 ```console
-$ bundle add 'pg'
 $ bundle add 'inline_svg' --version '~> 1.7'
 $ bundle add 'rails-i18n' --version '~> 6.0'
 $ bundle add 'i18n-js' --version '~> 3.8'
