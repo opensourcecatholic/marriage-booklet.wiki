@@ -190,7 +190,7 @@ For simplicity sake, you can use this ready made patch:
 $ curl https://patch-diff.githubusercontent.com/raw/opensourcecatholic/marriage-booklet/pull/7.patch | git apply
 ```
 
-But here is what the patch is doing ste by step:
+But here is what the patch is doing step by step:
 
 **/\* config/routes.rb \*/**
 ```diff
