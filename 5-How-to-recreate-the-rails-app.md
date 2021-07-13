@@ -569,6 +569,24 @@ index 06bc6ab..6fcc1ba 100644
        helloWorld: Ciao Mondo
 ```
 
+Now spin up `bin/webpack-dev-server` in one terminal, `rails s` in another, access `localhost:3000/es` in a browser and open the browser console.
+
+We should not only see our translated button `Haz click en mi!` but we should also see in our browser console:
+
+```console
+hello_erb.js.erb:7 current locale: es, locale: es
+application.js:33 Hola Mundo desde Application JS!
+application.js:34 Hola Mundo desde Application JS!
+```
+
+And now if we click on our button, we should get an alert saying `Hola Mundo desde Erb!`, and we should see in our browser console:
+
+```console
+hello_erb.js.erb:9 current locale: es, locale: es
+hello_erb.js.erb:10 current locale: es, locale: es
+hello_erb.js.erb:11 Hola Mundo desde Erb!
+```
+
 ### Create the Projects scaffolding
 
 Each wedding booklet is referred to as a **project**.
