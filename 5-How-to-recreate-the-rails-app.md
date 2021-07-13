@@ -676,6 +676,13 @@ jQuery(document).ready(() => {
 });
 ```
 
+_Again, we have to deal here with the correct initialization of the I18n object._
+_The only way I could get it to pick up the actual locale as set in the URL, was by setting `I18n` to `window.I18n`._
+_This isn't even documented in any of the issues / solutions published, I found this by trial and error._
+_Perhaps if someone finds a better way we can update this solution,_
+_otherwise for now every time we create a new "top level" script (or entrypoint script)_
+_we will probably have to set `I18n` to `window.I18n`._
+
 Run `i18n-tasks add-missing`, the new `pages.home.helloWorldFrom` key should be added to all translation files.
 
 Let's edit our translations:
