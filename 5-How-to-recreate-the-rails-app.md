@@ -12,6 +12,8 @@ This will take for granted that you have an active ruby environment, for example
 
 You also need to have at least the `rails` gem installed (`gem install rails`).
 
+And you will need to have **PostgreSQL** installed (`sudo apt install postgresql libpq-dev`) and running (`sudo service postgresql start`).
+
 ```console
 $ rails new marriage-booklet --webpacker=erb --skip-sprockets --database=postgresql
 ```
