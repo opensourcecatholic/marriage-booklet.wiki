@@ -456,9 +456,9 @@ end
 
 **/\* config/application.rb \*/**
 ```diff
-    # Don't generate system test files.
-    config.generators.system_tests = nil
-
+    # config.time_zone = "Central Time (US & Canada)"
+    # config.eager_load_paths << Rails.root.join("extras")
++ 
 +   # Permitted locales available for the application: start with English, Italian and Spanish
 +   config.i18n.available_locales = [:en, :it, :es]
 +   # Set a default locale as fallback in any case
