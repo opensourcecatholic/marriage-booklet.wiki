@@ -184,7 +184,13 @@ $ git commit -m "create app"
 ```
 
 ### Create the Home page
-First of all we need to create the home page:
+First of all we need to create the home page. 
+For simplicity sake, you can use this ready made patch:
+```console
+$ curl https://patch-diff.githubusercontent.com/raw/opensourcecatholic/marriage-booklet/pull/7.patch | git apply
+```
+
+But here is what the patch is doing ste by step:
 
 **/\* config/routes.rb \*/**
 ```diff
@@ -210,11 +216,6 @@ $ touch app/controllers/pages_controller.rb
 **/\* app/views/pages/home.html.erb \*/**
 ```diff
 + <h1>Hello World!</h1>
-```
-
-For simplicity sake, you can use this ready made patch:
-```console
-$ curl https://patch-diff.githubusercontent.com/raw/opensourcecatholic/marriage-booklet/pull/7.patch | git apply
 ```
 
 Now if you spin up the app with `rails server` and access `localhost:3000`,
