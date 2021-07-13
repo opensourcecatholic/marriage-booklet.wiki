@@ -443,6 +443,13 @@ Let's test that everything is working. Run `bin/webpack-dev-server` and `rails s
 * Opening `localhost:3000/it` in our browser, we should see `Ciao Mondo!` and the green button with `Cliccami!`
 * Opening `localhost:3000` in our browser should default to English
 
+
+Let's commit to the local git repo:
+```console
+$ git add .
+$ git commit -m "set up i18n"
+```
+
 ### Enable i18n-js
 
 Now let's deal with the Javascript side of things. We have already added the `i18n-js` gem. Now we need to add the yarn package:
@@ -585,6 +592,12 @@ And now if we click on our button, we should get an alert saying `Hola Mundo des
 hello_erb.js.erb:9 current locale: es, locale: es
 hello_erb.js.erb:10 current locale: es, locale: es
 hello_erb.js.erb:11 Hola Mundo desde Erb!
+```
+
+Let's commit to the local git repo:
+```console
+$ git add .
+$ git commit -m "set up i18n-js"
 ```
 
 ### Create the Projects scaffolding
