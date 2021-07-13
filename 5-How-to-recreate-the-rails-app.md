@@ -782,9 +782,39 @@ $ mv app/assets/stylesheets/scaffold.css app/javascript/stylesheets/scaffold.scs
 
 And if we decide to use them, we will have to `import` them in an appropriate place (for example, a project level javascript file).
 
+Now, under the `db/migrate` folder, we should find a migration file. Let's edit that in order to enable generation of **UUID**s in PostgreSQL:
+
+```diff
+class CreateProjects < ActiveRecord::Migration[6.1]
+  def change
++   enable_extension 'pgcrypto'
+    create_table :projects, id: :uuid do |t|
+      t.integer :liturgy
+      t.datetime :weddingdate
+      t.string :church
+      t.string :city
+      t.string :celebrantNamePrefix
+      t.string :celebrantFirstName
+      t.string :celebrantLastName
+      t.string :brideFirstName
+      t.string :brideLastName
+      t.string :groomFirstName
+      t.string :groomLastName
+
+      t.timestamps
+    end
+  end
+end
+```
+
 ```bash
 $ bundle exec rails db:migrate RAILS_ENV=development
 ```
+
+### Extra steps
+
+Implement `@fullhuman/postcss-purgecss` to reduce final file size... See:
+https://web-crunch.com/posts/how-to-install-tailwind-css-using-ruby-on-rails
 
 
 |      «            GO BACK TO THE PREVIOUS SECTION           |           CONTINUE TO THE NEXT SECTION           »      |
