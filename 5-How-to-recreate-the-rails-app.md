@@ -325,6 +325,19 @@ ActiveStorage.start()
 </html>
 ```
 
+Before we start up `bin\webpack-dev-server` let's update `webpack-cli` which will otherwise cause problems if we have patched `lib/webpacker/dev_server_runner.rb` to use the newer `webpack serve`:
+
+**/\* package.json \*/**
+```diff
+    "turbolinks": "^5.2.0",
+    "webpack": "^4.46.0",
+-   "webpack-cli": "^3.3.12"
++   "webpack-cli": "^4.2.0"
+  },
+```
+
+Update the package: `yarn install`.
+
 Now you can start up `bin/webpack-dev-server` in one terminal window, it should compile successfully,
 and then start up `rails s` in another terminal window. Now when accessing `localhost:3000`
 you should see "Hello World!" with a black background and white text.
