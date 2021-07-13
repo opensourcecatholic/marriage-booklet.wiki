@@ -50,9 +50,9 @@ Let's add some more useful gems:
 
 ```console
 $ bundle add 'inline_svg' --version '~> 1.7'
+$ bundle add 'rails-i18n' --version '~> 6.0'
 $ bundle add 'i18n-js' --version '~> 3.8'
 $ bundle add 'i18n-tasks' --version '~> 0.9' --group 'development, test'
-$ bundle add 'rails-i18n' --version '~> 6.0' --group 'development, test'
 ```
 
 No need to run `bundle` or `bundle install` after using `bundle add`.
@@ -289,7 +289,9 @@ $ git commit -m "import jquery + fontawesome"
 ```
 
 ### Enable I18n
-Rails 6 already includes the I18n API at it's core. We have also already added the `i18n-tasks` gem.
+Rails 6 already includes the I18n API at it's core. We have also already added the `rails-i18n` gem and the `i18n-tasks` gem:
+* `rails-i18n` provides the basic localization info (such as full and abbreviated names of the days of the week, full and abbreviated names of the months, the order in which ***day***, ***month*** and ***year*** should appear in rails views... basic error messages...) for those locales that have been enabled for the application; the actual translation strings are not in fact included in the Rails I18n API, and without this gem we would have to manually recreate and translate these strings as found [here](https://github.com/svenfuchs/rails-i18n/tree/master/rails/locale)
+* `i18n-tasks` provides some useful maintenance scripts, which allow you to, for example, automatically add new translations keys defined in rails views (`erb` files) to the `.yml` translation files in `config/locales`
 
 Copy the default configuration file for `i18n-tasks`:
 
