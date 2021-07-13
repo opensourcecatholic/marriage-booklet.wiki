@@ -270,6 +270,7 @@ Add the official tailwind plugins:
 Import the tailwind framework into the CSS workflow:
 ```console
 $ mkdir app/javascript/stylesheets
+$ touch app/javascript/stylesheets/application.scss
 ```
 
 **/\* app/javascript/stylesheets/application.scss \*/**
