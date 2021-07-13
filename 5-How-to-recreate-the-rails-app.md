@@ -671,12 +671,12 @@ jQuery(document).ready(() => {
 -       console.log('Hello world from <%= name %>');
 -       alert('Hello world from <%= name %>!');
 +       console.log(I18n.t('pages.home.helloWorldFrom', { name: '<%= name %>' }));
-+       alert(I18n.t('pages.home.helloWordFrom', { name: '<%= name %>' }));
++       alert(I18n.t('pages.home.helloWorldFrom', { name: '<%= name %>' }));
     });
 });
 ```
 
-Run `i18n-tasks add-missing`, the new `pages.home.helloWordFrom` key should be added to all translation files.
+Run `i18n-tasks add-missing`, the new `pages.home.helloWorldFrom` key should be added to all translation files.
 
 Let's edit our translations:
 ```diff
