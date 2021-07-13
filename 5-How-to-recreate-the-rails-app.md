@@ -474,35 +474,55 @@ Then we run `bundle exec rails i18n:js:export`, which activates the middleware a
 **/\* app/javascript/packs/application.js \*/**
 ```diff
 import "@fortawesome/fontawesome-free/css/all"
-+ import I18n from 'i18n-js'
-+ window.I18n = I18n
-+ import 'src/translations.js'
++import('i18n-js').then(({default: I18n}) => {
++    try {
++      if (typeof window.I18n.defaultLocale === "string") {
++        I18n.defaultLocale = window.I18n.defaultLocale
++      }
++    } catch (e) {
++      // Do nothing
++    }
++    try {
++      if (typeof window.I18n.locale === "string") {
++        I18n.locale = window.I18n.locale
++      }
++    } catch (e) {
++      // Do nothing
++    }
++    window.I18n = I18n
++})
++import('src/translations').then(() => {
++    window.I18n.translations = I18n.translations;
++    console.log(I18n.t('pages.home.helloWorldFrom', { name: 'Application JS' }));
++    console.log(window.I18n.t('pages.home.helloWorldFrom', { name: 'Application JS' }));
++})
 ```
 
-_NOTE : I'm still working on this area of things. If we use `import 'src/translations.js'` above, this should automatically set `I18n.translations`._
-_Which means we don't need `I18n.translations = <%== I18n::JS.filtered_translations.to_json %>;` below._
-_However it does not seem that `I18n` in javascript is picking up the **actual** language, set from the URL._
-_So perhaps we need to use `erb` templating here below to set the current locale._
-_And yet, when trying to do this, I'm either ever seeing only English even when accessing for example `localhost:3000/it`, or I'm getting English on document ready and Italian aftwerwards..._
+_NOTE : The reason we have all this is because the locale is not automatically passed from the rails backend to javascript._
+_I wasn't having much luck at accomplishing this until I found [i18n-js issue #603](https://github.com/fnando/i18n-js/issues/603) that mentions this same problem and sends to [i18n-js issue #581](https://github.com/fnando/i18n-js/issues/581#issuecomment-686863166) for a possible solution._
+_After some trial and error, I found a situation that we can work with. But if this can be made better, by all means let me know._
 
 **/\* app/views/layout/application.html.erb \*/**
 ```diff
-    <%= yield %>
+    <%= stylesheet_packs_with_chunks_tag 'application', 'data-turbolinks-track': 'reload' %>
 +   <script>
-+     I18n.translations = <%== I18n::JS.filtered_translations.to_json %>;
++     (function(I18n) {
++       I18n.defaultLocale = "<%= I18n.default_locale %>";
++       I18n.locale = "<%= I18n.locale.to_s %>";
++     }(this.I18n = {}))
 +   </script>
+    <%= javascript_packs_with_chunks_tag 'application', 'data-turbolinks-track': 'reload' %>
 ```
 
 Now the `I18n` object is available in a browser console, and `I18n.translations` is correctly loaded with the translation strings.
+The `console.log` in `application.js` under `import('src/translations')` correctly prints the message in Italian when accessing `localhost:3000/it` (after running `i18n-tasks` below).
 
-Let's test:
+Let's test with javascript interactions on our home page:
 
 **/\* app/javascript/packs/hello_erb.js.erb \*/**
 ```diff
-// Run this example by adding <%%= javascript_pack_tag 'hello_erb' %> to the head of your layout file,
-// like app/views/layouts/application.html.erb. Don't forget to uncomment erb tag after adding it to your layout file.
-
 <% name = 'Erb' %>
++I18n = window.I18n;
 jQuery(document).ready(() => {
     $(document).on('click', '#click-me', () => {
 -       console.log('Hello world from <%= name %>');
