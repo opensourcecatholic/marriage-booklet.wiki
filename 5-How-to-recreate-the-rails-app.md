@@ -1,18 +1,52 @@
-1. [Initialize the rails app](#initialize-the-rails-app)
-2. [Create the Home page](#create-the-home-page)
-3. [Import the Tailwind css framework](#import-the-tailwind-css-framework)
-4. [Import jQuery and Fontawesome](#import-jquery-and-fontawesome)
-5. [Enable I18n](#enable-i18n)
-6. [Enable i18n-js](#enable-i18n-js)
-7. [Create the Projects scaffolding](#create-the-projects-scaffolding)
+1. [Prepare the Database](#prepare-the-database)
+2. [Initialize the rails app](#initialize-the-rails-app)
+3. [Create the Home page](#create-the-home-page)
+4. [Import the Tailwind css framework](#import-the-tailwind-css-framework)
+5. [Import jQuery and Fontawesome](#import-jquery-and-fontawesome)
+6. [Enable I18n](#enable-i18n)
+7. [Enable i18n-js](#enable-i18n-js)
+8. [Create the Projects scaffolding](#create-the-projects-scaffolding)
+
+### Prepare the Database
+
+You will need to have **PostgreSQL** installed (`sudo apt install postgresql libpq-dev`) and running (`sudo service postgresql start`).
+
+> _If you are installing **PostgreSQL** for the first time, a default user `postgres` will be created, and will be locked._
+> _You will need to set a password for this user: first run `sudo -u postgres psql template1`, then at the Postgres CLI type `\password`._
+> _You will be prompted for the new password twice, after which you can exit with `CTRL-D`._
+> _Edit the `pg_hba.conf` file (path `/etc/postgresql/12/main/pg_hba.conf`, according to your Postgres version) and change "peer" to "md5" for both the `postgres` user and `all` users:_
+> ```diff
+> # Database administrative login by Unix domain socket
+> -local      all     postgres     peer
+> +local      all     postgres     md5
+> 
+> # TYPE  DATABASE        USER            ADDRESS                 METHOD
+> 
+> # "local" is for Unix domain socket connections only
+> -local   all             all                                     peer
+> +local   all             all                                     md5
+> ```
+> 
+> _Restart the **PostgreSQL** service `sudo service postgresql restart` and test that the password is working: `psql -U postgres`._
+> _You should be prompted for the password, and it should be accepted as you set it in the previous steps._
+
+Let's create a database user `marriagebooklet` for our application: 
+```bash
+$ sudo createuser -U postgres -d -e -E -l -P -r -s marriagebooklet
+```
+
+You'll be prompted twice for a password for the new user, then you will be prompted for the `postgres` user password.
+You should then see something like this:
+```sql
+SELECT pg_catalog.set_config('search_path', '', false);
+CREATE ROLE marriagebooklet PASSWORD '[password-hash-here]' SUPERUSER CREATEDB CREATEROLE INHERIT LOGIN;
+```
 
 ### Initialize the rails app
 
 This will take for granted that you have an active ruby environment, for example with `rbenv global 3.0.1`.
 
 You also need to have at least the `rails` gem installed (`gem install rails`).
-
-And you will need to have **PostgreSQL** installed (`sudo apt install postgresql libpq-dev`) and running (`sudo service postgresql start`).
 
 ```console
 $ rails new marriage-booklet --webpacker=erb --skip-sprockets --database=postgresql
