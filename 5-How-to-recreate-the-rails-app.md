@@ -529,7 +529,7 @@ Let's add the missing keys to our translation files:
 $ i18n-tasks add-missing
 ```
 
-We should see an output similar to the one above, saying instead `Added two keys`.
+We should see an output similar to the one above, saying instead `Added 8 keys`.
 
 Let's go ahead and translate our strings:
 
