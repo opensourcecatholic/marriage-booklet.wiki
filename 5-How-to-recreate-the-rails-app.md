@@ -338,7 +338,7 @@ Before we start up `bin\webpack-dev-server` let's update `webpack-cli` which wil
 
 Update the package: `yarn install`.
 
-Now you can start up `bin/webpack-dev-server` in one terminal window. If this is the first time you run `bin/webpack-dev-server` since patching `lib/webpacker/dev_server_runner.rb`, you probably don't have the package `"@webpack-cli/serve": "^1.5.1"` among the dependencies in `package.json`, however you should be prompted to allow it to install. Go ahead and let it install. Then run `bin/webpack-dev-server` again, now it should compile successfully.
+Now you can start up `bin/webpack-dev-server` in one terminal window. If this is the first time you run `bin/webpack-dev-server` since patching `lib/webpacker/dev_server_runner.rb`, you probably don't have the package `"@webpack-cli/serve": "^1.5.1"` among the dependencies in `package.json`, however you should be prompted to allow it to install. Go ahead and let it install. Then run `bin/webpack-dev-server` again, now it should compile assets successfully.
 
 Start up `rails s` in another terminal window. Now when accessing `localhost:3000`
 you should see "Hello World!" with a black background and white text.
