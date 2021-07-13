@@ -13,7 +13,7 @@ This will take for granted that you have an active ruby environment, for example
 You also need to have at least the `rails` gem installed (`gem install rails`).
 
 ```console
-$ rails new marriage-booklet --webpacker=erb --skip-sprockets
+$ rails new marriage-booklet --webpacker=erb --skip-sprockets --database=postgresql
 ```
 
 This creates a rails project, enabling webpack and disabling the traditional rails asset pipeline.
@@ -49,6 +49,7 @@ This will install the bcrypt gem, which will be useful for user accounts and log
 Let's add some more useful gems:
 
 ```console
+$ bundle add 'pg'
 $ bundle add 'inline_svg' --version '~> 1.7'
 $ bundle add 'rails-i18n' --version '~> 6.0'
 $ bundle add 'i18n-js' --version '~> 3.8'
