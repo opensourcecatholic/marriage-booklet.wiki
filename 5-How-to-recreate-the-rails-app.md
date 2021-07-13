@@ -42,6 +42,8 @@ SELECT pg_catalog.set_config('search_path', '', false);
 CREATE ROLE marriagebooklet PASSWORD '[password-hash-here]' SUPERUSER CREATEDB CREATEROLE INHERIT LOGIN;
 ```
 
+Test that you can log into the **PostgreSQL CLI** as the new user: `psql -U marriagebooklet template1`.
+
 ### Initialize the rails app
 
 This will take for granted that you have an active ruby environment, for example with `rbenv global 3.0.1`.
