@@ -773,7 +773,7 @@ Now when we run our scaffolding generators, `ID` fields will automatically be ge
 $ bundle exec rails generate scaffold Project liturgy:integer weddingdate:datetime church:string city:string celebrantNamePrefix:string celebrantFirstName:string celebrantLastName:string brideFirstName:string brideLastName:string groomFirstName:string groomLastName:string
 ```
 
-This will create a project resource level stylesheet at `app/assets/stylesheets/projects.css`, as well as a scaffold stylesheet at `app/assets/stylesheets/scaffold.css`. Wait a minute though, we're not using the assets pipeline, we're using webpack. So we need to move the stylesheets:
+This will create a project resource level stylesheet at `app/assets/stylesheets/projects.css`, as well as a scaffold stylesheet at `app/assets/stylesheets/scaffold.css`. **Wait a minute though!** We're not using the **assets pipeline**, we're using **webpack**! So we need to move the stylesheets:
 
 ```bash
 $ mv app/assets/stylesheets/projects.css app/javascript/stylesheets/projects.scss
