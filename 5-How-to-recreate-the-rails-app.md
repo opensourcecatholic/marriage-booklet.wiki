@@ -110,8 +110,6 @@ development:
 test:
   <<: *default
   database: marriage_booklet_test
-- #username: marriage_booklet
-- #password: 
 + username: <%= ENV['MARRIAGE_BOOKLET_DATABASE_USER'] %>
 + password: <%= ENV['MARRIAGE_BOOKLET_DATABASE_PASSWORD'] %>
 
