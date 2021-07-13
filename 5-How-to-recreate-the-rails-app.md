@@ -513,12 +513,14 @@ $ i18n-tasks missing
 
 We should get output something like this:
 ```bash
-Missing translations (2) | i18n-tasks v0.9.34
+Missing translations (4) | i18n-tasks v0.9.34
 +--------+-----------------------+----------------------------------+
 | Locale | Key                   | Value in other locales or source |
 +--------+-----------------------+----------------------------------+
 |  all   | pages.home.clickMe    | app/views/pages/home.html.erb:4  |
 |  all   | pages.home.helloWorld | app/views/pages/home.html.erb:1  |
+|   es   | hello                 | en Hello world                   |
+|   it   | hello                 | en Hello world                   |
 +--------+-----------------------+----------------------------------+
 ```
 
