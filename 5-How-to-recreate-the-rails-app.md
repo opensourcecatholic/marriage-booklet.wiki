@@ -86,6 +86,8 @@ $ nano config/database.yml
 You may find that a username of `marriage_booklet` has been inserted automatically, though it's probably commented out.
 Go ahead and uncomment it, you can either leave it as `marriage_booklet` or, even better, use the environment variable we created.
 Same goes for the password. You can leave the database names as is.
+
+**/\* config/database.yml \*/**
 ```diff
 development:
   <<: *default
