@@ -946,7 +946,7 @@ class SessionsController < ApplicationController
 +       #authenticate user credentials
 +       if !!@user && @user.authenticate(params[:password])
 +           #set session and redirect on success
-+           session[:user_id] = @user.user_id
++           session[:user_id] = @user.id
 +           redirect_to projects_path
 +       else
 +           #error message on fail
