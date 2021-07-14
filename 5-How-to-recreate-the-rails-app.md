@@ -988,6 +988,13 @@ class UsersController < ApplicationController
 end
 ```
 
+Create the views which are useful for users and sessions:
+```bash
+$ touch app/views/sessions/login.html.erb
+$ touch app/views/users/new.html.erb
+$ touch app/views/users/show.html.erb
+$ touch app/views/users/edit.html.erb
+```
 
 ### Extra steps
 
