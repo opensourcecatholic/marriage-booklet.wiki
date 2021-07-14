@@ -5,7 +5,7 @@
 5. [Import jQuery and Fontawesome](#import-jquery-and-fontawesome)
 6. [Enable I18n](#enable-i18n)
 7. [Enable i18n-js](#enable-i18n-js)
-8. [Create the Projects scaffolding](#create-the-projects-scaffolding)
+8. [Scaffold our resources](#scaffold-our-resources)
 
 ### Prepare the Database
 
@@ -740,7 +740,7 @@ $ git add .
 $ git commit -m "set up i18n-js"
 ```
 
-### Create the Projects scaffolding
+### Scaffold our resources
 
 Each wedding booklet is referred to as a **project**.
 Each **project** has:
@@ -907,6 +907,14 @@ You should get an output similar to this:
    -> 0.0258s
 == 20210714081430 CreateJoinTableProjectsUsers: migrated (0.0259s) ============
 ```
+
+And commit to our git history:
+
+```bash
+$ git add .
+$ git commit -m "scaffold resources"
+```
+
 
 ### Extra steps
 
