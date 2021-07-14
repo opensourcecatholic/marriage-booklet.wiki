@@ -844,6 +844,37 @@ _If the operation is aborted with error `PG::UndefinedFunction: ERROR:  function
 _try renaming `db/migrate/##############_enable_uuid_extension.rb` to `db/migrate/0_enable_uuid_extension.rb`._
 _This will ensure that the `enable_uuid_extension` migration is run first._
 
+You should get an output similar to this:
+
+```bash
+== 0 EnableUuidExtension: migrating ===========================================
+-- extension_enabled?("pgcrypto")
+   -> 0.0967s
+-- enable_extension("pgcrypto")
+   -> 0.1910s
+== 0 EnableUuidExtension: migrated (0.2879s) ==================================
+
+== 20210714081351 CreateProjects: migrating ===================================
+-- create_table(:projects, {:id=>:uuid})
+   -> 0.0691s
+== 20210714081351 CreateProjects: migrated (0.0692s) ==========================
+
+== 20210714081408 CreateWeddingPartyMembers: migrating ========================
+-- create_table(:wedding_party_members, {:id=>:uuid})
+   -> 0.0878s
+== 20210714081408 CreateWeddingPartyMembers: migrated (0.0879s) ===============
+
+== 20210714081421 CreateUsers: migrating ======================================
+-- create_table(:users, {:id=>:uuid})
+   -> 0.0264s
+== 20210714081421 CreateUsers: migrated (0.0265s) =============================
+
+== 20210714081430 CreateJoinTableProjectsUsers: migrating =====================
+-- create_join_table(:projects, :users)
+   -> 0.0258s
+== 20210714081430 CreateJoinTableProjectsUsers: migrated (0.0259s) ============
+```
+
 ### Extra steps
 
 Implement `@fullhuman/postcss-purgecss` to reduce final file size... See:
