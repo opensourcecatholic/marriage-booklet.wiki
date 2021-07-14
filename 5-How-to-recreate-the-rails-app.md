@@ -815,6 +815,36 @@ $ mv app/assets/stylesheets/scaffold.css app/javascript/stylesheets/scaffold.scs
 
 And if we decide to use them, we will have to `import` them in an appropriate place (for example, a project level javascript file).
 
+We need to define the relationships in our models:
+
+**/\* app/models/project.rb \*/**
+```diff
+class Project < ApplicationRecord
++ has_and_belongs_to_many :users
+end
+```
+
+**/\* app/models/user.rb \*/**
+```diff
+class User < ApplicationRecord
++ has_and_belongs_to_many :projects
+end
+```
+
+**/\* db/migrate/##############_create_join_table_projects_users.rb \*/**
+```diff
+class CreateJoinTableProjectsUsers < ActiveRecord::Migration[6.1]
+  def change
+    create_join_table :projects, :users do |t|
+-     # t.index [:project_id, :user_id]
+-     # t.index [:user_id, :project_id]
++     t.index [:project_id, :user_id]
++     t.index [:user_id, :project_id]
+    end
+  end
+end
+```
+
 Let's run our migrations, to create the Projects, Users, and WeddingPartyMembers tables:
 
 ```bash
