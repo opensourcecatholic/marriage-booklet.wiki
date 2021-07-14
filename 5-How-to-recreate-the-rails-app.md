@@ -996,6 +996,27 @@ $ touch app/views/users/show.html.erb
 $ touch app/views/users/edit.html.erb
 ```
 
+**/\* app/views/sessions/login.html.erb \*/**
+```diff
++<div>
++    <h2>Log In</h2>
++    <%= form_with(model: user) do |form| %>
++        <div class="field">
++            <%= form.label :username %>
++            <%= form.text_field :username %>
++        </div>
++        <div class="field">
++            <%= form.label :password %>
++            <%= form.password_field :password %>
++        </div>
++        <div class="actions">
++            <%= form.submit %>
++        </div>
++    <% end %>
++</div>
+```
+
+
 ### Extra steps
 
 Implement `@fullhuman/postcss-purgecss` to reduce final file size... See:
