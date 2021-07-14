@@ -786,7 +786,7 @@ end
 Now we can generate our Projects scaffolding, together with the User and WeddingPartyMember models:
 
 ```bash
-$ bundle exec rails generate scaffold Project liturgy:integer weddingdate:datetime church:string city:string celebrantNamePrefix:string celebrantFirstName:string celebrantLastName:string brideFirstName:string brideLastName:string groomFirstName:string groomLastName:string
+$ bundle exec rails generate scaffold Project liturgy:integer weddingdate:datetime church:string city:string celebrantNamePrefix:string celebrantFirstName:string celebrantLastName:string brideFirstName:string brideLastName:string groomFirstName:string groomLastName:string isSecured:boolean
 $ bundle exec rails generate model WeddingPartyMember firstName:string lastName:string role:integer relationship:integer relationshipTo:string project:references
 $ bundle exec rails generate model User username:string email:string role:integer password_digest:string
 $ bundle exec rails generate migration CreateJoinTableProjectsUsers projects users
@@ -841,6 +841,11 @@ class CreateJoinTableProjectsUsers < ActiveRecord::Migration[6.1]
     end
   end
 end
+```
+
+**/\* db/migrate/##############_create_projects.rb \*/**
+```diff
++ t.boolean :isSecured, :null => false,:default =>1
 ```
 
 Let's run our migrations, to create the Projects, Users, and WeddingPartyMembers tables:
