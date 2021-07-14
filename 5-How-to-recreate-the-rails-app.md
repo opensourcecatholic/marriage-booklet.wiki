@@ -786,6 +786,12 @@ class EnableUuidExtension < ActiveRecord::Migration[6.1]
 end
 ```
 
+And run the migration:
+```bash
+$ bin/rails db:migrate
+```
+
+Now we can generate our Projects scaffolding, together with the User and WeddingPartyMember models:
 
 ```bash
 $ bundle exec rails generate scaffold Project liturgy:integer weddingdate:datetime church:string city:string celebrantNamePrefix:string celebrantFirstName:string celebrantLastName:string brideFirstName:string brideLastName:string groomFirstName:string groomLastName:string
