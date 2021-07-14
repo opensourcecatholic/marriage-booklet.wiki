@@ -8,14 +8,18 @@ like Active Record and routing.
 
 In order to set up the development environment, the following steps will be taken:
 
-1. [Clone a fork of the project repository](#clone-a-fork-of-the-project-repository)
-2. [Install Ruby](#install-ruby)
-3. [Install Bundler](#install-bundler)
-4. [Install ruby gem dependencies](#install-ruby-gem-dependencies)
-5. [Check your environment](#check-your-environment)
-6. [Install NodeJS dependencies](#install-nodejs-dependencies)
-7. [Compile assets](#compile-assets)
-8. [Run the App](#run-the-app)
+1. [Set up the Database](#set-up-the-database)
+2. [Clone a fork of the project repository](#clone-a-fork-of-the-project-repository)
+3. [Install Ruby](#install-ruby)
+4. [Install Bundler](#install-bundler)
+5. [Install ruby gem dependencies](#install-ruby-gem-dependencies)
+6. [Check your environment](#check-your-environment)
+7. [Install NodeJS dependencies](#install-nodejs-dependencies)
+8. [Compile assets](#compile-assets)
+9. [Run the App](#run-the-app)
+
+### Set up the Database
+Since the application uses a PostgreSQL database, you will have to have a running instance of **PostgreSQL**.
 
 ### Clone a fork of the project repository
 
