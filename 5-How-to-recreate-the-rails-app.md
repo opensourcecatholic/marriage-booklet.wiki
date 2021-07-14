@@ -791,6 +791,12 @@ And run the migration:
 $ bin/rails db:migrate
 ```
 
+This should give us an output something like this:
+```bash
+== 20210714061726 EnableUuidExtension: migrating ==============================
+== 20210714061726 EnableUuidExtension: migrated (0.0000s) =====================
+```
+
 Now we can generate our Projects scaffolding, together with the User and WeddingPartyMember models:
 
 ```bash
@@ -806,30 +812,7 @@ $ mv app/assets/stylesheets/scaffold.css app/javascript/stylesheets/scaffold.scs
 
 And if we decide to use them, we will have to `import` them in an appropriate place (for example, a project level javascript file).
 
-Now, under the `db/migrate` folder, we should find a migration file. Let's edit that in order to enable generation of **UUID**s in PostgreSQL:
-
-```diff
-class CreateProjects < ActiveRecord::Migration[6.1]
-  def change
-+   enable_extension 'pgcrypto'
-    create_table :projects, id: :uuid do |t|
-      t.integer :liturgy
-      t.datetime :weddingdate
-      t.string :church
-      t.string :city
-      t.string :celebrantNamePrefix
-      t.string :celebrantFirstName
-      t.string :celebrantLastName
-      t.string :brideFirstName
-      t.string :brideLastName
-      t.string :groomFirstName
-      t.string :groomLastName
-
-      t.timestamps
-    end
-  end
-end
-```
+Let's run our migrations, to create the Projects, Users, and WeddingPartyMembers tables:
 
 ```bash
 $ bundle exec rails db:migrate RAILS_ENV=development
