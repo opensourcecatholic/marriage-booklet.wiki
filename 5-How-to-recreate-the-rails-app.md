@@ -938,6 +938,25 @@ $ bundle exec rails generate controller Users
 $ bundle exec rails generate controller Sessions
 ```
 
+**/\* app/controllers/sessions_controller.rb \*/**
+```diff
+class SessionsController < ApplicationController
++   def create
++       @user = User.where(username: params[:username]).or(User.where(email: params[:username]))
++       #authenticate user credentials
++       if !!@user && @user.authenticate(params[:password])
++           #set session and redirect on success
++           session[:user_id] = @user.user_id
++           redirect_to projects_path
++       else
++           #error message on fail
++           message = "Something went wrong! Make sure your username and password are correct."
++           redirect_to login_path, notice: message
++       end
++   end
+end
+```
+
 ### Extra steps
 
 Implement `@fullhuman/postcss-purgecss` to reduce final file size... See:
