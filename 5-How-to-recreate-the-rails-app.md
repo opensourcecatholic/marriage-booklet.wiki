@@ -122,14 +122,11 @@ production:
 + password: <%= ENV['MARRIAGE_BOOKLET_DATABASE_PASSWORD'] %>
 ```
 
-Now run `bundle exec rails db:setup`. This should create the `development` and `test` databases:
+Now run `bundle exec rails db:create`. This should create the `development` and `test` databases:
 ```console
 Created database 'marriage_booklet_development'
 Created database 'marriage_booklet_test'
-~/development/marriage-booklet/db/schema.rb doesn't exist yet. Run `bin/rails db:migrate` to create it, then try again. If you do not intend to use a database, you should instead alter ~/development/marriage-booklet/config/application.rb to limit the frameworks that will be loaded.
 ```
-
-Don't worry about the `schema.rb doesn't exist yet` warning, we haven't defined any schemas yet.
 
 Now let's put all of our needed gems into place.
 
