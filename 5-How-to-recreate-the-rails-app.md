@@ -932,6 +932,12 @@ module ApplicationHelper
 end
 ```
 
+Let's generate controllers for Users and Sessions:
+```bash
+$ bundle exec rails generate controller Users
+$ bundle exec rails generate controller Sessions
+```
+
 ### Extra steps
 
 Implement `@fullhuman/postcss-purgecss` to reduce final file size... See:
