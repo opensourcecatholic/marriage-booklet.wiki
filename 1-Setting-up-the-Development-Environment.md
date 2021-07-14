@@ -19,7 +19,55 @@ In order to set up the development environment, the following steps will be take
 9. [Run the App](#run-the-app)
 
 ### Set up the Database
-Since the application uses a PostgreSQL database, you will have to have a running instance of **PostgreSQL**.
+Since the application uses a PostgreSQL database, you will need to have **PostgreSQL** >= v9.3 installed (`sudo apt install postgresql libpq-dev`) and running (`sudo service postgresql start`).
+
+> _If you are installing **PostgreSQL** for the first time, a default user `postgres` will be created, and will be locked._
+> _You will need to set a password for this user: first run `sudo -u postgres psql template1`, then at the Postgres CLI type `\password`._
+> _You will be prompted for the new password twice, after which you can exit with `CTRL-D`._
+> _Edit the `pg_hba.conf` file (path `/etc/postgresql/12/main/pg_hba.conf`, according to your Postgres version) and change "peer" to "md5" for both the `postgres` user and `all` users:_
+> ```diff
+> # Database administrative login by Unix domain socket
+> -local      all     postgres     peer
+> +local      all     postgres     md5
+> 
+> # TYPE  DATABASE        USER            ADDRESS                 METHOD
+> 
+> # "local" is for Unix domain socket connections only
+> -local   all             all                                     peer
+> +local   all             all                                     md5
+> ```
+> 
+> _Restart the **PostgreSQL** service `sudo service postgresql restart` and test that the password is working: `psql -U postgres`._
+> _You should be prompted for the password, and it should be accepted as you set it in the previous steps._
+
+Let's create a database user `marriage_booklet` for our application: 
+```bash
+$ sudo createuser -U postgres -d -e -E -l -P -r -s marriage_booklet
+```
+
+You'll be prompted twice for a password for the new user, then you will be prompted for the `postgres` user password.
+You should then see something like this:
+```sql
+SELECT pg_catalog.set_config('search_path', '', false);
+CREATE ROLE marriage_booklet PASSWORD '[password-hash-here]' SUPERUSER CREATEDB CREATEROLE INHERIT LOGIN;
+```
+
+Test that you can log into the **PostgreSQL CLI** as the new user: `psql -U marriage_booklet template1`.
+
+Let's create an environment variable with the database password: edit your `~/.bash_profile` or `~/.bashrc` and add these lines at the end:
+```bash
+export MARRIAGE_BOOKLET_DATABASE_USER="marriage_booklet"
+export MARRIAGE_BOOKLET_DATABASE_PASSWORD="[password-here]"
+```
+
+Close your terminal and open a new terminal for the environment variable to be picked up.
+Double check that the environment variables are available: 
+
+```bash
+echo $MARRIAGE_BOOKLET_DATABASE_USER
+echo $MARRIAGE_BOOKLET_DATABASE_PASSWORD
+```
+
 
 ### Clone a fork of the project repository
 
