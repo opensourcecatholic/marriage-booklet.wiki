@@ -909,6 +909,14 @@ You should get an output similar to this:
 == 20210714081430 CreateJoinTableProjectsUsers: migrated (0.0259s) ============
 ```
 
+And since we defined `:liturgy` as an enum in our model, we'll have to fix the form to account for that:
+
+**/\* app/views/projects/_form.html.erb \*/**
+```diff
+-    <%= form.number_field :liturgy %>
++    <%= form.select :liturgy, Project.liturgies.keys.map{ |key, value| [key.titleize, key] } %>
+```
+
 And commit to our git history:
 
 ```bash
