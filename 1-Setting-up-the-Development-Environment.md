@@ -14,9 +14,10 @@ In order to set up the development environment, the following steps will be take
 4. [Install Bundler](#install-bundler)
 5. [Install ruby gem dependencies](#install-ruby-gem-dependencies)
 6. [Check your environment](#check-your-environment)
-7. [Install NodeJS dependencies](#install-nodejs-dependencies)
-8. [Compile assets](#compile-assets)
-9. [Run the App](#run-the-app)
+7. [Load the database schema](#load-the-database-schema)
+8. [Install NodeJS dependencies](#install-nodejs-dependencies)
+9. [Compile assets](#compile-assets)
+10. [Run the App](#run-the-app)
 
 ### Set up the Database
 Since the application uses a PostgreSQL database, you will need to have **PostgreSQL** >= v9.3 installed (`sudo apt install postgresql libpq-dev`) and running (`sudo service postgresql start`).
@@ -232,9 +233,12 @@ Rack version              2.2.3
 Middleware                Webpacker::DevServerProxy, ActionDispatch::HostAuthorization, Rack::Sendfile, ActionDispatch::Static, ActionDispatch::Executor, ActiveSupport::Cache::Strategy::LocalCache::Middleware, Rack::Runtime, Rack::MethodOverride, ActionDispatch::RequestId, ActionDispatch::RemoteIp, Sprockets::Rails::QuietAssets, Rails::Rack::Logger, ActionDispatch::ShowExceptions, ActionDispatch::DebugExceptions, ActionDispatch::ActionableExceptions, ActionDispatch::Reloader, ActionDispatch::Callbacks, ActiveRecord::Migration::CheckPending, ActionDispatch::Cookies, ActionDispatch::Session::CookieStore, ActionDispatch::Flash, ActionDispatch::ContentSecurityPolicy::Middleware, ActionDispatch::PermissionsPolicy::Middleware, Rack::Head, Rack::ConditionalGet, Rack::ETag, Rack::TempfileReaper
 Application root          ~/development/marriage-booklet
 Environment               development
-Database adapter          sqlite3
+Database adapter          postgresql
 Database schema version   0
 ```
+
+### Load the database schema
+Run `bundle exec rails db:setup`. This will create the `development` and `test` databases and load the current `schema`.
 
 ### Install NodeJS dependencies
 
