@@ -991,8 +991,8 @@ end
 Again, the controller generators will automatically create stylesheets, let's move them for our webpack setup:
 
 ```bash
-$ mv app/assets/stylesheets/user.css app/javascript/stylesheets/user.scss
-$ mv app/assets/stylesheets/session.css app/javascript/stylesheets/session.scss
+$ mv app/assets/stylesheets/users.css app/javascript/stylesheets/user.scss
+$ mv app/assets/stylesheets/sessions.css app/javascript/stylesheets/session.scss
 ```
 
 Create the views which are useful for users and sessions:
