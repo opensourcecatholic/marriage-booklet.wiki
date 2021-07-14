@@ -6,6 +6,7 @@
 6. [Enable I18n](#enable-i18n)
 7. [Enable i18n-js](#enable-i18n-js)
 8. [Scaffold our resources](#scaffold-our-resources)
+9. [Set up optional user login](#set-up-optional-user-login)
 
 ### Prepare the Database
 
@@ -915,6 +916,21 @@ $ git add .
 $ git commit -m "scaffold resources"
 ```
 
+### Set up optional user login
+Let's define some helper functions for determining whether a user is logged in, and if so the current user's information:
+
+**/\* app/helpers/application_helper.rb \*/**
+```diff
+module ApplicationHelper
++   def logged_in?
++       !!session[:user_id]
++   end
++
++   def current_user
++       @current_user ||= User.find_by_id(session[:user_id]) if !!session[:user_id]
++   end
+end
+```
 
 ### Extra steps
 
