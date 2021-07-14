@@ -942,7 +942,7 @@ $ bundle exec rails generate controller Sessions
 ```diff
 class SessionsController < ApplicationController
 +   def create
-+       @user = User.where(username: params[:username]).or(User.where(email: params[:username]))
++       @user = User.where(username: params[:username]).or(User.where(email: params[:username])).first
 +       #authenticate user credentials
 +       if !!@user && @user.authenticate(params[:password])
 +           #set session and redirect on success
@@ -968,7 +968,7 @@ class UsersController < ApplicationController
 +   def create
 +       @user = User.new(user_params)
 +       if @user.save
-+           session[:user_id] = @user.user_id
++           session[:user_id] = @user.id
 +           redirect_to projects_path
 +       else
 +           render :new
