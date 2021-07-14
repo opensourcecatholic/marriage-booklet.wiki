@@ -1089,6 +1089,13 @@ $ touch app/views/users/_form.html.erb
 +<%= link_to 'Back', projects_path %>
 ```
 
+And last of all, define the routes:
+
+**/\* config/routes.rb \*/**
+```diff
++
+```
+
 ### Extra steps
 
 Implement `@fullhuman/postcss-purgecss` to reduce final file size... See:
