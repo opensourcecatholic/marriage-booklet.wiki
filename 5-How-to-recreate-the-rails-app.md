@@ -947,11 +947,22 @@ class SessionsController < ApplicationController
 +       if !!@user && @user.authenticate(params[:password])
 +           #set session and redirect on success
 +           session[:user_id] = @user.id
-+           redirect_to projects_path
++           respond_to do |format|
++               format.html { redirect_to projects_url, notice: "User was successfully logged in as #{@user.username}." }
++               format.json { head :no_content }
++           end
 +       else
 +           #error message on fail
 +           message = "Something went wrong! Make sure your username and password are correct."
 +           redirect_to login_path, notice: message
++       end
++   end
++
++   def destroy
++       session.clear
++       respond_to do |format|
++           format.html { redirect_to projects_url, notice: "User was successfully logged out." }
++           format.json { head :no_content }
 +       end
 +   end
 end
