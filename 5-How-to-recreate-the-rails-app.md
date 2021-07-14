@@ -790,7 +790,7 @@ Now we can generate our Projects scaffolding, together with the User and Wedding
 
 ```bash
 $ bundle exec rails generate scaffold Project liturgy:integer weddingdate:datetime church:string city:string celebrantNamePrefix:string celebrantFirstName:string celebrantLastName:string brideFirstName:string brideLastName:string groomFirstName:string groomLastName:string
-$ bundle exec rails generate model WeddingPartyMember partyMemberFirstName:string partyMemberLastName:string partyMemberRole:integer partyMemberRelationship:string project:references
+$ bundle exec rails generate model WeddingPartyMember firstName:string lastName:string role:integer relationship:integer relationshipTo:string project:references
 $ bundle exec rails generate model User username:string email:string role:integer password_digest:string
 $ bundle exec rails generate migration CreateJoinTableProjectsUsers projects users
 ```
@@ -804,12 +804,13 @@ $ mv app/assets/stylesheets/scaffold.css app/javascript/stylesheets/scaffold.scs
 
 And if we decide to use them, we will have to `import` them in an appropriate place (for example, a project level javascript file).
 
-We need to define the relationships in our models:
+We need to define the relationships in our models, and we'll also define our **ENUM**s while we're at it:
 
 **/\* app/models/project.rb \*/**
 ```diff
 class Project < ApplicationRecord
 + has_and_belongs_to_many :users
++ enum liturgy: { withMass: 0, withoutMass: 1, catholicNonCatholic: 2 }, _prefix: true
 end
 ```
 
@@ -817,6 +818,16 @@ end
 ```diff
 class User < ApplicationRecord
 + has_and_belongs_to_many :projects
++ enum role: { bride: 0, groom: 1, celebrant: 2, guest: 3 }, _prefix: true
+end
+```
+
+**/\* app/models/wedding_party_member.rb \*/**
+```diff
+class WeddingPartyMember < ApplicationRecord
+  belongs_to :project
++   enum role: { bridesmaid: 0, groomsman: 1, ringbearer: 2, flowergirl: 3, fatherbride: 4, motherbride: 5, fathergroom: 6, mothergroom: 7, bestman: 8, maidofhonor: 9, matronofhonor: 10 }, _prefix: true
++   enum relationship: { undefined: 0, father: 1, mother: 2, grandfather: 3, grandmother: 4, brother: 5, sister: 6, aunt: 7, uncle: 8, cousin: 9, nephew: 10, niece: 11, relative: 12, friend: 13, stepfather: 14, stepmother: 15, stepbrother: 16, stepsister: 17, greatgrandfather: 18, greatgrandmother: 19, greatuncle: 20, greataunt: 21 }, _prefix: true
 end
 ```
 
