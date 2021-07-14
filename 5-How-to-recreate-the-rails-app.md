@@ -1100,7 +1100,14 @@ And last of all, define the routes:
 
 **/\* config/routes.rb \*/**
 ```diff
-+
+    resources :projects
++    resources :users, only: [:new, :create, :edit, :show, :update, :destroy]
++    get '/login', to: 'sessions#login'
++    post '/login', to: 'sessions#create'
++    post '/logout', to: 'sessions#destroy'
++    get '/logout', to: 'sessions#destroy'
+  end
+end
 ```
 
 ### Extra steps
