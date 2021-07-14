@@ -786,17 +786,6 @@ class EnableUuidExtension < ActiveRecord::Migration[6.1]
 end
 ```
 
-And run the migration:
-```bash
-$ bin/rails db:migrate
-```
-
-This should give us an output something like this:
-```bash
-== 20210714061726 EnableUuidExtension: migrating ==============================
-== 20210714061726 EnableUuidExtension: migrated (0.0000s) =====================
-```
-
 Now we can generate our Projects scaffolding, together with the User and WeddingPartyMember models:
 
 ```bash
@@ -850,6 +839,10 @@ Let's run our migrations, to create the Projects, Users, and WeddingPartyMembers
 ```bash
 $ bundle exec rails db:migrate RAILS_ENV=development
 ```
+
+_If the operation is aborted with error `PG::UndefinedFunction: ERROR:  function gen_random_uuid() does not exist`,_
+_try renaming `db/migrate/##############_enable_uuid_extension.rb` to `db/migrate/0_enable_uuid_extension.rb`._
+_This will ensure that the `enable_uuid_extension` migration is run first._
 
 ### Extra steps
 
