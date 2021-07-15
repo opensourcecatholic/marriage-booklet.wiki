@@ -959,9 +959,12 @@ class SessionsController < ApplicationController
 +               format.json { head :no_content }
 +           end
 +       else
-+           #error message on fail
-+           message = "Something went wrong! Make sure your username and password are correct."
-+           redirect_to login_path, notice: message
++           respond_to do |format|
++               #error message on fail
++               message = "Something went wrong! Make sure your username and password are correct."
++               format.html { redirect_to login_url, notice: message }
++               format.json { head :no_content }
++           end
 +       end
 +   end
 +
