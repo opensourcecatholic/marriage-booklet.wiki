@@ -984,8 +984,9 @@ end
       if @user.save
 +        session[:user_id] = @user.id
 -        format.html { redirect_to @user, notice: "User was successfully created." }
+-        format.json { render :show, status: :created, location: @user }
 +        format.html { redirect_to projects_path, notice: "User was successfully created." }
-        format.json { render :show, status: :created, location: @user }
++        format.json { render :show, status: :created, location: projects_path }
       else
         format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @user.errors, status: :unprocessable_entity }
@@ -998,8 +999,9 @@ end
     respond_to do |format|
       if @user.update(user_params)
 -        format.html { redirect_to @user, notice: "User was successfully updated." }
+-        format.json { render :show, status: :ok, location: @user }
 +        format.html { redirect_to projects_path, notice: "User was successfully updated." }
-        format.json { render :show, status: :ok, location: @user }
++        format.json { render :show, status: :ok, location: projects_path }
       else
         format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @user.errors, status: :unprocessable_entity }
