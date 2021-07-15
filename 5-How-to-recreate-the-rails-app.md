@@ -988,8 +988,8 @@ end
 +        session[:user_id] = @user.id
 -        format.html { redirect_to @user, notice: "User was successfully created." }
 -        format.json { render :show, status: :created, location: @user }
-+        format.html { redirect_to projects_path, notice: "User was successfully created." }
-+        format.json { render :show, status: :created, location: projects_path }
++        format.html { redirect_to projects_url, notice: "User was successfully created." }
++        format.json { render :show, status: :created, location: projects_url }
       else
         format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @user.errors, status: :unprocessable_entity }
@@ -1003,14 +1003,20 @@ end
       if @user.update(user_params)
 -        format.html { redirect_to @user, notice: "User was successfully updated." }
 -        format.json { render :show, status: :ok, location: @user }
-+        format.html { redirect_to projects_path, notice: "User was successfully updated." }
-+        format.json { render :show, status: :ok, location: projects_path }
++        format.html { redirect_to projects_url, notice: "User was successfully updated." }
++        format.json { render :show, status: :ok, location: projects_url }
       else
         format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @user.errors, status: :unprocessable_entity }
       end
     end
   end
+#[...]
+  # DELETE /users/1 or /users/1.json
+  def destroy
+    @user.destroy
++    session.clear
+
 ```
 
 Again, the controller generators will automatically create stylesheets, let's move them for our webpack setup:
