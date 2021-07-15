@@ -940,9 +940,8 @@ module ApplicationHelper
 end
 ```
 
-Let's generate controllers for Users and Sessions:
+Let's generate a controller for Sessions:
 ```bash
-$ bundle exec rails generate controller Users
 $ bundle exec rails generate controller Sessions
 ```
 
@@ -978,33 +977,35 @@ end
 
 **/\* app/controllers/users_controller.rb \*/**
 ```diff
-class UsersController < ApplicationController
-+
-+   def new
-+       @user = User.new
-+   end
-+
-+   def create
-+       @user = User.new(user_params)
-+       if @user.save
-+           session[:user_id] = @user.id
-+           redirect_to projects_path
-+       else
-+           render :new
-+       end
-+   end
-+
-+   def show
-+       @user = User.find(params[:id])
-+   end
-+
-+   private
-+
-+   def user_params
-+       params.require(:user).permit(:username, :email, :password)
-+   end
-+
-end
+  def create
+    @user = User.new(user_params)
+
+    respond_to do |format|
+      if @user.save
++        session[:user_id] = @user.id
+-        format.html { redirect_to @user, notice: "User was successfully created." }
++        format.html { redirect_to projects_path, notice: "User was successfully created." }
+        format.json { render :show, status: :created, location: @user }
+      else
+        format.html { render :new, status: :unprocessable_entity }
+        format.json { render json: @user.errors, status: :unprocessable_entity }
+      end
+    end
+  end
+#[...]
+  # PATCH/PUT /users/1 or /users/1.json
+  def update
+    respond_to do |format|
+      if @user.update(user_params)
+-        format.html { redirect_to @user, notice: "User was successfully updated." }
++        format.html { redirect_to projects_path, notice: "User was successfully updated." }
+        format.json { render :show, status: :ok, location: @user }
+      else
+        format.html { render :edit, status: :unprocessable_entity }
+        format.json { render json: @user.errors, status: :unprocessable_entity }
+      end
+    end
+  end
 ```
 
 Again, the controller generators will automatically create stylesheets, let's move them for our webpack setup:
