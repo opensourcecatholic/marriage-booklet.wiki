@@ -7,6 +7,7 @@
 7. [Enable i18n-js](#enable-i18n-js)
 8. [Scaffold our resources](#scaffold-our-resources)
 9. [Set up optional user login](#set-up-optional-user-login)
+10. [Create custom i18n-tasks scanner](#create-custom-i18n-tasks-scanner)
 
 ### Prepare the Database
 
@@ -1076,6 +1077,49 @@ Rails.application.routes.draw do
   end
 end
 ```
+
+### Create custom i18n-tasks scanner
+
+Seeing that form labels can be translated by simply adding `activerecord.attributes.[model].[attribute]` keys to our translation files (see [here](https://api.rubyonrails.org/classes/ActionView/Helpers/FormHelper.html#method-i-label)),
+let's create a custom scanner for `i18n-tasks` which will detect form labels as created by the **scaffolding generator**,
+and add the corresponding keys to our translation files:
+
+```bash
+$ touch lib/tasks/scan_resource_form_labels.rb
+```
+
+*** lib/tasks/scan_resource_form_labels.rb ***
+```diff
++require 'i18n/tasks/scanners/file_scanner'
++class ScanResourceFormLabels < I18n::Tasks::Scanners::FileScanner
++  include I18n::Tasks::Scanners::OccurrenceFromPosition
++
++  # @return [Array<[absolute key, Results::Occurrence]>]
++  def scan_file(path)
++    text = read_file(path)
++    text.scan(/^\s*<%= f(?:orm){0,1}.label :(.*) %>$/).map do |attribute|
++      occurrence = occurrence_from_position(
++          path, text, Regexp.last_match.offset(0).first)
++      model = File.dirname(path).split('/').last
++      # p "================"
++      # p model
++      # p attribute
++      # p ["activerecord.attributes.%s.%s" % [model, attribute.first], occurrence]
++      # p "================"
++      ["activerecord.attributes.%s.%s" % [model, attribute.first], occurrence]
++    end
++  end
++end
++
++I18n::Tasks.add_scanner 'ScanResourceFormLabels'
+```
+
+Then we just need to add the new scanner to the bottom of our `config/i18n-tasks.yml`:
+```diff
++<% require './lib/tasks/scan_resource_form_labels.rb' %>
+```
+
+Now when we run `i18n-tasks missing`, we should get all the keys corresponding to the form labels.
 
 ### Extra steps
 
