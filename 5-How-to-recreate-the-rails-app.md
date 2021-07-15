@@ -1024,6 +1024,7 @@ $ touch app/views/sessions/login.html.erb
 
 **/\* app/views/sessions/login.html.erb \*/**
 ```diff
++<p id="notice"><%= notice %></p>
 +<div>
 +    <h2>Log In</h2>
 +    <%= form_with do |form| %>
@@ -1040,6 +1041,8 @@ $ touch app/views/sessions/login.html.erb
 +        </div>
 +    <% end %>
 +</div>
++<%= link_to 'Register', new_user_path %>
++<%= link_to 'Home', root_path %>
 ```
 
 In our routes we have to place `resources :users` within the `:locale` scope, and create our session login / logout routes:
