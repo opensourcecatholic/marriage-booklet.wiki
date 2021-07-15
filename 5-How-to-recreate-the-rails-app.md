@@ -1017,13 +1017,9 @@ $ mv app/assets/stylesheets/users.css app/javascript/stylesheets/users.scss
 $ mv app/assets/stylesheets/sessions.css app/javascript/stylesheets/sessions.scss
 ```
 
-Create the views which are useful for users and sessions:
+Create a login view:
 ```bash
 $ touch app/views/sessions/login.html.erb
-$ touch app/views/users/new.html.erb
-$ touch app/views/users/show.html.erb
-$ touch app/views/users/edit.html.erb
-$ touch app/views/users/_form.html.erb
 ```
 
 **/\* app/views/sessions/login.html.erb \*/**
@@ -1046,84 +1042,19 @@ $ touch app/views/users/_form.html.erb
 +</div>
 ```
 
-**/\* app/views/users/new.html.erb \*/**
-```diff
-+<h1>New User</h1>
-+
-+<%= render 'form', user: @user %>
-+
-+<%= link_to 'Back', projects_path %>
-```
-
-**/\* app/views/users/edit.html.erb \*/**
-```diff
-+<h1>Editing User</h1>
-+
-+<%= render 'form', user: @user %>
-+
-+<%= link_to 'Show', @user %> |
-+<%= link_to 'Back', projects_path %>
-```
-
-**/\* app/views/users/_form.html.erb \*/**
-```diff
-+<%= form_with(model: user) do |form| %>
-+    <% if user.errors.any? %>
-+      <div id="error_explanation">
-+        <h2><%= pluralize(user.errors.count, "error") %> prohibited this user from being saved:</h2>
-+
-+        <ul>
-+          <% user.errors.each do |error| %>
-+            <li><%= error.full_message %></li>
-+          <% end %>
-+        </ul>
-+      </div>
-+    <% end %>
-+
-+    <div class="field">
-+        <%= form.label :username %>
-+        <%= form.text_field :username %>
-+    </div>
-+    <div class="field">
-+        <%= form.label :email %>
-+        <%= form.text_field :email %>
-+    </div>
-+    <div class="field">
-+        <%= form.label :password %>
-+        <%= form.password_field :password %>
-+    </div>
-+
-+    <div class="actions">
-+        <%= form.submit %>
-+    </div>
-+
-+<% end %>
-```
-
-**/\* app/views/users/show.html.erb \*/**
-```diff
-+<p id="notice"><%= notice %></p>
-+
-+<p>
-+  <strong>Username:</strong>
-+  <%= @user.username %>
-+</p>
-+
-+<p>
-+  <strong>Email:</strong>
-+  <%= @user.email %>
-+</p>
-+
-+<%= link_to 'Edit', edit_user_path(@user) %> |
-+<%= link_to 'Back', projects_path %>
-```
-
-And last of all, define the routes:
+In our routes we have to place `resources :users` within the `:locale` scope, and create our session login / logout routes:
 
 **/\* config/routes.rb \*/**
 ```diff
+Rails.application.routes.draw do
+-  resources :users
+  # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html
+  get '/:locale' => 'pages#home'
+  root to: 'pages#home'
+
+  scope "/:locale" do
     resources :projects
-+    resources :users, only: [:new, :create, :edit, :show, :update, :destroy]
++    resources :users
 +    get '/login', to: 'sessions#login'
 +    post '/login', to: 'sessions#create'
 +    post '/logout', to: 'sessions#destroy'
