@@ -1088,7 +1088,7 @@ and add the corresponding keys to our translation files:
 $ touch lib/tasks/scan_resource_form_labels.rb
 ```
 
-*** lib/tasks/scan_resource_form_labels.rb ***
+***lib/tasks/scan_resource_form_labels.rb***
 ```diff
 +require 'i18n/tasks/scanners/file_scanner'
 +class ScanResourceFormLabels < I18n::Tasks::Scanners::FileScanner
