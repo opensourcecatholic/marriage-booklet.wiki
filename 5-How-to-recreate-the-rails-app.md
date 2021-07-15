@@ -1104,9 +1104,9 @@ $ touch lib/tasks/scan_resource_form_labels.rb
 +      # p "================"
 +      # p model
 +      # p attribute
-+      # p ["activerecord.attributes.%s.%s" % [model, attribute.first], occurrence]
++      # p ["activerecord.attributes.%s.%s" % [model.singularize, attribute.first], occurrence]
 +      # p "================"
-+      ["activerecord.attributes.%s.%s" % [model, attribute.first], occurrence]
++      ["activerecord.attributes.%s.%s" % [model.singularize, attribute.first], occurrence]
 +    end
 +  end
 +end
