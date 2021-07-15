@@ -912,18 +912,18 @@ You should get an output similar to this:
 == 20210714081430 CreateJoinTableProjectsUsers: migrated (0.0259s) ============
 ```
 
-Let's change any fields we defined as enums in our models from number fields to selects:
+Let's change any fields which we defined as enums in our models from **number fields** to translatable **selects**:
 
 ***app/views/projects/_form.html.erb***
 ```diff
 -    <%= form.number_field :liturgy %>
-+    <%= form.select :liturgy, Project.liturgies.keys.map{ |key, value| [key.titleize, key] } %>
++    <%= form.select :liturgy, Project.liturgies.keys.map{ |key, value| [ t("activerecord.attributes.project.liturgy_#{key}"), key] } %>
 ```
 
 ***app/views/users/_form.html.erb***
 ```diff
 -    <%= form.number_field :role %>
-+    <%= form.select :role, User.roles.keys.map{ |key, value| [key.titleize, key] } %>
++    <%= form.select :role, User.roles.keys.map{ |key, value| [ t("activerecord.attributes.user.role_#{key}"), key ] } %>
 ```
 
 And commit to our git history:
