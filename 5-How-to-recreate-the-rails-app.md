@@ -985,6 +985,7 @@ class SessionsController < ApplicationController
 +   end
 end
 ```
+In order for the `bcrypt` gem / module to do it's magic in hashing passwords, we have to change the `password_digest` field to simply `password`; without this change, the passwords would simply be stored in plain text and login would not work correctly.
 
 **/\* app/controllers/users_controller.rb \*/**
 ```diff
@@ -1024,6 +1025,24 @@ end
   def destroy
     @user.destroy
 +    session.clear
+#[...]
+    # Only allow a list of trusted parameters through.
+    def user_params
+-      params.require(:user).permit(:username, :email, :role, :avatar, :password_digest)
++      params.require(:user).permit(:username, :email, :role, :avatar, :password)
+    end
+```
+
+And update the **new user** / **update user** form:
+
+**/\* app/views/users/_form.html.erb \*/**
+```diff
+  <div class="field">
+-    <%= form.label :password_digest %>
+-    <%= form.password_field :password_digest %>
++    <%= form.label :password %>
++    <%= form.password_field :password %>
+  </div>
 
 ```
 
