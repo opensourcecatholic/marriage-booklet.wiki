@@ -933,7 +933,7 @@ $ git commit -m "scaffold resources"
 ```
 
 ### Set up optional user login
-Let's define some helper functions for determining whether a user is logged in, and if so the current user's information:
+Let's define some helper functions for determining whether a user is logged in, and if so the current user's information ([refer here](https://dev.to/kjdowns/creating-a-user-login-system-ruby-on-rails-2kl2)):
 
 **/\* app/helpers/application_helper.rb \*/**
 ```diff
