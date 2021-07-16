@@ -362,7 +362,6 @@ $ yarn add jquery @fortawesome/fontawesome-free
 
 **/\* config/webpack/environment.js \*/**
 ```diff
-/* config/webpack.environment.js */
 const { environment } = require('@rails/webpacker')
 const erb = require('./loaders/erb')
 
