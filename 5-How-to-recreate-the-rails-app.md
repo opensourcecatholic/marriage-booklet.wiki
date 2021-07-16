@@ -140,7 +140,7 @@ $ nano Gemfile
 ```diff
 # Use Active Model has_secure_password
 -# gem 'bcrypt', '~> 3.1.7'
-+ gem 'bcrypt', '~> 3.1.7'
++ gem 'bcrypt', '~> 3.1'
 ```
 `Ctrl-O` to save and `Ctrl-X` to exit, if using nano.
 
