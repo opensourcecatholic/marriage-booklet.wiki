@@ -985,7 +985,7 @@ class SessionsController < ApplicationController
 +   end
 end
 ```
-In order for the `bcrypt` gem / module to do it's magic in hashing passwords, we have to change the `password_digest` field to simply `password`; without this change, the passwords would simply be stored in plain text and login would not work correctly.
+In order for the `bcrypt` gem / module to do it's magic in hashing passwords, we have to change the `password_digest` field to simply `password`; without this change, the passwords would simply be stored in plain text and login would not work correctly. We also need to introduce **session** logic into our User actions, so that a session will be created when the user is created, and destroyed when the user is destroyed.
 
 **/\* app/controllers/users_controller.rb \*/**
 ```diff
