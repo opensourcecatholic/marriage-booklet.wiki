@@ -164,7 +164,7 @@ $ bundle add 'i18n-tasks' --version '~> 0.9' --group 'development, test'
 
 No need to run `bundle` or `bundle install` after using `bundle add`.
 
-Since we are conservatively using the latest **stable** version of the `webpacker` gem, and not the latest **beta** version, let's patch `lib/webpacker/dev_server_runner.rb` so as to allow us to use the newer `webpack-serve` yarn package instead of the older `webpack-dev-server` yarn package when running the `bin/webpack-dev-server` binstub:
+Since we are conservatively using the latest **stable** version of the `webpacker` gem, and not the latest **beta** version, let's patch `lib/webpacker/dev_server_runner.rb` so as to allow us to use the newer `webpack-serve` yarn package instead of the older `webpack-dev-server` yarn package when running the `bin/webpack-dev-server` binstub. This patch will already be applied in the **beta** version but it wasn't applied yet for the last **stable** version, so we can apply it manually:
  
 ```bash
 $ cd $(rbenv prefix)/lib/ruby/gems/3.0.0/gems/webpacker-5.4.0
