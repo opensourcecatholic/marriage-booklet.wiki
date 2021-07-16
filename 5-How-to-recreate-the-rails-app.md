@@ -164,12 +164,12 @@ $ bundle add 'i18n-tasks' --version '~> 0.9' --group 'development, test'
 
 No need to run `bundle` or `bundle install` after using `bundle add`.
 
-> Since we are using the latest stable version of the `webpacker` gem, you can optionally patch `lib/webpacker/dev_server_runner.rb` so as to allow you to use the `webpack-serve` yarn package instead of the `webpack-dev-server` yarn package when running the `bin/webpack-dev-server` binstub:
-> 
-> ```bash
-> $ cd $(rbenv prefix)/lib/ruby/gems/3.0.0/gems/webpacker-5.4.0
-> $ curl https://github.com/rails/webpacker/commit/31b7a6f31e38d0d45b0e2ab162f28db1afc5ffac.patch | patch -p1
-> ```
+Since we are conservatively using the latest **stable** version of the `webpacker` gem, and not the latest **beta** version, let's patch `lib/webpacker/dev_server_runner.rb` so as to allow us to use the newer `webpack-serve` yarn package instead of the older `webpack-dev-server` yarn package when running the `bin/webpack-dev-server` binstub:
+ 
+```bash
+$ cd $(rbenv prefix)/lib/ruby/gems/3.0.0/gems/webpacker-5.4.0
+$ curl https://github.com/rails/webpacker/commit/31b7a6f31e38d0d45b0e2ab162f28db1afc5ffac.patch | patch -p1
+```
 
 Now if you spin up with `rails server` (or `rails s` for short) and access `localhost:3000`,
 you should see the welcome to the rails app page.
