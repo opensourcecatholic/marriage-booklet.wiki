@@ -985,6 +985,7 @@ class SessionsController < ApplicationController
 +   end
 end
 ```
+
 In order for the `bcrypt` gem / module to do it's magic in hashing passwords, we have to change the `password_digest` field to simply `password`; without this change, the passwords would simply be stored in plain text and login would not work correctly. We also need to introduce **session** logic into our User actions, so that a session will be created when the user is created, and destroyed when the user is destroyed.
 
 **/\* app/controllers/users_controller.rb \*/**
@@ -1081,7 +1082,7 @@ $ touch app/views/sessions/login.html.erb
 +<%= link_to 'Home', root_path %>
 ```
 
-In our routes we have to place `resources :users` within the `:locale` scope, and create our session login / logout routes:
+In our routes we have to place `resources :users` within the `/:locale` scope, and create our session login / logout routes:
 
 **/\* config/routes.rb \*/**
 ```diff
@@ -1100,6 +1101,22 @@ Rails.application.routes.draw do
 +    get '/logout', to: 'sessions#destroy'
   end
 end
+```
+
+And let's add some visual feedback which will let us know whether a user is currently logged in or not:
+
+***app/views/layouts/application.html.erb***
+```diff
+  <body class="bg-black text-blue-400 text-center text-2xl font-sans">
++    <nav class="bg-green-100">
++      <% if logged_in? %>
++        <div><i class="fas fa-user-circle mr-3 text-blue-400"></i><span><%= t('application.welcome') %></span>, <%= current_user.username %></div>
++      <% else %>
++        <div><i class="fas fa-user-circle mr-3 text-gray-400"></i><span><%= t('application.hello') %></span>, <%= t('application.guest') %></div>
++      <% end %>
++    </nav>
+    <%= yield %>
+  </body>
 ```
 
 ### Create custom i18n-tasks scanner
