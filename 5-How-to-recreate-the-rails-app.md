@@ -769,7 +769,7 @@ $ touch config/initializers/generators.rb
 
 Now when we run our scaffolding generators, `ID` fields will automatically be generated as `UUID` fields. And consequently, our resources will be accessed as `localhost:3000/en/projects/b436517a-e294-4211-8312-8576933f2db1` instead of `localhost:3000/en/projects/1`. This can prevent scanning techniques that try to gain access to user's resources / projects by checking one ID at a time starting from 1,2,3 etc.
 
-We also need to enable the `pgcrypto` extension in our **PostgreSQL** instance, which will allow for automatic generation of **UUID**s (I believe it's enough to do this once?):
+We also need to enable the `pgcrypto` extension in our **PostgreSQL** instance, which will allow for automatic generation of **UUID**s:
 
 ```bash
 $ rails g migration enable_uuid_extension
