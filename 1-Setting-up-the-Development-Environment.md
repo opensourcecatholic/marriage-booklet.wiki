@@ -43,7 +43,7 @@ Since the application uses a PostgreSQL database, you will need to have **Postgr
 
 Let's create a database user `marriage_booklet` for our application: 
 ```bash
-$ sudo createuser -U postgres -d -e -E -l -P -r -s marriage_booklet
+sudo createuser -U postgres -d -e -E -l -P -r -s marriage_booklet
 ```
 
 You'll be prompted twice for a password for the new user, then you will be prompted for the `postgres` user password.
@@ -81,11 +81,11 @@ So as a first step, from the Github repo https://github.com/opensourcecatholic/m
 click on "fork" at the top right hand side of the screen. Then clone the fork:
 
 ```bash
-$ cd ~
-$ mkdir development
-$ cd development
-$ git clone git@github.com:YourGithubUsername/marriage-booklet.git
-$ cd marriage-booklet
+cd ~
+mkdir development
+cd development
+git clone git@github.com:YourGithubUsername/marriage-booklet.git
+cd marriage-booklet
 ```
 
 (Substitute _YourGithubUsername_ with your Github username or with whatever url your fork refers to, such as an organization perhaps).
@@ -154,7 +154,7 @@ eval "$(rbenv init - bash)"
 _It seems that ~/.bashrc can be read before ~/.profile, because when adding the above to .bashrc I was still getting an error "command rbenv not found"._
 _So I had to give the path to **rbenv** in my .bashrc:_
 ```bash
-$ nano ~/.bashrc
+nano ~/.bashrc
 ```
 _Paste this at the bottom:_
 ```bash
@@ -212,8 +212,8 @@ Run `bundle install` to install missing gems.
 Since we are using the latest stable version of the `webpacker` gem, you can optionally patch `lib/webpacker/dev_server_runner.rb` so as to allow you to use the `webpack-serve` yarn package instead of the `webpack-dev-server` yarn package when running the `bin/webpack-dev-server` binstub:
 
 ```bash
-$ cd $(rbenv prefix)/lib/ruby/gems/3.0.0/gems/webpacker-5.4.0
-$ curl https://github.com/rails/webpacker/commit/31b7a6f31e38d0d45b0e2ab162f28db1afc5ffac.patch | patch -p1
+cd $(rbenv prefix)/lib/ruby/gems/3.0.0/gems/webpacker-5.4.0
+curl https://github.com/rails/webpacker/commit/31b7a6f31e38d0d45b0e2ab162f28db1afc5ffac.patch | patch -p1
 ```
 
 ### Check your environment
@@ -320,7 +320,7 @@ Basically these are the steps:
 Of course you also need to have `yarn` installed. You can check if you have **yarn** by issuing `yarn --version`.
 This should give you something like `1.22.5`. If you don't have yarn, installing it is as simple as this:
 ```bash
-$ npm install -g yarn
+npm install -g yarn
 ```
 
 **Install node dependencies**
@@ -329,7 +329,7 @@ The node dependencies, managed by **yarn**, are defined in `package.json` and `y
 So now that you have all the tools in place, you should install the node dependencies
 from the project directory if you haven't done so yet:
 ```bash
-$ yarn install
+yarn install
 ```
 
 _Optional: To fix "unmet peer dependency" warnings, issuing `yarn upgrade` might help to fix._
@@ -341,19 +341,19 @@ _while maintaining compatibility between the packages in the dependency tree._
 When `package.json` and/or `yarn.lock' changes adding new dependencies, such as when pulling changes into your local environment from the remote repo in a team setting, be sure to keep your NPM packages up-to-date:
 
 ```bash
-$ yarn install
+yarn install
 ```
 
 ### Compile assets
 Now that yarn has installed webpacker, you should compile the `JS` and `CSS` assets for the application:
 ```bash
-$ bundle exec rails webpacker:compile
+bundle exec rails webpacker:compile
 ```
 
 If you're trying to refresh assets that have been previously compiled:
 ```bash
-$ bundle exec rails webpacker:clobber
-$ bundle exec rails webpacker:compile
+bundle exec rails webpacker:clobber
+bundle exec rails webpacker:compile
 ```
 
 ### Run the App
