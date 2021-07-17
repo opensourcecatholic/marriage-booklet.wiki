@@ -60,6 +60,30 @@ echo $MARRIAGE_BOOKLET_DATABASE_USER
 echo $MARRIAGE_BOOKLET_DATABASE_PASSWORD
 ```
 
+### Initialize the rails app
+
+This will take for granted that you have an active ruby environment, for example with `rbenv global 3.0.1`.
+
+You also need to have at least the `rails` gem installed (`gem install rails`).
+
+```console
+rails new marriage-booklet --webpacker=erb --skip-sprockets --database=postgresql
+```
+
+This creates a rails project, enabling webpack and disabling the traditional rails asset pipeline.
+
+When the project is generated like this, it is not necessary to run `bin/rails g webpacker:install` afterwards.
+
+This will also initialize a `.git` repository, create a `.ruby-version` file and generate a Gemfile.
+
+So basically bundler is already installed and ready to use.
+
+For first thing let's complete the database setup.
+
+***
+
+If you haven't yet installed **PostgreSQL** because you would prefer to use a docker container, do this now:
+
 ##### PostgreSQL with Docker
 You can also spin up a docker image for PostgreSQL if you prefer not to run an instance of PostgreSQL directly in your development environment.
 Let's create a `docker-compose.yml` file for anyone who would prefer this:
@@ -91,25 +115,8 @@ MARRIAGE_BOOKLET_DATABASE_PASSWORD="[password-here]"
 
 Run `docker-compose up` in one terminal window to spin up the **PostgreSQL** instance, which should now be available on the unix socket.
 
-### Initialize the rails app
+***
 
-This will take for granted that you have an active ruby environment, for example with `rbenv global 3.0.1`.
-
-You also need to have at least the `rails` gem installed (`gem install rails`).
-
-```console
-rails new marriage-booklet --webpacker=erb --skip-sprockets --database=postgresql
-```
-
-This creates a rails project, enabling webpack and disabling the traditional rails asset pipeline.
-
-When the project is generated like this, it is not necessary to run `bin/rails g webpacker:install` afterwards.
-
-This will also initialize a `.git` repository, create a `.ruby-version` file and generate a Gemfile.
-
-So basically bundler is already installed and ready to use.
-
-For first thing let's complete the database setup.
 
 ```console
 cd marriage-booklet
