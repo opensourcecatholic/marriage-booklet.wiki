@@ -506,6 +506,7 @@ cp $(i18n-tasks gem-path)/templates/config/i18n-tasks.yml config/
 
 Copy rspec test to test for missing and unused translations as part of the suite (optional):
 ```console
+mkdir spec
 cp $(i18n-tasks gem-path)/templates/rspec/i18n_spec.rb spec/
 ```
 
