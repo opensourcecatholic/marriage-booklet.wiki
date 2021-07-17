@@ -11,7 +11,7 @@
 
 ### Prepare the Database
 
-You will need to have **PostgreSQL** >= v9.3 installed (`sudo apt install postgresql libpq-dev`) and running (`sudo service postgresql start`). If you prefer to use a docker container, rather than install postgresql directly on your system, skip ahead to [PostgreSQL with docker](#postgresql-with-docker)
+You will need to have **PostgreSQL** >= v9.3 installed (`sudo apt install postgresql libpq-dev`) and running (`sudo service postgresql start`). If you prefer to use a docker container, rather than install postgresql directly on your system, skip ahead to [Initialize the rails app](#initialize-the-rails-app) and make sure you follow the steps to setup the docker container from there.
 
 > _If you are installing **PostgreSQL** for the first time, a default user `postgres` will be created, and will be locked._
 > _You will need to set a password for this user: first run `sudo -u postgres psql template1`, then at the Postgres CLI type `\password`._
