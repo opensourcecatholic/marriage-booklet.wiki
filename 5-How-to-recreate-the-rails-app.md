@@ -11,7 +11,7 @@
 
 ### Prepare the Database
 
-You will need to have **PostgreSQL** >= v9.3 installed (`sudo apt install postgresql libpq-dev`) and running (`sudo service postgresql start`).
+You will need to have **PostgreSQL** >= v9.3 installed (`sudo apt install postgresql libpq-dev`) and running (`sudo service postgresql start`). If you prefer to use a docker container, rather than install postgresql directly on your system, skip ahead to [PostgreSQL with docker](#postgresql-with-docker)
 
 > _If you are installing **PostgreSQL** for the first time, a default user `postgres` will be created, and will be locked._
 > _You will need to set a password for this user: first run `sudo -u postgres psql template1`, then at the Postgres CLI type `\password`._
@@ -59,6 +59,35 @@ Double check that the environment variables are available:
 echo $MARRIAGE_BOOKLET_DATABASE_USER
 echo $MARRIAGE_BOOKLET_DATABASE_PASSWORD
 ```
+
+##### PostgreSQL with Docker
+You can also spin up a docker image for PostgreSQL if you prefer not to run an instance of PostgreSQL directly in your development environment.
+Let's create a `docker-compose.yml` file for anyone who would prefer this:
+
+***docker-compose.yml***
+```diff
+version: '3.3'
+
+services:
+
+  db:
+    image: postgres:12
+    restart: always
+    volumes:
+      - /var/run/postgresql:/var/run/postgresql
+    environment:
+      POSTGRES_DB: marriage_booklet_development
+      POSTGRES_USER: ${MARRIAGE_BOOKLET_DATABASE_USER}
+      POSTGRES_PASSWORD: ${MARRIAGE_BOOKLET_DATABASE_PASSWORD}
+```
+
+Create an `.env` file with these two environment variables that will be used in the Rails `database.yml` in a bit, switching out `[password-here]` with any random password that you would like to use:
+```diff
+MARRIAGE_BOOKLET_DATABASE_USER="marriage_booklet"
+MARRIAGE_BOOKLET_DATABASE_PASSWORD="[password-here]"
+```
+
+**CAUTION: do not check the `.env` file into the repository! Let's add it to `.gitignore` to avoid it getting added and pushed.**
 
 ### Initialize the rails app
 
