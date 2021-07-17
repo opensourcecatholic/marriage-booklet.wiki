@@ -453,6 +453,8 @@ Let's create an `i18n-tasks` binstub to make life easier:
 bundle binstubs i18n-tasks
 ```
 
+If after creating the binstub, you still can't issue a command like `i18n-tasks missing`, try issuing `rbenv rehash`. You should then be able to run `i18n-tasks [task]` directly.
+
 Copy the default configuration file for `i18n-tasks`:
 
 ```console
