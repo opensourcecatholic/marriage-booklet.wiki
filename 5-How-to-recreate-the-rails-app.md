@@ -757,7 +757,10 @@ _Perhaps if someone finds a better way we can update this solution,_
 _otherwise for now every time we create a new "top level" script (or entrypoint script)_
 _we will probably have to set `I18n` to `window.I18n`._
 
-Run `i18n-tasks add-missing`, the new `pages.home.helloWorldFrom` key should be added to all translation files.
+Add the new `pages.home.helloWorldFrom` key to all translation files:
+```bash
+i18n-tasks add-missing
+```
 
 Let's edit our translations:
 ```diff
