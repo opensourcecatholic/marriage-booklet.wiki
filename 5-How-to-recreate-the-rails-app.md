@@ -1203,6 +1203,12 @@ And let's add some visual feedback which will let us know whether a user is curr
   </body>
 ```
 
+Let's track our progress:
+```bash
+git add .
+git commit -m "create user login and session handling"
+```
+
 ### Create custom i18n-tasks scanner
 
 Seeing that form labels can be translated by simply adding `activerecord.attributes.[model].[attribute]` keys to our translation files (see [here](https://api.rubyonrails.org/classes/ActionView/Helpers/FormHelper.html#method-i-label)),
@@ -1239,12 +1245,51 @@ touch lib/tasks/scan_resource_form_labels.rb
 +I18n::Tasks.add_scanner 'ScanResourceFormLabels'
 ```
 
-Then we just need to add the new scanner to the bottom of our `config/i18n-tasks.yml`:
+And let's create another custom scanner for our enum definitions:
+
+***lib/tasks/scan_model_enums.rb***
+```diff
++require 'i18n/tasks/scanners/file_scanner'
++class ScanModelEnums < I18n::Tasks::Scanners::FileScanner
++  include I18n::Tasks::Scanners::OccurrenceFromPosition
++
++  # @return [Array<[absolute key, Results::Occurrence]>]
++  def scan_file(path)
++    result = []
++    text = read_file(path)
++  
++    text.scan(/enum\s([a-zA-Z]*?):\s\{(.*)}, _prefix: true$/).each do |prefix, body|
++      occurrence = occurrence_from_position(path, text, 
++                                              Regexp.last_match.offset(0).first)
++  
++      body.scan(/(\w+):/).flatten.each do |attr|
++        model = File.basename(path, ".rb")
++        name = "#{prefix}_#{attr}" 
++        result << ["activerecord.attributes.#{model}.#{name}", occurrence]
++      end
++    end
++    result
++  end
++end
++
++I18n::Tasks.add_scanner 'ScanModelEnums'
+```
+
+Then we just need to add the new scanners to the bottom of our `config/i18n-tasks.yml`:
 ```diff
 +<% require './lib/tasks/scan_resource_form_labels.rb' %>
++<% require './lib/tasks/scan_model_enums.rb' %>
 ```
 
 Now when we run `i18n-tasks missing`, we should get all the keys corresponding to the form labels.
+
+Let's add the keys from our enums and form labels, and track our progress:
+
+```bash
+i18n-tasks add-missing
+git add .
+git commit -m "create user login and session handling"
+```
 
 ### Extra steps
 
