@@ -235,7 +235,7 @@ curl https://github.com/rails/webpacker/commit/31b7a6f31e38d0d45b0e2ab162f28db1a
 >      verify_command(cmd, use_node_modules: false)
 >    end
 > ```
-> To apply, save to a file such as `dev-server-runner.patch` and then from the same directory as before run `patch -p1 dev-server-runner.patch`.
+> To apply, perhaps save to a file such as `dev-server-runner.patch` and then from the same directory as before run `patch -p1 < dev-server-runner.patch`, or for a such a simple fix just edit the file manually.
 
 Before we start up `bin\webpack-dev-server` let's update `webpack-cli` which will otherwise cause problems if we have patched `lib/webpacker/dev_server_runner.rb` to use the newer `webpack serve`:
 
