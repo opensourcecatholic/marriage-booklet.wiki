@@ -171,6 +171,30 @@ $ cd $(rbenv prefix)/lib/ruby/gems/3.0.0/gems/webpacker-5.4.0
 $ curl https://github.com/rails/webpacker/commit/31b7a6f31e38d0d45b0e2ab162f28db1afc5ffac.patch | patch -p1
 ```
 
+> _This patch might fail on the second file that it patches, this happened to me once, since the `test/dev_server_runner_test.rb` file was slightly different._
+> _I generated a new patch which should work for this second file:_
+> ```diff
+> --- a/test/dev_server_runner_test.rb    2021-07-17 11:55:35.930000000 +0200
+> +++ b/test/dev_server_runner_test.rb    2021-07-17 12:00:16.190000000 +0200
+> @@ -13,13 +13,13 @@
+>    end
+> 
+>    def test_run_cmd_via_node_modules
+> -    cmd = ["#{test_app_path}/node_modules/.bin/webpack-dev-server", "--config", "#{test_app_path}/config/webpack/development.js"]
+> +    cmd = ["#{test_app_path}/node_modules/.bin/webpack", "serve", "--config", "#{test_app_path}/config/webpack/development.js"]
+> 
+>      verify_command(cmd, use_node_modules: true)
+>    end
+> 
+>    def test_run_cmd_via_yarn
+> -    cmd = ["yarn", "webpack-dev-server", "--config", "#{test_app_path}/config/webpack/development.js"]
+> +    cmd = ["yarn", "webpack", "serve", "--config", "#{test_app_path}/config/webpack/development.js"]
+> 
+>      verify_command(cmd, use_node_modules: false)
+>    end
+> ```
+> To apply, save to a file such as `dev-server-runner.patch` and then from the same directory as before run `patch -p1 dev-server-runner.patch`.
+
 Now if you spin up with `rails server` (or `rails s` for short) and access `localhost:3000`,
 you should see the welcome to the rails app page.
 
