@@ -78,6 +78,10 @@ This will also initialize a `.git` repository, create a `.ruby-version` file and
 
 So basically bundler is already installed and ready to use.
 
+```bash
+cd marriage-booklet
+```
+
 For first thing let's complete the database setup. If you already have **PostgreSQL** installed and running you can go straight to [Configure the database](#configure-the-database).
 
 ***
@@ -120,7 +124,6 @@ Run `docker-compose up` in one terminal window to spin up the **PostgreSQL** ins
 ##### Configure the database
 
 ```console
-cd marriage-booklet
 nano config/database.yml
 ```
 
