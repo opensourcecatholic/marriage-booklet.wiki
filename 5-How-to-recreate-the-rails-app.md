@@ -195,7 +195,22 @@ $ curl https://github.com/rails/webpacker/commit/31b7a6f31e38d0d45b0e2ab162f28db
 > ```
 > To apply, save to a file such as `dev-server-runner.patch` and then from the same directory as before run `patch -p1 dev-server-runner.patch`.
 
-Now if you spin up with `rails server` (or `rails s` for short) and access `localhost:3000`,
+Before we start up `bin\webpack-dev-server` let's update `webpack-cli` which will otherwise cause problems if we have patched `lib/webpacker/dev_server_runner.rb` to use the newer `webpack serve`:
+
+**/\* package.json \*/**
+```diff
+    "turbolinks": "^5.2.0",
+    "webpack": "^4.46.0",
+-   "webpack-cli": "^3.3.12"
++   "webpack-cli": "^4.2.0"
+  },
+```
+
+Update the package: `yarn install`.
+
+Now you can start up `bin/webpack-dev-server` in one terminal window and it should compile assets successfully.
+
+Start up `rails server` (or `rails s` for short) in another terminal window and access `localhost:3000`,
 you should see the welcome to the rails app page.
 
 Let's also track our node version:
@@ -348,20 +363,7 @@ ActiveStorage.start()
 </html>
 ```
 
-Before we start up `bin\webpack-dev-server` let's update `webpack-cli` which will otherwise cause problems if we have patched `lib/webpacker/dev_server_runner.rb` to use the newer `webpack serve`:
-
-**/\* package.json \*/**
-```diff
-    "turbolinks": "^5.2.0",
-    "webpack": "^4.46.0",
--   "webpack-cli": "^3.3.12"
-+   "webpack-cli": "^4.2.0"
-  },
-```
-
-Update the package: `yarn install`.
-
-Now you can start up `bin/webpack-dev-server` in one terminal window. If this is the first time you run `bin/webpack-dev-server` since patching `lib/webpacker/dev_server_runner.rb`, you probably don't have the package `"@webpack-cli/serve": "^1.5.1"` among the dependencies in `package.json`, however you should be prompted to allow it to install. Go ahead and let it install. Then run `bin/webpack-dev-server` again, now it should compile assets successfully.
+Now you can start up `bin/webpack-dev-server` in one terminal window and it should compile assets successfully.
 
 Start up `rails s` in another terminal window. Now when accessing `localhost:3000`
 you should see "Hello World!" with a black background and blue text.
