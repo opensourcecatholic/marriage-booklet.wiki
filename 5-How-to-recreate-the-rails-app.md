@@ -661,9 +661,10 @@ git commit -m "set up i18n"
 Now let's deal with the Javascript side of things. We have already added the `i18n-js` gem. Now we need to add the yarn package:
 ```console
 yarn add i18n-js
+bundle exec rails generate i18n:js:config
 ```
 
-Let's generate the basic configuration file with `bundle exec rails generate i18n:js:config`. This creates `config/i18n-js.yml`, though it's pretty empty, it just has some comments to give you somewhat of an idea.
+This last generator creates a basic configuration file `config/i18n-js.yml`, which just has some comments to give you somewhat of an idea of the parameters that can be used.
 
 **/\* config/i18n-js.yml \*/**
 ```diff
