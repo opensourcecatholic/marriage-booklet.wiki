@@ -764,36 +764,32 @@ i18n-tasks add-missing
 
 Let's edit our translations:
 ```diff
-diff --git a/config/locales/en.yml b/config/locales/en.yml
-index c762e26..e2404b1 100644
---- a/config/locales/en.yml
-+++ b/config/locales/en.yml
-@@ -4,4 +4,5 @@ en:
-   pages:
+--- a/config/locales/en.yml       2021-07-17 22:56:37.448080900 +0200
++++ b/config/locales/en.yml       2021-07-17 22:56:37.448080900 +0200
+@@ -5,4 +5,4 @@
      home:
        clickMe: Click me
-+      helloWorldFrom: Hello World from %{name}!
        helloWorld: Hello World
-diff --git a/config/locales/es.yml b/config/locales/es.yml
-index d4983e7..7142359 100644
---- a/config/locales/es.yml
-+++ b/config/locales/es.yml
-@@ -4,4 +4,5 @@ es:
-   pages:
+-      helloWorldFrom: Helloworldfrom
++      helloWorldFrom: Hello World from %{name}!
+
+--- a/config/locales/es.yml       2021-07-17 22:56:46.198080900 +0200
++++ b/config/locales/es.yml       2021-07-17 22:55:36.188080900 +0200
+@@ -5,4 +5,4 @@
      home:
        clickMe: Haz click en mi
-+      helloWorldFrom: Hola Mundo desde %{name}!
        helloWorld: Hola Mundo
-diff --git a/config/locales/it.yml b/config/locales/it.yml
-index 06bc6ab..6fcc1ba 100644
---- a/config/locales/it.yml
-+++ b/config/locales/it.yml
-@@ -4,4 +4,5 @@ it:
-   pages:
+-      helloWorldFrom: Helloworldfrom
++      helloWorldFrom: Hola Mundo desde %{name}!
+
+--- config/locales/it.yml       2021-07-17 22:56:56.288080900 +0200
++++ config/locales/it.yml       2021-07-17 22:55:43.288080900 +0200
+@@ -5,4 +5,4 @@
      home:
        clickMe: Cliccami
-+      helloWorldFrom: Ciao Mondo da %{name}!
        helloWorld: Ciao Mondo
+-      helloWorldFrom: Helloworldfrom
++      helloWorldFrom: Ciao Mondo da %{name}!
 ```
 
 Now spin up `bin/webpack-dev-server` in one terminal, `rails s` in another, access `localhost:3000/es` in a browser and open the browser console.
