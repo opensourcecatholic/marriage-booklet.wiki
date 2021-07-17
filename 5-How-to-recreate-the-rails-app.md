@@ -532,8 +532,6 @@ cp config/locales/en.yml config/locales/es.yml
 cp config/locales/en.yml config/locales/it.yml
 ```
 
-Now instead of running `bundle exec i18n-tasks _task_`, we can simply run `i18n-tasks _task_`.
-
 Let's check for the translation keys we added to `home.html.erb`:
 ```bash
 i18n-tasks missing
