@@ -89,6 +89,8 @@ MARRIAGE_BOOKLET_DATABASE_PASSWORD="[password-here]"
 
 **CAUTION: do not check the `.env` file into the repository! Let's add it to `.gitignore` to avoid it getting added and pushed.**
 
+Run `docker-compose up` in one terminal window to spin up the **PostgreSQL** instance, which should now be available on the unix socket.
+
 ### Initialize the rails app
 
 This will take for granted that you have an active ruby environment, for example with `rbenv global 3.0.1`.
