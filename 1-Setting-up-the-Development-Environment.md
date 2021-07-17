@@ -311,7 +311,7 @@ Basically these are the steps:
    $ npm install -g avn avn-nvm avn-n
    $ avn setup
    ```
-   Make sure you use **npm** and not **yarn** in this case, otherwise you will probably run into a lot of issues!
+   Make sure you use **npm** and not **yarn** in this case, otherwise you will probably run into a lot of issues! If you get an `EACCESS` permissions error when running `avn setup`, it might not have succeeded in writing to your `~/.bash_profile` or `~/.profile`, in that case you'll have to manually edit and add this at the end: `[[ -s "$HOME/.avn/bin/avn.sh" ]] && source "$HOME/.avn/bin/avn.sh" # load avn`.
 
    Exit and restart the terminal, now when you `cd` into the `marriage-booklet` directory, you should automatically switch to the correct version of `node` for the project.
 
