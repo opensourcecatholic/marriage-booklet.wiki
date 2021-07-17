@@ -1068,9 +1068,9 @@ In order for the `bcrypt` gem / module to do it's magic in hashing passwords, we
 
     respond_to do |format|
       if @user.save
-+        session[:user_id] = @user.id
 -        format.html { redirect_to @user, notice: "User was successfully created." }
 -        format.json { render :show, status: :created, location: @user }
++        session[:user_id] = @user.id
 +        format.html { redirect_to projects_url, notice: "User was successfully created." }
 +        format.json { render :show, status: :created, location: projects_url }
       else
