@@ -683,7 +683,10 @@ config.i18n.default_locale = :en
 + config.middleware.use I18n::JS::Middleware
 ```
 
-Then we run `bundle exec rails i18n:js:export`, which activates the middleware and generates the `translations.js` file at `app/javascript/src/` as we instructed it in the `config/i18n-js.yml` file.
+Let's put the middleware to work and generate the `translations.js` file at `app/javascript/src/` as we instructed it in the `config/i18n-js.yml` file.
+```bash
+bundle exec rails i18n:js:export
+```
 
 **/\* app/javascript/packs/application.js \*/**
 ```diff
