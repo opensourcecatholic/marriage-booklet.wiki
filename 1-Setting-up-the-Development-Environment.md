@@ -108,7 +108,7 @@ _An example installation for Ubuntu 20.04 in a WSL2 instance on Windows, using *
 ~$ curl -fsSL https://github.com/rbenv/rbenv-installer/raw/HEAD/bin/rbenv-installer | bash
 ~$ nano ~/.profile
 ```
-_Paste this at the end of the .profile file:_
+_Paste this at the end of the .profile or .bash_profile file:_
 ```bash
 # set PATH so it includes ~/.rbenv/shims if it exists
 if [ -d "$HOME/.rbenv/shims" ] ; then
