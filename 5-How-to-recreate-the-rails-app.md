@@ -674,7 +674,7 @@ Then we run `bundle exec rails i18n:js:export`, which activates the middleware a
 **/\* app/javascript/packs/application.js \*/**
 ```diff
 import "@fortawesome/fontawesome-free/css/all"
-+import('i18n.js').then(({default: I18n}) => {
++import('i18n-js').then(({default: I18n}) => {
 +    try {
 +      if (typeof window.I18n.defaultLocale === "string") {
 +        I18n.defaultLocale = window.I18n.defaultLocale
