@@ -1288,7 +1288,7 @@ Let's add the keys from our enums and form labels, and track our progress:
 ```bash
 i18n-tasks add-missing
 git add .
-git commit -m "create user login and session handling"
+git commit -m "custom i18n-tasks scanners"
 ```
 
 ### Extra steps
