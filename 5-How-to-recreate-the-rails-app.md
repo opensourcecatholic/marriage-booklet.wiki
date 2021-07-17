@@ -34,7 +34,7 @@ You will need to have **PostgreSQL** >= v9.3 installed (`sudo apt install postgr
 
 Let's create a database user `marriage_booklet` for our application: 
 ```bash
-$ sudo createuser -U postgres -d -e -E -l -P -r -s marriage_booklet
+sudo createuser -U postgres -d -e -E -l -P -r -s marriage_booklet
 ```
 
 You'll be prompted twice for a password for the new user, then you will be prompted for the `postgres` user password.
@@ -67,7 +67,7 @@ This will take for granted that you have an active ruby environment, for example
 You also need to have at least the `rails` gem installed (`gem install rails`).
 
 ```console
-$ rails new marriage-booklet --webpacker=erb --skip-sprockets --database=postgresql
+rails new marriage-booklet --webpacker=erb --skip-sprockets --database=postgresql
 ```
 
 This creates a rails project, enabling webpack and disabling the traditional rails asset pipeline.
@@ -81,8 +81,8 @@ So basically bundler is already installed and ready to use.
 For first thing let's complete the database setup.
 
 ```console
-$ cd marriage-booklet
-$ nano config/database.yml
+cd marriage-booklet
+nano config/database.yml
 ```
 
 You may find that a username of `marriage_booklet` has been inserted automatically, though it's probably commented out.
@@ -133,7 +133,7 @@ Created database 'marriage_booklet_test'
 Now let's put all of our needed gems into place.
 
 ```bash
-$ nano Gemfile
+nano Gemfile
 ```
 
 **/\* Gemfile \*/**
@@ -148,7 +148,7 @@ From now on, when there is diff syntax highlighting, we won't tell you to use `n
 you can just use the editor of your choice.
 
 ```console
-$ bundle
+bundle
 ```
 
 This will install the bcrypt gem, which will be useful for user accounts and logins.
@@ -156,10 +156,10 @@ This will install the bcrypt gem, which will be useful for user accounts and log
 Let's add some more useful gems:
 
 ```console
-$ bundle add 'inline_svg' --version '~> 1.7'
-$ bundle add 'rails-i18n' --version '~> 6.0'
-$ bundle add 'i18n-js' --version '~> 3.8'
-$ bundle add 'i18n-tasks' --version '~> 0.9' --group 'development, test'
+bundle add 'inline_svg' --version '~> 1.7'
+bundle add 'rails-i18n' --version '~> 6.0'
+bundle add 'i18n-js' --version '~> 3.8'
+bundle add 'i18n-tasks' --version '~> 0.9' --group 'development, test'
 ```
 
 No need to run `bundle` or `bundle install` after using `bundle add`.
@@ -167,8 +167,8 @@ No need to run `bundle` or `bundle install` after using `bundle add`.
 Since we are conservatively using the latest **stable** version of the `webpacker` gem, and not the latest **beta** version, let's patch `lib/webpacker/dev_server_runner.rb` so as to allow us to use the newer `webpack-serve` yarn package instead of the older `webpack-dev-server` yarn package when running the `bin/webpack-dev-server` binstub. This patch will already be applied in the **beta** version but it wasn't applied yet for the last **stable** version, so we can apply it manually:
  
 ```bash
-$ cd $(rbenv prefix)/lib/ruby/gems/3.0.0/gems/webpacker-5.4.0
-$ curl https://github.com/rails/webpacker/commit/31b7a6f31e38d0d45b0e2ab162f28db1afc5ffac.patch | patch -p1
+cd $(rbenv prefix)/lib/ruby/gems/3.0.0/gems/webpacker-5.4.0
+curl https://github.com/rails/webpacker/commit/31b7a6f31e38d0d45b0e2ab162f28db1afc5ffac.patch | patch -p1
 ```
 
 > _This patch might fail on the second file that it patches, this happened to me once, since the `test/dev_server_runner_test.rb` file was slightly different._
@@ -216,21 +216,21 @@ you should see the welcome to the rails app page.
 Let's also track our node version:
 
 ```console
-$ echo "12.22.3" > .node-version
-$ echo "12.22.3" > .nvmrc
+echo "12.22.3" > .node-version
+echo "12.22.3" > .nvmrc
 ```
 
 Let's commit our initial app state to the local git repo:
 ```console
-$ git add .
-$ git commit -m "create app"
+git add .
+git commit -m "create app"
 ```
 
 ### Create the Home page
 First of all we need to create the home page. 
 For simplicity sake, you can use this ready made patch:
 ```console
-$ curl https://patch-diff.githubusercontent.com/raw/opensourcecatholic/marriage-booklet/pull/7.patch | git apply
+curl https://patch-diff.githubusercontent.com/raw/opensourcecatholic/marriage-booklet/pull/7.patch | git apply
 ```
 
 But here is what the patch is doing step by step:
@@ -245,7 +245,7 @@ end
 
 Create `app/controllers/pages_controller.rb`:
 ```console
-$ touch app/controllers/pages_controller.rb
+touch app/controllers/pages_controller.rb
 ```
 
 **/\* app/controllers/pages_controller.rb \*/**
@@ -266,14 +266,14 @@ you should see 'Hello World!'.
 
 Let's commit to the local git repo:
 ```console
-$ git add .
-$ git commit -m "create homepage"
+git add .
+git commit -m "create homepage"
 ```
 
 ### Import the Tailwind css framework
 Other than a PostCSS 7 compatible version of Tailwind, we'll add all of our tailwind related `yarn` packages in one go
 ```console
-$ yarn add tailwindcss@npm:@tailwindcss/postcss7-compat postcss@^7 autoprefixer@^9 @tailwindcss/typography @tailwindcss/forms @tailwindcss/line-clamp @tailwindcss/aspect-ratio
+yarn add tailwindcss@npm:@tailwindcss/postcss7-compat postcss@^7 autoprefixer@^9 @tailwindcss/typography @tailwindcss/forms @tailwindcss/line-clamp @tailwindcss/aspect-ratio
 ```
 
 **/\* postcss.config.js \*/**
@@ -295,7 +295,7 @@ module.exports = {
 
 Initialize the base tailwind configuration:
 ```console
-$ npx tailwindcss init --full
+npx tailwindcss init --full
 ```
 
 Add the official tailwind plugins:
@@ -312,8 +312,8 @@ Add the official tailwind plugins:
 
 Import the tailwind framework into the CSS workflow:
 ```console
-$ mkdir app/javascript/stylesheets
-$ touch app/javascript/stylesheets/application.scss
+mkdir app/javascript/stylesheets
+touch app/javascript/stylesheets/application.scss
 ```
 
 **/\* app/javascript/stylesheets/application.scss \*/**
@@ -370,13 +370,13 @@ you should see "Hello World!" with a black background and blue text.
 
 Let's commit to the local git repo:
 ```console
-$ git add .
-$ git commit -m "import tailwind"
+git add .
+git commit -m "import tailwind"
 ```
 
 ### Import jQuery and Fontawesome
 ```console
-$ yarn add jquery @fortawesome/fontawesome-free
+yarn add jquery @fortawesome/fontawesome-free
 ```
 
 **/\* app/javascript/packs/application.js \*/**
@@ -439,8 +439,8 @@ this means that jQuery is working!
 
 Let's commit to the local git repo:
 ```console
-$ git add .
-$ git commit -m "import jquery + fontawesome"
+git add .
+git commit -m "import jquery + fontawesome"
 ```
 
 ### Enable I18n
@@ -451,12 +451,12 @@ Rails 6 already includes the I18n API at it's core. We have also already added t
 Copy the default configuration file for `i18n-tasks`:
 
 ```console
-$ cp $(i18n-tasks gem-path)/templates/config/i18n-tasks.yml config/
+cp $(i18n-tasks gem-path)/templates/config/i18n-tasks.yml config/
 ```
 
 Copy rspec test to test for missing and unused translations as part of the suite (optional):
 ```console
-$ cp $(i18n-tasks gem-path)/templates/rspec/i18n_spec.rb spec/
+cp $(i18n-tasks gem-path)/templates/rspec/i18n_spec.rb spec/
 ```
 
 Now let's create our base setup and manage our routing.
@@ -521,20 +521,20 @@ end
 
 Let's create translation files for Italian and Spanish:
 ```console
-$ cp config/locales/en.yml config/locales/es.yml
-$ cp config/locales/en.yml config/locales/it.yml
+cp config/locales/en.yml config/locales/es.yml
+cp config/locales/en.yml config/locales/it.yml
 ```
 
 Let's create an `i18n-tasks` binstub to make life easier:
 ```bash
-$ bundle binstubs i18n-tasks
+bundle binstubs i18n-tasks
 ```
 
 Now instead of running `bundle exec i18n-tasks _task_`, we can simply run `i18n-tasks _task_`.
 
 Let's check for the translation keys we added to `home.html.erb`:
 ```bash
-$ i18n-tasks missing
+i18n-tasks missing
 ```
 
 We should get output something like this:
@@ -552,7 +552,7 @@ Missing translations (4) | i18n-tasks v0.9.34
 
 Let's add the missing keys to our translation files:
 ```bash
-$ i18n-tasks add-missing
+i18n-tasks add-missing
 ```
 
 We should see an output similar to the one above, saying instead `Added 8 keys`.
@@ -608,15 +608,15 @@ Let's test that everything is working. Run `bin/webpack-dev-server` and `rails s
 
 Let's commit to the local git repo:
 ```console
-$ git add .
-$ git commit -m "set up i18n"
+git add .
+git commit -m "set up i18n"
 ```
 
 ### Enable i18n-js
 
 Now let's deal with the Javascript side of things. We have already added the `i18n-js` gem. Now we need to add the yarn package:
 ```console
-$ yarn add i18n-js
+yarn add i18n-js
 ```
 
 Let's generate the basic configuration file with `bundle exec rails generate i18n:js:config`. This creates `config/i18n-js.yml`, though it's pretty empty, it just has some comments to give you somewhat of an idea.
@@ -765,8 +765,8 @@ hello_erb.js.erb:11 Hola Mundo desde Erb!
 
 Let's commit to the local git repo:
 ```console
-$ git add .
-$ git commit -m "set up i18n-js"
+git add .
+git commit -m "set up i18n-js"
 ```
 
 ### Scaffold our resources
@@ -783,7 +783,7 @@ But first, for added security, we want our resource IDs to be UUIDs (see here fo
 Let's create the following file:
 
 ```bash
-$ touch config/initializers/generators.rb
+touch config/initializers/generators.rb
 ```
 
 **/\* config/initializers/generators.rb \*/**
@@ -798,7 +798,7 @@ Now when we run our scaffolding generators, `ID` fields will automatically be ge
 We also need to enable the `pgcrypto` extension in our **PostgreSQL** instance, which will allow for automatic generation of **UUID**s:
 
 ```bash
-$ rails g migration enable_uuid_extension
+rails g migration enable_uuid_extension
 ```
 
 This will create the migration file in the `db/migrate` folder, let's edit it like this:
@@ -815,17 +815,17 @@ end
 Now we can generate our Projects scaffolding, together with the User and WeddingPartyMember models:
 
 ```bash
-$ bundle exec rails generate scaffold Project liturgy:integer weddingdate:datetime church:string city:string celebrantNamePrefix:string celebrantFirstName:string celebrantLastName:string brideFirstName:string brideLastName:string groomFirstName:string groomLastName:string isSecured:boolean
-$ bundle exec rails generate model WeddingPartyMember firstName:string lastName:string role:integer relationship:integer relationshipTo:string project:references
-$ bundle exec rails generate scaffold User username:string email:string role:integer avatar:string password_digest:string
-$ bundle exec rails generate migration CreateJoinTableProjectsUsers projects users
+bundle exec rails generate scaffold Project liturgy:integer weddingdate:datetime church:string city:string celebrantNamePrefix:string celebrantFirstName:string celebrantLastName:string brideFirstName:string brideLastName:string groomFirstName:string groomLastName:string isSecured:boolean
+bundle exec rails generate model WeddingPartyMember firstName:string lastName:string role:integer relationship:integer relationshipTo:string project:references
+bundle exec rails generate scaffold User username:string email:string role:integer avatar:string password_digest:string
+bundle exec rails generate migration CreateJoinTableProjectsUsers projects users
 ```
 
 This will create a project resource level stylesheet at `app/assets/stylesheets/projects.css`, as well as a scaffold stylesheet at `app/assets/stylesheets/scaffold.css`. **Wait a minute though!** We're not using the **assets pipeline**, we're using **webpack**! So we need to move the stylesheets:
 
 ```bash
-$ mv app/assets/stylesheets/projects.css app/javascript/stylesheets/projects.scss
-$ mv app/assets/stylesheets/scaffold.css app/javascript/stylesheets/scaffold.scss
+mv app/assets/stylesheets/projects.css app/javascript/stylesheets/projects.scss
+mv app/assets/stylesheets/scaffold.css app/javascript/stylesheets/scaffold.scss
 ```
 
 And if we decide to use them, we will have to `import` them in an appropriate place (for example, a project level javascript file).
@@ -899,7 +899,7 @@ end
 Let's run our migrations, to create the Projects, Users, and WeddingPartyMembers tables:
 
 ```bash
-$ bundle exec rails db:migrate RAILS_ENV=development
+bundle exec rails db:migrate RAILS_ENV=development
 ```
 
 _If the operation is aborted with error `PG::UndefinedFunction: ERROR:  function gen_random_uuid() does not exist`,_
@@ -954,8 +954,8 @@ Let's change any fields which we defined as enums in our models from **number fi
 And commit to our git history:
 
 ```bash
-$ git add .
-$ git commit -m "scaffold resources"
+git add .
+git commit -m "scaffold resources"
 ```
 
 ### Set up optional user login
@@ -976,7 +976,7 @@ end
 
 Let's generate a controller for Sessions:
 ```bash
-$ bundle exec rails generate controller Sessions
+bundle exec rails generate controller Sessions
 ```
 
 **/\* app/controllers/sessions_controller.rb \*/**
@@ -1076,13 +1076,13 @@ And update the **new user** / **update user** form:
 Again, the controller generators will automatically create stylesheets, let's move them for our webpack setup:
 
 ```bash
-$ mv app/assets/stylesheets/users.css app/javascript/stylesheets/users.scss
-$ mv app/assets/stylesheets/sessions.css app/javascript/stylesheets/sessions.scss
+mv app/assets/stylesheets/users.css app/javascript/stylesheets/users.scss
+mv app/assets/stylesheets/sessions.css app/javascript/stylesheets/sessions.scss
 ```
 
 Create a login view:
 ```bash
-$ touch app/views/sessions/login.html.erb
+touch app/views/sessions/login.html.erb
 ```
 
 **/\* app/views/sessions/login.html.erb \*/**
@@ -1162,7 +1162,7 @@ let's create a custom scanner for `i18n-tasks` which will detect form labels as 
 and add the corresponding keys to our translation files:
 
 ```bash
-$ touch lib/tasks/scan_resource_form_labels.rb
+touch lib/tasks/scan_resource_form_labels.rb
 ```
 
 ***lib/tasks/scan_resource_form_labels.rb***
