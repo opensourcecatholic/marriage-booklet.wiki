@@ -107,7 +107,8 @@ use that file to switch to the correct version.
 
 We recommend installing [rbenv](https://github.com/rbenv/rbenv) and using it to
 install the correct version. Installation instructions can be found in the rbenv
-README.
+README. An example is included here also. If you already have `rbenv` installed
+you can skip ahead to [Test for the correct version of ruby](#Test-for-the-correct-version-of-ruby)
 
 ***
 
@@ -187,6 +188,8 @@ Installing ruby-3.0.1...
 Installed ruby-3.0.1 to ~/.rbenv/versions/3.0.1
 ```
 ***
+
+##### Test for the correct version of ruby
 
 Now, running `ruby --version` from within the application directory should give you something like `ruby 3.0.1p64 (2021-04-05 revision 0fb782ee38) [x86_64-linux]`.
 You probably won't be able to run the `rails` command yet, until you have installed the rails gem. However we use **bundler** to manage our ruby gems, so you will have to continue through the next two steps before being able to check your `rails --version`.
