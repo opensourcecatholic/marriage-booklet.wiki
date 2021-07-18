@@ -8,6 +8,7 @@
 8. [Scaffold our resources](#scaffold-our-resources)
 9. [Set up optional user login](#set-up-optional-user-login)
 10. [Create custom i18n-tasks scanner](#create-custom-i18n-tasks-scanner)
+11. [Fix the tests](#fix-the-tests)
 
 ### Prepare the Database
 
@@ -1289,6 +1290,45 @@ Let's add the keys from our enums and form labels, and track our progress:
 i18n-tasks add-missing
 git add .
 git commit -m "custom i18n-tasks scanners"
+```
+
+### Fix the tests
+The scaffolding generators we used will have also created tests, 
+to help us make sure that our app behaves the way we want it to.
+At this point, these tests don't know about the `locale` parameter
+in our URLs. Let's fix that:
+
+***config/environments/test.rb***
+```diff
++  routes.default_url_options[:locale]= I18n.default_locale
+end
+```
+
+We also directed users towards the **Projects** index page after creating their account,
+instead of towards a **Users** index page. We need to let the tests know about that too:
+
+***test/controllers/users_controller_test.rb***
+```diff
+diff --git a/test/controllers/users_controller_test.rb b/test/controllers/users_controller_test.rb
+index 02941b8..62dc470 100644
+--- a/test/controllers/users_controller_test.rb
++++ b/test/controllers/users_controller_test.rb
+@@ -20,7 +20,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
+       post users_url, params: { user: { avatar: @user.avatar, email: @user.email, password_digest: @user.password_digest, role: @user.role, username: @user.username } }
+     end
+
+-    assert_redirected_to user_url(User.last)
++    assert_redirected_to projects_url
+   end
+
+   test "should show user" do
+@@ -35,7 +35,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
+
+   test "should update user" do
+     patch user_url(@user), params: { user: { avatar: @user.avatar, email: @user.email, password_digest: @user.password_digest, role: @user.role, username: @user.username } }
+-    assert_redirected_to user_url(@user)
++    assert_redirected_to projects_url
+   end
 ```
 
 ### Extra steps
