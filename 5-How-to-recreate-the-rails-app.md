@@ -1001,6 +1001,15 @@ Let's change any fields which we defined as enums in our models from **number fi
 +    <%= form.select :role, User.roles.keys.map{ |key, value| [ t("activerecord.attributes.user.role_#{key}"), key ] } %>
 ```
 
+***app/views/wedding_party_members/_form.html.erb***
+```diff
+-    <%= form.number_field :role %>
++    <%= form.select :role, WeddingPartyMember.roles.keys.map{ |key, value| [ t("activerecord.attributes.wedding_party_member.role_#{key}"), key ] } %>
+
+-    <%= form.number_field :relationship %>
++    <%= form.select :relationship, WeddingPartyMember.relationships.keys.map{ |key, value| [ t("activerecord.attributes.wedding_party_member.relationship_#{key}"), key ] } %>
+```
+
 And commit to our git history:
 
 ```bash
