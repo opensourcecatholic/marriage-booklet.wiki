@@ -1346,6 +1346,10 @@ index 9603fea..c8b0ad3 100644
 +gem 'rexml', '~> 3.2', '>= 3.2.4'
 ```
 
+```bash
+bundle install
+```
+
 ### Extra steps
 
 Implement `@fullhuman/postcss-purgecss` to reduce final file size... See:
