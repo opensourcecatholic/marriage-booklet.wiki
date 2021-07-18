@@ -15,7 +15,7 @@ In order to set up the development environment, the following steps will be take
 5. [Install ruby gem dependencies](#install-ruby-gem-dependencies)
 6. [Check your environment](#check-your-environment)
 7. [Load the database schema](#load-the-database-schema)
-8. [Install NodeJS dependencies](#install-nodejs-dependencies)
+8. [NodeJS dependencies](#nodejs-dependencies)
 9. [Compile assets](#compile-assets)
 10. [Run the App](#run-the-app)
 
@@ -251,7 +251,7 @@ Database schema version   0
 ### Load the database schema
 Run `bundle exec rails db:setup`. This will create the `development` and `test` databases and load the current `schema`.
 
-### Install NodeJS dependencies
+### NodeJS dependencies
 
 You will also have to install node dependencies with `yarn install` before proceeding,
 in order for `rails/webpacker` to function correctly. **`webpack`** is in fact a node package.
@@ -266,6 +266,8 @@ We track the version of **node** required for the project both in the `.nvmrc` f
 
 * `.nvmrc` can be used by `nvm` to automatically detect the desired version to be installed, when issuing `nvm install`, without having to manually specify the version of node to install
 * `.node-version` can be used by `avm` to switch automatically to the correct version of node as soon as you enter the directory (and optionally install the version of node if not yet installed)
+
+If you have already installed `nvm`, `avm` and `yarn`, you may skip ahead to [Install node dependencies](#install-node-dependencies).
 
 **How to install `nvm` (and optionally `avm`):**
 
@@ -334,7 +336,7 @@ This should give you something like `1.22.5`. If you don't have yarn, installing
 npm install -g yarn
 ```
 
-**Install node dependencies**
+##### Install node dependencies
 
 The node dependencies, managed by **yarn**, are defined in `package.json` and `yarn.lock`.
 So now that you have all the tools in place, you should install the node dependencies
