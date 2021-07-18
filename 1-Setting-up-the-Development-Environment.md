@@ -382,7 +382,7 @@ The `bundle exec` part of `bundle exec rails server` isn't always required,
 but will ensure you use the correct version of dependencies 
 in case there are multiple versions installed.
 
-Once the server is running, you can open it in a browser at <http://127.0.0.1:3000> (or <https://localhost:3000>).
+Once the server is running, you can open it in a browser at <http://127.0.0.1:3000> (or <http://localhost:3000>).
 
 |      «            GO BACK TO THE PREVIOUS SECTION           |           CONTINUE TO THE NEXT SECTION           »      |
 |:-------------------------------------|--------------------------------:|
