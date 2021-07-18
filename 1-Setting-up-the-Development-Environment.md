@@ -20,7 +20,7 @@ In order to set up the development environment, the following steps will be take
 10. [Run the App](#run-the-app)
 
 ### Set up the Database
-Since the application uses a PostgreSQL database, you will need to have **PostgreSQL** >= v9.3 installed (`sudo apt install postgresql libpq-dev`) and running (`sudo service postgresql start`).
+Since the application uses a PostgreSQL database, you will need to have **PostgreSQL** >= v9.3 installed (`sudo apt install postgresql libpq-dev`) and running (`sudo service postgresql start`). If you prefer to spin up a docker container for Postgres, skip ahead to [PostgreSQL in a docker container](#postgresql-in-a-docker-container)
 
 > _If you are installing **PostgreSQL** for the first time, a default user `postgres` will be created, and will be locked._
 > _You will need to set a password for this user: first run `sudo -u postgres psql template1`, then at the Postgres CLI type `\password`._
@@ -69,7 +69,6 @@ echo $MARRIAGE_BOOKLET_DATABASE_USER
 echo $MARRIAGE_BOOKLET_DATABASE_PASSWORD
 ```
 
-
 ### Clone a fork of the project repository
 
 As an example, we will clone the **marriage-booklet** project to our **home** directory under a **development** subdirectory.
@@ -90,6 +89,15 @@ cd marriage-booklet
 
 (Substitute _YourGithubUsername_ with your Github username or with whatever url your fork refers to, such as an organization perhaps).
 The project will now be cloned in a **marriage-booklet** subfolder of the **development** folder.
+
+##### PostgreSQL in a docker container
+A `docker-compose.yml` file has been included in the repo, if you prefer to use a docker container as your **PostgreSQL** instance. First, create (in the project's main directory, alongside docker-compose.yml) an `.env` file with the following two environment variables:
+```diff
+MARRIAGE_BOOKLET_DATABASE_USER="marriage_booklet"
+MARRIAGE_BOOKLET_DATABASE_PASSWORD="[password-here]"
+```
+
+Run `docker-compose up` in one terminal window to spin up the **PostgreSQL** instance, which should now be available on the unix socket.
 
 ### Install Ruby
 
