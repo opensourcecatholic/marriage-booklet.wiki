@@ -872,9 +872,11 @@ bundle exec rails generate migration CreateJoinTableProjectsUsers projects users
 This will create a project resource level stylesheet at `app/assets/stylesheets/projects.css`, as well as a scaffold stylesheet at `app/assets/stylesheets/scaffold.css`. **Wait a minute though!** We're not using the **assets pipeline**, we're using **webpack**! So we need to move the stylesheets:
 
 ```bash
-mv app/assets/stylesheets/projects.css app/javascript/stylesheets/projects.scss
 mv app/assets/stylesheets/scaffold.css app/javascript/stylesheets/scaffold.scss
+mv app/assets/stylesheets/projects.css app/javascript/stylesheets/projects.scss
+mv app/assets/stylesheets/users.css app/javascript/stylesheets/users.scss
 ```
+<!-- mv app/assets/stylesheets/weddingpartymembers.css app/javascript/stylesheets/weddingpartymembers.scss -->
 
 And if we decide to use them, we will have to `import` them in an appropriate place (for example, a project level javascript file).
 
