@@ -372,13 +372,17 @@ bundle exec rails webpacker:compile
 ### Run the App
 
 After all dependencies are installed with Bundler and Yarn and assets have been compiled, 
-you can run the app in development mode with `bundle exec rails server`. 
+you can run the app in development mode with `bundle exec rails server`.
+If you first run `bin/webpack-dev-server` you will get real time compilation of assets.
+For this to work it needs to be run before `bundle exec rails server`,
+so that the rails server will know to pick up the assets from `webpack-dev-server`
+rather than from precompiled assets.
 
-The `bundle exec` part isn't always required, 
+The `bundle exec` part of `bundle exec rails server` isn't always required, 
 but will ensure you use the correct version of dependencies 
 in case there are multiple versions installed.
 
-Once the server is running, you can open it in a browser at <http://127.0.0.1:3000>.
+Once the server is running, you can open it in a browser at <http://127.0.0.1:3000> (or <https://localhost:3000>).
 
 |      «            GO BACK TO THE PREVIOUS SECTION           |           CONTINUE TO THE NEXT SECTION           »      |
 |:-------------------------------------|--------------------------------:|
