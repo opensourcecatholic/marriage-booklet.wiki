@@ -1331,6 +1331,21 @@ index 02941b8..62dc470 100644
    end
 ```
 
+It also seems that something somewhere is wanting a dependency on the `rexml` gem,
+let's keep our tests from complaining by adding the `rexml` gem:
+
+```diff
+diff --git a/Gemfile b/Gemfile
+index 9603fea..c8b0ad3 100644
+--- a/Gemfile
++++ b/Gemfile
+@@ -19,6 +19,7 @@ gem 'jbuilder', '~> 2.7'
+ # gem 'redis', '~> 4.0'
+ # Use Active Model has_secure_password
+ gem 'bcrypt', '~> 3.1'
++gem 'rexml', '~> 3.2', '>= 3.2.4'
+```
+
 ### Extra steps
 
 Implement `@fullhuman/postcss-purgecss` to reduce final file size... See:
