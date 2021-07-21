@@ -27,53 +27,9 @@ This [Weblate](https://weblate.org/) based translation server will automatically
 
 **HINT**: we have added a binstub for i18n-tasks using `bundle binstubs i18n-tasks` and checked it into the repo. So now you don't have to run `bundle exec i18n-tasks _task_` each time, you can simply run `i18n-tasks _task_`.
 
-**IMPORTANT**  Every time translations are completed and pulled in from the weblate server, it's probably a good idea to update the `app/packs/src/translation.js` file used by `i18n-js` by issuing `bundle exec rails i18n:js:export`. Don't forget to _**add**_, _**commit**_, and _**push**_! (You might want to do this on a feature branch so you can turn it into a Pull Request!)
+**HINT**: we have added the `i18n-js` gem and relative yarn package so that `I18n.t` is available on the javascript side also! Be careful not to hard-code strings into javascript either, go ahead and i18n strings in javascript. Running `i18n-tasks missing` or `add-missing` will pick up the translation keys in javascript also!
 
---------
-
-In order to be able to access the Rails I18n API from javascript, I added the `i18n-js` gem to the Gemfile and ran `bundle install`.
-
-I also ran `yarn add i18n-js`.
-
-I generated the basic configuration file with `bundle exec rails generate i18n:js:config`. This creates `config/i18n-js.yml`, though it's pretty empty, it just has some comments to give you somewhat of an idea.
-
-I added this to the `config/i18n-js.yml`:
-
-```yml
-translations:
-  - file: "app/packs/src/translations.js"
-export_i18n_js: false
-```
-
-This will prevent an `i18n.js` file from being unnecessarily created at `public/javascript/`. We don't need that, because webpack will take care of serving all of our javascript.
-
-Then I enabled the middleware in `config/application.rb`:
-
-```diff
-config.i18n.default_locale = :en
-+ config.middleware.use I18n::JS::Middleware
-```
-
-Then I ran `bundle exec rails i18n:js:export`, which activates the middleware and generates the `translation.js` file at `app/packs/src/` as we instructed it in the `config/i18n-js.yml` file.
-
-Then in `app/javascript/packs/application.js` I added:
-
-```diff
-import "@fortawesome/fontawesome-free/css/all"
-import 'jquery-ujs'
-+ import I18n from 'i18n-js'
-+ window.I18n = I18n
-```
-
-And in `app/views/layout/application.html.erb` I added:
-```diff
-    <%= yield %>
-+   <script>
-+     I18n.translations = <%== I18n::JS.filtered_translations.to_json %>;
-+   </script>
-```
-
-Now the `I18n` object is available in a browser console, and `I18n.translations` is correctly loaded with the translation strings.
+**IMPORTANT**  Every time translations are completed and pulled in from the weblate server, it's probably a good idea to update the `app/javascript/src/translation.js` file used by `i18n-js` by issuing `bundle exec rails i18n:js:export`. Don't forget to _**add**_, _**commit**_, and _**push**_! (You might want to do this on a feature branch so you can turn it into a Pull Request!). This might however not even be necessary, as it seems that the `app/javascript/src/translation.js` file is updated automatically when `locale` files are updated.
 
 
 |      «            GO BACK TO THE PREVIOUS SECTION           |           CONTINUE TO THE NEXT SECTION           »      |
