@@ -676,12 +676,14 @@ This last generator creates a basic configuration file `config/i18n-js.yml`, whi
 
 This will prevent an `i18n.js` file from being unnecessarily created at `public/javascript/`. We don't need that, because webpack will take care of serving all of our javascript.
 
-Then we enable the middleware:
+Then we enable the middleware (only for development, not necessary for production):
 
-**/\* config/application.rb \*/**
+**/\* config/environments/development.rb \*/**
 ```diff
-config.i18n.default_locale = :en
-+ config.middleware.use I18n::JS::Middleware
+  # Uncomment if you wish to allow Action Cable access from any origin.
+  # config.action_cable.disable_request_forgery_protection = true
++  config.middleware.use I18n::JS::Middleware
+end
 ```
 
 Let's put the middleware to work and generate the `translations.js` file at `app/javascript/src/` as we instructed it in the `config/i18n-js.yml` file.
