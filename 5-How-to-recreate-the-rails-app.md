@@ -410,6 +410,9 @@ And we'll optimize webpacker to split chunks:
 
 **/\* config/webpack/environment.js \*/**
 ```diff
+const { environment } = require('@rails/webpacker')
+const erb = require('./loaders/erb')
+
 + environment.splitChunks()
 ```
 Now you can start up `bin/webpack-dev-server` in one terminal window and it should compile assets successfully.
@@ -439,8 +442,12 @@ yarn add jquery @fortawesome/fontawesome-free
 ```diff
 const { environment } = require('@rails/webpacker')
 const erb = require('./loaders/erb')
-
 +const webpack = require('webpack')
+
+environment.splitChunks()
+
+environment.loaders.prepend('erb', erb)
+
 +environment.plugins.prepend('Provide',
 +    new webpack.ProvidePlugin({
 +        $: 'jquery/src/jquery',
@@ -448,7 +455,6 @@ const erb = require('./loaders/erb')
 +    })
 +)
 
-environment.loaders.prepend('erb', erb)
 module.exports = environment
 ```
 
