@@ -396,7 +396,6 @@ ActiveStorage.start()
 
 -   <%= stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload' %>
 -   <%= javascript_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
-+   <%= stylesheet_packs_with_chunks_tag 'application', 'data-turbolinks-track': 'reload' %>
 +   <%= javascript_packs_with_chunks_tag 'application', 'data-turbolinks-track': 'reload' %>
   </head>
 
@@ -407,6 +406,12 @@ ActiveStorage.start()
 </html>
 ```
 
+And we'll optimize webpacker to split chunks:
+
+**/\* config/webpack/environment.js \*/**
+```diff
++ environment.splitChunks()
+```
 Now you can start up `bin/webpack-dev-server` in one terminal window and it should compile assets successfully.
 
 Start up `rails s` in another terminal window. Now when accessing `localhost:3000`
