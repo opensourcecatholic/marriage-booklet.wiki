@@ -1,7 +1,7 @@
 1. [Prepare the Database](#prepare-the-database)
 2. [Initialize the rails app](#initialize-the-rails-app)
 3. [Create the Home page](#create-the-home-page)
-4. [Import the Tailwind css framework](#import-the-tailwind-css-framework)
+4. [Setup the Tailwind css framework](#setup-the-tailwind-css-framework)
 5. [Import jQuery and Fontawesome](#import-jquery-and-fontawesome)
 6. [Enable I18n](#enable-i18n)
 7. [Enable i18n-js](#enable-i18n-js)
@@ -216,7 +216,9 @@ git commit -m "create app"
 
 ### Create the Home page
 First of all we need to create the home page. 
-For simplicity sake, you can use this ready made patch:
+
+**_TODO: make new patch_**
+_For simplicity sake, you can use this ready made patch:_
 ```console
 curl https://patch-diff.githubusercontent.com/raw/opensourcecatholic/marriage-booklet/pull/7.patch | git apply
 ```
@@ -226,8 +228,11 @@ But here is what the patch is doing step by step:
 **/\* config/routes.rb \*/**
 ```diff
 Rails.application.routes.draw do
-  # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html
-+ root to: 'pages#home'
+  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+
+  # Defines the root path route ("/")
+- # root "articles#index"
++ root 'pages#home'
 end
 ```
 
@@ -258,75 +263,18 @@ git add .
 git commit -m "create homepage"
 ```
 
-### Import the Tailwind css framework
-Other than a PostCSS 7 compatible version of Tailwind, we'll add all of our tailwind related `yarn` packages in one go
-```console
-yarn add tailwindcss@npm:@tailwindcss/postcss7-compat postcss@^7 autoprefixer@^9 @tailwindcss/typography @tailwindcss/forms @tailwindcss/line-clamp @tailwindcss/aspect-ratio
-```
+### Setup the Tailwind css framework
 
-**/\* postcss.config.js \*/**
+A few of the official tailwind plugins should already be installed. Let's go ahead and add another one:
+
+**/\* config/tailwind.config.js \*/**
 ```diff
-module.exports = {
   plugins: [
-+   require('tailwindcss'),
-    require('postcss-import'),
-    require('postcss-flexbugs-fixes'),
-    require('postcss-preset-env')({
-      autoprefixer: {
-        flexbox: 'no-2009'
-      },
-      stage: 3
-    })
+    require('@tailwindcss/forms'),
+    require('@tailwindcss/aspect-ratio'),
+    require('@tailwindcss/typography'),
++   require('@tailwindcss/line-clamp'),
   ]
-}
-```
-
-Initialize the base tailwind configuration:
-```console
-npx tailwindcss init --full
-```
-
-Add the official tailwind plugins:
-
-**/\* tailwind.config.js \*/**
-```diff
-  plugins: [
-+   require('@tailwindcss/forms'),
-+   require('@tailwindcss/typography'),
-+   require('@tailwindcss/aspect-ratio'),
-+   require('@tailwindcss/line-clamp')
-  ],
-```
-
-Import the tailwind framework into the CSS workflow:
-```console
-mkdir app/javascript/stylesheets
-touch app/javascript/stylesheets/application.scss
-```
-
-**/\* app/javascript/stylesheets/application.scss \*/**
-```diff
-+ @import "tailwindcss/base";
-+ @import "tailwindcss/components";
-+ @import "tailwindcss/utilities";
-```
-
-**/\* app/javascript/packs/application.js \*/**
-```diff
-// This file is automatically compiled by Webpack, along with any other files
-// present in this directory. You're encouraged to place your actual application logic in
-// a relevant structure within app/javascript and only use these pack files to reference
-// that code so it'll be compiled.
-
-import Rails from "@rails/ujs"
-import Turbolinks from "turbolinks"
-import * as ActiveStorage from "@rails/activestorage"
-import "channels"
-+ import "stylesheets/application"
-
-Rails.start()
-Turbolinks.start()
-ActiveStorage.start()
 ```
 
 **/\* app/views/layouts/application.html.erb \*/**
@@ -334,73 +282,59 @@ ActiveStorage.start()
 <!DOCTYPE html>
 <html>
   <head>
-    <title>WeddingBooklet</title>
+    <title>WeddingBookletNew</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "tailwind", "inter-font", "data-turbo-track": "reload" %>
 
--   <%= stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload' %>
--   <%= javascript_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
-+   <%= javascript_packs_with_chunks_tag 'application', 'data-turbolinks-track': 'reload' %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
   </head>
 
 - <body>
 + <body class="bg-black text-blue-400 text-center text-2xl font-sans">
-    <%= yield %>
+-   <main class="container mx-auto mt-28 px-5 flex">
++   <main class="bg-black text-blue-400 text-center text-2xl font-sans">
+      <%= yield %>
+    </main>
   </body>
 </html>
 ```
 
-And we'll optimize webpacker to split chunks:
-
-**/\* config/webpack/environment.js \*/**
-```diff
-const { environment } = require('@rails/webpacker')
-const erb = require('./loaders/erb')
-
-+ environment.splitChunks()
-```
-Now you can start up `bin/webpack-dev-server` in one terminal window and it should compile assets successfully.
-
-Start up `rails s` in another terminal window. Now when accessing `localhost:3000`
-you should see "Hello World!" with a black background and blue text.
+Run `./bin/dev`. Now when accessing `localhost:3000` you should see "Hello World!" with a black background and blue text.
 
 Let's commit to the local git repo:
 ```console
 git add .
-git commit -m "import tailwind"
+git commit -m "setup tailwind"
 ```
 
 ### Import jQuery and Fontawesome
 ```console
-yarn add jquery @fortawesome/fontawesome-free
+./bin/importmap pin jquery
+./bin/importmap pin @fortawesome/fontawesome-free @fortawesome/fontawesome-svg-core @fortawesome/free-brands-svg-icons @fortawesome/free-regular-svg-icons @fortawesome/free-solid-svg-icons
 ```
 
-**/\* app/javascript/packs/application.js \*/**
+**/\* app/javascript/application.js \*/**
 ```diff
-  import "channels"
-+ import "@fortawesome/fontawesome-free/css/all"
-  import "stylesheets/application"
+  // Configure your import map in config/importmap.rb. Read more: https://github.com/rails/importmap-rails
+  import "@hotwired/turbo-rails"
+  import "controllers"
++ import "./src/jquery"
++ import {far} from "@fortawesome/free-regular-svg-icons"
++ import {fas} from "@fortawesome/free-solid-svg-icons"
++ import {fab} from "@fortawesome/free-brands-svg-icons"
++ import {library} from "@fortawesome/fontawesome-svg-core"
++ import "@fortawesome/fontawesome-free"
++ library.add(far, fas, fab)
 ```
 
-**/\* config/webpack/environment.js \*/**
+**/\* app/javascript/src/jquery.js \*/**
 ```diff
-const { environment } = require('@rails/webpacker')
-const erb = require('./loaders/erb')
-+const webpack = require('webpack')
-
-environment.splitChunks()
-
-environment.loaders.prepend('erb', erb)
-
-+environment.plugins.prepend('Provide',
-+    new webpack.ProvidePlugin({
-+        $: 'jquery/src/jquery',
-+        jQuery: 'jquery/src/jquery',
-+    })
-+)
-
-module.exports = environment
++ import jquery from "jquery"
++ window.jQuery = jquery
++ window.$ = jquery
 ```
 
 Let's test that everything is working:
