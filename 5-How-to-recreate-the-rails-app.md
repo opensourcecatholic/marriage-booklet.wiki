@@ -90,8 +90,7 @@ For first thing let's complete the database setup. If you already have **Postgre
 If you haven't yet installed **PostgreSQL** because you would prefer to use a docker container, do this now:
 
 ##### PostgreSQL with Docker
-You can also spin up a docker image for PostgreSQL if you prefer not to run an instance of PostgreSQL directly in your development environment.
-Let's create a `docker-compose.yml` file for anyone who would prefer this:
+Create this `docker-compose.yml` in your marriage-booklet application folder:
 
 ***docker-compose.yml***
 ```diff
