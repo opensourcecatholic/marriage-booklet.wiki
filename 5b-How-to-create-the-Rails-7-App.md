@@ -492,7 +492,7 @@ We should see an output similar to the one above, saying instead `Added 8 keys`.
 
 Let's go ahead and translate our strings:
 
-**/\* en.yml \*/**
+**/\* config/locales/en.yml \*/**
 ```diff
 ---
 en:
@@ -505,7 +505,7 @@ en:
 +     helloWorld: Hello World
 ```
 
-**/\* it.yml \*/**
+**/\* config/locales/it.yml \*/**
 ```diff
 ---
 it:
@@ -518,7 +518,7 @@ it:
 +     helloWorld: Ciao Mondo
 ```
 
-**/\* es.yml \*/**
+**/\* config/locales/es.yml \*/**
 ```diff
 ---
 es:
@@ -562,7 +562,7 @@ This last generator creates a basic configuration file `config/i18n-js.yml`, whi
 +export_i18n_js: false
 ```
 
-This will prevent an `i18n.js` file from being unnecessarily created at `public/javascript/`. We don't need that, because webpack will take care of serving all of our javascript.
+This will prevent an `i18n.js` file from being unnecessarily created at `public/javascript/`. We don't need that, because our hotwire and stimulus will take care of serving all of our javascript.
 
 Then we enable the middleware (only for development, not necessary for production):
 
