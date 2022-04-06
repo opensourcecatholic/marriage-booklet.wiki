@@ -547,9 +547,9 @@ git commit -m "set up i18n"
 
 ### Enable i18n-js
 
-Now let's deal with the Javascript side of things. We have already added the `i18n-js` gem. Now we need to add the yarn package:
+Now let's deal with the Javascript side of things. We have already added the `i18n-js` gem. Now we need to pin the i18n-js package:
 ```console
-yarn add i18n-js
+./bin/importmap pin i18n-js
 bundle exec rails generate i18n:js:config
 ```
 
