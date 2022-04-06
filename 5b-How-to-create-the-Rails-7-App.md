@@ -1,8 +1,8 @@
 1. [Prepare the Database](#prepare-the-database)
 2. [Initialize the rails app](#initialize-the-rails-app)
 3. [Create the Home page](#create-the-home-page)
-4. [Setup the Tailwind css framework](#setup-the-tailwind-css-framework)
-5. [Import jQuery and Fontawesome](#import-jquery-and-fontawesome)
+4. [Test tailwind styling](#test-tailwind-styling)
+5. [Import jQuery and Fontawesome and test stimulus controller](#import-jquery-and-fontawesome-and-test-stimulus-controller)
 6. [Enable I18n](#enable-i18n)
 7. [Enable i18n-js](#enable-i18n-js)
 8. [Scaffold our resources](#scaffold-our-resources)
@@ -263,7 +263,7 @@ git add .
 git commit -m "create homepage"
 ```
 
-### Setup the Tailwind css framework
+### Test tailwind styling
 
 A few of the official tailwind plugins should already be installed. Let's go ahead and add another one:
 
@@ -310,7 +310,7 @@ git add .
 git commit -m "setup tailwind"
 ```
 
-### Import jQuery and Fontawesome
+### Import jQuery and Fontawesome and test stimulus controller
 ```console
 ./bin/importmap pin jquery
 ./bin/importmap pin @fortawesome/fontawesome-free @fortawesome/fontawesome-svg-core @fortawesome/free-brands-svg-icons @fortawesome/free-regular-svg-icons @fortawesome/free-solid-svg-icons
@@ -343,33 +343,32 @@ Let's test that everything is working:
 ```diff
 <h1>Hello World!</h1>
 +<div class="text-center">
-+        <button id="click-me" class="p-5 m-4 text-xl text-green-800 bg-green-200 hover:text-green-900 hover:bg-green-100 font-bold uppercase rounded-md inline-block">
++        <button id="click-me" data-controller="home" data-name="the Home page" class="p-5 m-4 text-xl text-green-800 bg-green-200 hover:text-green-900 hover:bg-green-100 font-bold uppercase rounded-md inline-block">
 +            <i class="fas fa-hand-point-right  mr-3"></i>Click me!
 +        </button>
 +</div>
-+<%= javascript_packs_with_chunks_tag 'hello_erb' %>
 ```
 
-**/\* app/javascript/packs/hello_erb.js.erb \*/**
+**/\* app/javascript/controllers/home_controller.js \*/**
 ```diff
-// Run this example by adding <%%= javascript_pack_tag 'hello_erb' %> to the head of your layout file,
-// like app/views/layouts/application.html.erb. Don't forget to uncomment erb tag after adding it to your layout file.
-
-<% name = 'Erb' %>
--console.log('Hello world from <%= name %>');
-+jQuery(document).ready(() => {
-+    $(document).on('click', '#click-me', () => {
-+        console.log('Hello world from <%= name %>');
-+        alert('Hello world from <%= name %>!');
+// Run this example by adding `data-controller="home"` to the dom element that it will apply to
++import { Controller } from "@hotwired/stimulus"
++
++export default class extends Controller {
++  connect() {
++    this.element.addEventListener("click", ev => {
++        const myName = $(ev.currentTarget).data("name");
++        console.log(`Hello world from ${myName}`);
++        alert(`Hello world from ${myName}`);
 +    });
-+});
++  }
++}
 ```
 
-Now run `bin/webpack-dev-server` in one window, and `rails s` in another,
-and fire up `localhost:3000`. You should now see a green button
+Now run `rails s` and fire up `localhost:3000`. You should now see a green button
 with a pointing finger icon (this means **Fontawesome** is working),
-and when clicking on the button you should get an alert "Hello World from Erb!",
-this means that jQuery is working!
+and when clicking on the button you should get an alert "Hello World from the Home page!",
+this means that the stimulus controller and jQuery are working!
 
 Let's commit to the local git repo:
 ```console
@@ -378,7 +377,7 @@ git commit -m "import jquery + fontawesome"
 ```
 
 ### Enable I18n
-Rails 6 already includes the I18n API at it's core. We have also already added the `rails-i18n` gem and the `i18n-tasks` gem:
+Rails 7 already includes the I18n API at it's core. We have also already added the `rails-i18n` gem and the `i18n-tasks` gem:
 * `rails-i18n` provides the basic localization info (such as full and abbreviated names of the days of the week, full and abbreviated names of the months, the order in which ***day***, ***month*** and ***year*** should appear in rails views... basic error messages...) for those locales that have been enabled for the application; the actual translation strings are not in fact included by default in the core of the **Rails I18n API**, and without this gem we would have to manually recreate and translate these strings as found [here](https://github.com/svenfuchs/rails-i18n/tree/master/rails/locale). Without these translation strings, we would easily get errors when opening a view that has a date control in a form, for example.
 * `i18n-tasks` provides some useful maintenance scripts, which allow you to, for example, automatically add new translation keys defined in rails views (`erb` files) to the `.yml` translation files in `config/locales`
 
@@ -453,12 +452,11 @@ end
 -<h1>Hello World!</h1>
 +<h1><%= t('pages.home.helloWorld') %>!</h1>
 <div class="text-center">
-        <button id="click-me" class="p-5 m-4 text-xl text-green-800 bg-green-200 hover:text-green-900 hover:bg-green-100 font-bold uppercase rounded-md inline-block">
+        <button id="click-me" data-controller="home" data-name="the Home page" class="p-5 m-4 text-xl text-green-800 bg-green-200 hover:text-green-900 hover:bg-green-100 font-bold uppercase rounded-md inline-block">
 -            <i class="fas fa-hand-point-right  mr-3"></i>Click me!
 +            <i class="fas fa-hand-point-right  mr-3"></i><%= t('pages.home.clickMe') %>
         </button>
 </div>
-<%= javascript_packs_with_chunks_tag 'hello_erb' %>
 ```
 
 Let's create translation files for Italian and Spanish:
@@ -533,7 +531,7 @@ es:
 +     helloWorld: Hola Mundo
 ```
 
-Let's test that everything is working. Run `bin/webpack-dev-server` and `rails s`.
+Let's test that everything is working. Run `rails s`.
 
 * Opening `localhost:3000/en` in our browser, we should see `Hello World!` and the green button with `Click me!`
 * Opening `localhost:3000/es` in our browser, we should see `Hola Mundo!` and the green button with `Haz click en mi!`
