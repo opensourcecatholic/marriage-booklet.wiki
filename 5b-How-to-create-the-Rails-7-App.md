@@ -559,10 +559,12 @@ This last generator creates a basic configuration file `config/i18n-js.yml`, whi
 ```diff
 +translations:
 +  - file: "app/javascript/src/translations.js"
++    prefix: "import I18n from 'i18n-js';\n"
++    suffix: "window.I18n = I18n;\n"
 +export_i18n_js: false
 ```
 
-This will prevent an `i18n.js` file from being unnecessarily created at `public/javascript/`. We don't need that, because our hotwire and stimulus will take care of serving all of our javascript.
+This will prevent an `i18n.js` file from being unnecessarily created at `public/javascript/`. We don't need that, because our hotwire/stimulus will take care of serving all of our javascript.
 
 Then we enable the middleware (only for development, not necessary for production):
 
@@ -579,31 +581,19 @@ Let's put the middleware to work and generate the `translations.js` file at `app
 bundle exec rails i18n:js:export
 ```
 
-**/\* app/javascript/packs/application.js \*/**
+**/\* app/javascript/application.js \*/**
 ```diff
-import "@fortawesome/fontawesome-free/css/all"
-+import('i18n-js').then(({default: I18n}) => {
-+    try {
-+      if (typeof window.I18n.defaultLocale === "string") {
-+        I18n.defaultLocale = window.I18n.defaultLocale
-+      }
-+    } catch (e) {
-+      // Do nothing
-+    }
-+    try {
-+      if (typeof window.I18n.locale === "string") {
-+        I18n.locale = window.I18n.locale
-+      }
-+    } catch (e) {
-+      // Do nothing
-+    }
-+    window.I18n = I18n
-+})
-+import('src/translations').then(() => {
-+    window.I18n.translations = I18n.translations;
-+    console.log(I18n.t('pages.home.helloWorldFrom', { name: 'Application JS' }));
-+    console.log(window.I18n.t('pages.home.helloWorldFrom', { name: 'Application JS' }));
-+})
+// Configure your import map in config/importmap.rb. Read more: https://github.com/rails/importmap-rails
+import "@hotwired/turbo-rails"
+import "controllers"
++import "./src/jquery"
++import {far} from "@fortawesome/free-regular-svg-icons"
++import {fas} from "@fortawesome/free-solid-svg-icons"
++import {fab} from "@fortawesome/free-brands-svg-icons"
++import {library} from "@fortawesome/fontawesome-svg-core"
++import "@fortawesome/fontawesome-free"
++library.add(far, fas, fab)
++import './src/translations'
 ```
 
 _NOTE : The reason we have all this is because the locale is not automatically passed from the rails backend to javascript._
@@ -612,14 +602,8 @@ _After some trial and error, I found a situation that we can work with. But if t
 
 **/\* app/views/layout/application.html.erb \*/**
 ```diff
-    <%= stylesheet_packs_with_chunks_tag 'application', 'data-turbolinks-track': 'reload' %>
-+   <script>
-+     (function(I18n) {
-+       I18n.defaultLocale = "<%= I18n.default_locale %>";
-+       I18n.locale = "<%= I18n.locale.to_s %>";
-+     }(this.I18n = {}))
-+   </script>
-    <%= javascript_packs_with_chunks_tag 'application', 'data-turbolinks-track': 'reload' %>
+-    <body>
++    <body data-controller="i18n" data-defaultLocale="<%= I18n.default_locale %>" data-locale="<%= I18n.locale.to_s %>">
 ```
 
 Now the `I18n` object is available in a browser console, and `I18n.translations` is correctly loaded with the translation strings.
