@@ -560,11 +560,13 @@ This last generator creates a basic configuration file `config/i18n-js.yml`, whi
 +translations:
 +  - file: "app/javascript/src/translations.js"
 +    prefix: "import I18n from 'i18n-js';\n"
-+    suffix: "window.I18n = I18n;\n"
++    suffix: "window.I18n = I18n;\nconst currentPathLocale = location.pathname.substring(1, 3);\nif( ['en', 'it'].includes( currentPathLocale ) ) {\n    window.I18n.locale = currentPathLocale;\n}"
+
 +export_i18n_js: false
 ```
 
-This will prevent an `i18n.js` file from being unnecessarily created at `public/javascript/`. We don't need that, because our hotwire/stimulus will take care of serving all of our javascript. Also, adding the prefix and the suffix will take care of loading the `I18n` object to the global window space, so that it will be available throughout our application.
+This will prevent an `i18n.js` file from being unnecessarily created at `public/javascript/`. We don't need that, because our `@hotwire/stimulus` will take care of serving all of our javascript. Also, adding the prefix and the suffix will take care of loading the `I18n` object to the global window space, so that it will be available throughout our application, and ensuring that the `I18n.locale` value is picked up from the URL pathname.
+_(seems to be a bit complicated to pass the value from the server to javascript in a sane manner before any of the stimulus controllers kick in, this is the best solution I've found so far...)_
 
 Then we enable the middleware (only for development, not necessary for production):
 
@@ -591,55 +593,6 @@ library.add(far, fas, fab)
 Now the `I18n` object is available in a browser console, and `I18n.translations` is correctly loaded with the translation strings.
 The `console.log` in `application.js` under `import('./src/translations')` will correctly print the message in Italian when accessing `localhost:3000/it` after running `i18n-tasks` below.
 
-Let's make use of our hotwire/stimulus magic methods to pass the `I18n.default_locale` and `I18n.locale` from the rails server to the `I18n` object which is now available in our global javascript:
-
-**/\* app/views/layout/application.html.erb \*/**
-```diff
--    <body>
-+    <body data-controller="i18n" data-i18n-default-locale-value='<%= I18n.default_locale %>' data-i18n-locale-value='<%= I18n.locale.to_s %>'>
-```
-Let's create the corresponding stimulus controller:
-
-**/\* app/javascript/controllers/i18n_controller.js */**
-```diff
-+import { Controller } from "@hotwired/stimulus"
-+export default class extends Controller {
-+  static values = {
-+    defaultLocale: String,
-+    locale: String
-+  }
-+  connect() {
-+    console.log('this.hasLocaleValue: ' + this.hasLocaleValue);
-+    console.log('this.hasLocaleValue: ' + this.hasDefaultLocaleValue);
-+
-+    window.I18n.defaultLocale = this.defaultLocaleValue;
-+    window.I18n.locale = this.localeValue;
-+    console.log('stimulus data values:')
-+    console.log(`defaultLocale: ${this.defaultLocaleValue}`);
-+    console.log(`locale: ${this.localeValue}`);
-+    console.log('global set values:')
-+    console.log(`I18n.defaultLocale: ${I18n.defaultLocale}`);
-+    console.log(`I18n.locale: ${I18n.locale}`);
-+  }
-+}
-```
-
-Now when we reload our application, we should see these console messages:
-
-```console
-this.hasLocaleValue: true            i18n_controller-0346fb6aae3f9098e75286d26c5693a21f477e0d51992392ee67c093dfd64fc4.js:8
-this.hasDefaultLocaleValue: true     i18n_controller-0346fb6aae3f9098e75286d26c5693a21f477e0d51992392ee67c093dfd64fc4.js:9
-stimulus data values:                i18n_controller-0346fb6aae3f9098e75286d26c5693a21f477e0d51992392ee67c093dfd64fc4.js:13
-defaultLocale: en                    i18n_controller-0346fb6aae3f9098e75286d26c5693a21f477e0d51992392ee67c093dfd64fc4.js:14
-locale: it                           i18n_controller-0346fb6aae3f9098e75286d26c5693a21f477e0d51992392ee67c093dfd64fc4.js:15
-global set values:                   i18n_controller-0346fb6aae3f9098e75286d26c5693a21f477e0d51992392ee67c093dfd64fc4.js:16
-I18n.defaultLocale: en               i18n_controller-0346fb6aae3f9098e75286d26c5693a21f477e0d51992392ee67c093dfd64fc4.js:17
-I18n.locale: it                      i18n_controller-0346fb6aae3f9098e75286d26c5693a21f477e0d51992392ee67c093dfd64fc4.js:18
-```
-
-For more information on how to pass data values to a stimulus controller, see [this video](https://youtu.be/YOiEAAac5Co?t=2285)
-and the [stimulus documentation page](https://stimulus.hotwired.dev/reference/values).
-
 Let's test javascript interactions on our home page. We'll indicate our stimulus controller for our button:
 
 **/\* app/views/pages/home.html.erb \*/**
@@ -661,6 +614,9 @@ jQuery(document).ready(() => {
     });
 });
 ```
+
+For more information on how to pass data values to a stimulus controller, see [this video](https://youtu.be/YOiEAAac5Co?t=2285)
+and the [stimulus documentation page](https://stimulus.hotwired.dev/reference/values).
 
 Add the new `pages.home.helloWorldFrom` key to all translation files:
 ```bash
