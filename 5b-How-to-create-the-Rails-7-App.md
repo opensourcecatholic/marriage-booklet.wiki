@@ -335,6 +335,11 @@ git commit -m "setup tailwind"
 + library.add(far, fas, fab)
 ```
 
+Create the `app/javascript/src` folder if it doesn't exist:
+```console
+mkdir app/javascript/src
+```
+
 **/\* app/javascript/src/jquery.js \*/**
 ```diff
 + import jquery from "jquery"
