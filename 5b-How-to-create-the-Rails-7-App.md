@@ -198,7 +198,7 @@ Let's add some more useful gems:
 ```console
 bundle add 'inline_svg' --version '~> 1.8'
 bundle add 'rails-i18n' --version '~> 7.0'
-bundle add 'i18n-js' --version '~> 3.9'
+bundle add 'i18n-js' --version '~> 4.2'
 bundle add 'i18n-tasks' --version '~> 1.0' --group 'development, test'
 ```
 
