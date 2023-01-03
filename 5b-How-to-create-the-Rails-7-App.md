@@ -375,10 +375,11 @@ Let's test that everything is working:
 +}
 ```
 
-Now run `rails s` and fire up `localhost:3000`. You should now see a green button
+Now run `./bin/dev` and fire up `localhost:3000`. You should now see a green button
 with a pointing finger icon (this means **Fontawesome** is working),
 and when clicking on the button you should get an alert "Hello World from the Home page!",
 this means that the stimulus controller and jQuery are working!
+> _Using `./bin/dev` rather than `rails s` will ensure that the css styles are rebuilt correctly_
 
 Let's commit to the local git repo:
 ```console
