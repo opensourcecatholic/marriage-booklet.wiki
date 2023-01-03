@@ -564,37 +564,19 @@ Now let's deal with the Javascript side of things. We have already added the `i1
 ```
 
 And let's create a basic configuration file:
-**/\* config/i18n-js.yml \*/**
+**/\* config/i18n.yml \*/**
 ```diff
 +translations:
-+  - file: "app/javascript/src/translations.js"
-+    prefix: "import I18n from 'i18n-js';\n"
-+    suffix: "window.I18n = I18n;\nconst currentPathLocale = location.pathname.substring(1, 3);\nif( ['en', 'it', 'es'].includes( currentPathLocale ) ) {\n    window.I18n.locale = currentPathLocale;\n}"
-```
-
-Adding the prefix and the suffix will take care of loading the `I18n` object to the global window space, so that it will be available throughout our application, and ensuring that the `I18n.locale` value is picked up from the URL pathname.
-> _(seems to be a bit complicated to pass the value from the server to javascript in a sane manner before any of the stimulus controllers kick in, this is the best solution I've found so far...)_
-
-Then we enable the middleware (only for development, not necessary for production):
-
-**/\* config/environments/development.rb \*/**
-```diff
-  # Uncomment if you wish to allow Action Cable access from any origin.
-  # config.action_cable.disable_request_forgery_protection = true
-+  config.middleware.use I18n::JS::Middleware
-end
-```
-
-Let's put the middleware to work and generate the `translations.js` file at `app/javascript/src/` as we instructed it in the `config/i18n-js.yml` file.
-```bash
-bundle exec rails i18n:js:export
++  - file: "app/javascript/src/translations.json"
 ```
 
 **/\* app/javascript/application.js \*/**
 ```diff
 import "@fortawesome/fontawesome-free"
++import { I18n } from "i18n-js"
++import translations from "./src/translations.json"
++const i18n = new I18n(translations);
 library.add(far, fas, fab)
-+import './src/translations'
 ```
 
 Now the `I18n` object is available in a browser console, and `I18n.translations` is correctly loaded with the translation strings.
