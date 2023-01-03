@@ -92,12 +92,12 @@ Create a `docker-compose.yml` in your marriage-booklet-new application folder:
 
 ***docker-compose.yml***
 ```diff
-version: '3.3'
+version: '3.8'
 
 services:
 
   db:
-    image: postgres:12
+    image: postgres:15
     restart: always
     volumes:
       - /var/run/postgresql:/var/run/postgresql
