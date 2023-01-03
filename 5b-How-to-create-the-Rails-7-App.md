@@ -576,7 +576,7 @@ And let's create a basic configuration file:
 ```diff
 import "@fortawesome/fontawesome-free"
 +import { I18n } from "i18n-js"
-+import translations from "./src/translations.json"
++import translations from "./src/translations.json" assert { type: "json" }
 +const i18n = new I18n(translations);
 library.add(far, fas, fab)
 ```
@@ -588,26 +588,33 @@ Let's test javascript interactions on our home page. We'll indicate our stimulus
 
 **/\* app/views/pages/home.html.erb \*/**
 ```diff
--    <button id="click-me" class="p-5 m-4 text-xl text-green-800 bg-green-200 hover:text-green-900 hover:bg-green-100 font-bold uppercase rounded-md inline-block">
-+    <button id="click-me" data-controller="home" data-home-name-value="the Home page" class="p-5 m-4 text-xl text-green-800 bg-green-200 hover:text-green-900 hover:bg-green-100 font-bold uppercase rounded-md inline-block">
+-    <button id="click-me" data-controller="home" data-name="the Home page" class="p-5 m-4 text-xl text-green-800 bg-green-200 hover:text-green-900 hover:bg-green-100 font-bold uppercase rounded-md inline-block">
++    <button id="click-me" data-controller="home" data-home-name-value="<%= t('pages.home.theHomePage') %>" class="p-5 m-4 text-xl text-green-800 bg-green-200 hover:text-green-900 hover:bg-green-100 font-bold uppercase rounded-md inline-block">
 ```
 
-And we'll create the corresponding stimulus controller:
+And we'll update the corresponding stimulus controller:
 
 **/\* app/javascript/controllers/home_controller.js \*/**
 ```diff
-jQuery(document).ready(() => {
-    $(document).on('click', '#click-me', () => {
--       console.log('Hello world from <%= name %>');
--       alert('Hello world from <%= name %>!');
-+       console.log(I18n.t('pages.home.helloWorldFrom', { name: '<%= name %>' }));
-+       alert(I18n.t('pages.home.helloWorldFrom', { name: '<%= name %>' }));
+import { Controller } from "@hotwired/stimulus"
+
+export default class extends Controller {
+  static values = { name }
+  connect() {
+    this.element.addEventListener("click", ev => {
+        const helloWorld = i18n.t('pages.home.helloWorldFrom');
+        const myName = this.nameValue;
+        console.log(`${helloWorld } ${myName}`);
+        alert(`${helloWorld } ${myName}`);
     });
-});
+  }
+}
 ```
 
 For more information on how to pass data values to a stimulus controller, see [this video](https://youtu.be/YOiEAAac5Co?t=2285)
 and the [stimulus documentation page](https://stimulus.hotwired.dev/reference/values).
+
+> **CONTINUE FIXING DOCUMENTATION FROM HERE...**
 
 Add the new `pages.home.helloWorldFrom` key to all translation files:
 ```bash
