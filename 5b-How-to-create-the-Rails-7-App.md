@@ -63,7 +63,7 @@ echo $MARRIAGE_BOOKLET_DATABASE_PASSWORD
 
 ### Initialize the rails app
 
-This will take for granted that you have an active ruby environment, for example with `rbenv global 3.1.1`. If this is your first time setting up a ruby environment, please follow the instructions in the [rbenv README](https://github.com/rbenv/rbenv).
+This will take for granted that you have an active ruby environment, for example with `rbenv global 3.2.0`. If this is your first time setting up a ruby environment, please follow the instructions in the [rbenv README](https://github.com/rbenv/rbenv).
 
 You also need to have at least the `rails` gem installed (`gem install rails`).
 
