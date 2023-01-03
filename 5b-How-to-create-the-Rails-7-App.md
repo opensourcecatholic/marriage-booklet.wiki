@@ -561,22 +561,18 @@ git commit -m "set up i18n"
 Now let's deal with the Javascript side of things. We have already added the `i18n-js` gem. Now we need to pin the i18n-js package:
 ```console
 ./bin/importmap pin i18n-js
-bundle exec rails generate i18n:js:config
 ```
 
-This last generator creates a basic configuration file `config/i18n-js.yml`, which just has some comments to give you somewhat of an idea of the parameters that can be used.
-
+And let's create a basic configuration file:
 **/\* config/i18n-js.yml \*/**
 ```diff
 +translations:
 +  - file: "app/javascript/src/translations.js"
 +    prefix: "import I18n from 'i18n-js';\n"
-+    suffix: "window.I18n = I18n;\nconst currentPathLocale = location.pathname.substring(1, 3);\nif( ['en', 'it'].includes( currentPathLocale ) ) {\n    window.I18n.locale = currentPathLocale;\n}"
-
-+export_i18n_js: false
++    suffix: "window.I18n = I18n;\nconst currentPathLocale = location.pathname.substring(1, 3);\nif( ['en', 'it', 'es'].includes( currentPathLocale ) ) {\n    window.I18n.locale = currentPathLocale;\n}"
 ```
 
-This will prevent an `i18n.js` file from being unnecessarily created at `public/javascript/`. We don't need that, because our `@hotwire/stimulus` will take care of serving all of our javascript. Also, adding the prefix and the suffix will take care of loading the `I18n` object to the global window space, so that it will be available throughout our application, and ensuring that the `I18n.locale` value is picked up from the URL pathname.
+Adding the prefix and the suffix will take care of loading the `I18n` object to the global window space, so that it will be available throughout our application, and ensuring that the `I18n.locale` value is picked up from the URL pathname.
 _(seems to be a bit complicated to pass the value from the server to javascript in a sane manner before any of the stimulus controllers kick in, this is the best solution I've found so far...)_
 
 Then we enable the middleware (only for development, not necessary for production):
