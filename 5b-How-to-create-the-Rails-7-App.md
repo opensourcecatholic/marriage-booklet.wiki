@@ -568,6 +568,8 @@ And let's create a basic configuration file:
 ```diff
 +translations:
 +  - file: "app/javascript/src/translations.json"
++    patterns:
++      - "*"
 ```
 
 **/\* app/javascript/application.js \*/**
