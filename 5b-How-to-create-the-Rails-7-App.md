@@ -248,7 +248,12 @@ touch app/controllers/pages_controller.rb
 +   end
 + end
 ```
+Create the `pages` folder:
+```console
+mkdir app/views/pages
+```
 
+And create the home page:
 **/\* app/views/pages/home.html.erb \*/**
 ```diff
 + <h1>Hello World!</h1>
