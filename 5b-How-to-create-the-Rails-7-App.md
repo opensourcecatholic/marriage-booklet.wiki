@@ -353,7 +353,7 @@ Let's test that everything is working:
 ```diff
 <h1>Hello World!</h1>
 +<div class="text-center">
-+        <button id="click-me" data-controller="home" data-name="the Home page" class="p-5 m-4 text-xl text-green-800 bg-green-200 hover:text-green-900 hover:bg-green-100 font-bold uppercase rounded-md inline-block">
++        <button id="click-me" data-controller="home" data-home-name-value="the Home page" class="p-5 m-4 text-xl text-green-800 bg-green-200 hover:text-green-900 hover:bg-green-100 font-bold uppercase rounded-md inline-block">
 +            <i class="fas fa-hand-point-right  mr-3"></i>Click me!
 +        </button>
 +</div>
@@ -365,15 +365,18 @@ Let's test that everything is working:
 +import { Controller } from "@hotwired/stimulus"
 +
 +export default class extends Controller {
++  static values = { name }
 +  connect() {
 +    this.element.addEventListener("click", ev => {
-+        const myName = $(ev.currentTarget).data("name");
-+        console.log(`Hello world from ${myName}`);
-+        alert(`Hello world from ${myName}`);
++        console.log(`Hello world from ${this.nameValue}`);
++        alert(`Hello world from ${this.nameValue}`);
 +    });
 +  }
 +}
 ```
+
+>For more information on how to pass data values to a stimulus controller, see [this video](https://youtu.be/YOiEAAac5Co?t=2285)
+and the [stimulus documentation page](https://stimulus.hotwired.dev/reference/values).
 
 Now run `./bin/dev` and fire up `localhost:3000`. You should now see a green button
 with a pointing finger icon (this means **Fontawesome** is working),
@@ -458,12 +461,27 @@ Rails.application.routes.draw do
 end
 ```
 
+Let's update our base application page adding a `lang` attribute to the `<html>` tag:
+**/\* app/views/layouts/application.html.erb \*/**
+```diff
+<!DOCTYPE html>
+-<html>
++<html lang="<%= I18n.locale %>">
+   <head>
+-    <title>MarriageBooklet</title>
++    <title><%= t('application.title') %></title>
++    <meta charset="UTF-8">
++    <meta name="description" content="<%= t('application.description') %>">
++    <meta name="keywords" content="<%= t('application.keywords') %>">
+```
+
 **/\* app/views/pages/home.html.erb \*/**
 ```diff
 -<h1>Hello World!</h1>
 +<h1><%= t('pages.home.helloWorld') %>!</h1>
 <div class="text-center">
-        <button id="click-me" data-controller="home" data-name="the Home page" class="p-5 m-4 text-xl text-green-800 bg-green-200 hover:text-green-900 hover:bg-green-100 font-bold uppercase rounded-md inline-block">
+-       <button id="click-me" data-controller="home" data-home-name-value="the Home Page" class="p-5 m-4 text-xl text-green-800 bg-green-200 hover:text-green-900 hover:bg-green-100 font-bold uppercase rounded-md inline-block">
++       <button id="click-me" data-controller="home" data-home-name-value="<%= t('pages.home.theHomePage') %>" class="p-5 m-4 text-xl text-green-800 bg-green-200 hover:text-green-900 hover:bg-green-100 font-bold uppercase rounded-md inline-block">
 -            <i class="fas fa-hand-point-right  mr-3"></i>Click me!
 +            <i class="fas fa-hand-point-right  mr-3"></i><%= t('pages.home.clickMe') %>
         </button>
@@ -512,8 +530,10 @@ en:
     home:
 -     clickMe: Clickme
 -     helloWorld: Helloworld
+-     theHomePage: Thehomepage
 +     clickMe: Click me
 +     helloWorld: Hello World
++     theHomePage: the Home Page
 ```
 
 **/\* config/locales/it.yml \*/**
@@ -525,8 +545,10 @@ it:
     home:
 -     clickMe: Click me
 -     helloWorld: Hello World
+-     theHomePage: Thehomepage
 +     clickMe: Cliccami
 +     helloWorld: Ciao Mondo
++     theHomePage: la Pagina Iniziale
 ```
 
 **/\* config/locales/es.yml \*/**
@@ -538,8 +560,10 @@ es:
     home:
 -     clickMe: Click me
 -     helloWorld: Hello World
+-     theHomePage: Thehomepage
 +     clickMe: Haz click en mi
 +     helloWorld: Hola Mundo
++     theHomePage: la Pagina Inicial
 ```
 
 Let's test that everything is working. Run `rails s`.
@@ -563,7 +587,7 @@ Now let's deal with the Javascript side of things. We have already added the `i1
 ./bin/importmap pin i18n-js
 ```
 
-And let's create a basic configuration file:
+And let's create a basic configuration file (running `i18n init` would also create an example):
 **/\* config/i18n.yml \*/**
 ```diff
 +translations:
@@ -572,47 +596,37 @@ And let's create a basic configuration file:
 +      - "*"
 ```
 
-**/\* app/javascript/application.js \*/**
+Let's create an i18n config that can be loaded by any javascript file using translations:
+`mkdir app/javascript/config`
+**/\* app/javascript/config/i18n.js \*/**
 ```diff
-import "@fortawesome/fontawesome-free"
 +import { I18n } from "i18n-js"
-+import translations from "./src/translations.json" assert { type: "json" }
-+const i18n = new I18n(translations);
-library.add(far, fas, fab)
++import translations from "../src/translations.json" assert { type: "json" }
++export const i18n = new I18n(translations);
++i18n.locale = document.documentElement.lang || "en";
++
 ```
 
-Now the `I18n` object is available in a browser console, and `I18n.translations` is correctly loaded with the translation strings.
-The `console.log` in `application.js` under `import('./src/translations')` will correctly print the message in Italian when accessing `localhost:3000/it` after running `i18n-tasks` below.
-
-Let's test javascript interactions on our home page. We'll indicate our stimulus controller for our button:
-
-**/\* app/views/pages/home.html.erb \*/**
-```diff
--    <button id="click-me" data-controller="home" data-name="the Home page" class="p-5 m-4 text-xl text-green-800 bg-green-200 hover:text-green-900 hover:bg-green-100 font-bold uppercase rounded-md inline-block">
-+    <button id="click-me" data-controller="home" data-home-name-value="<%= t('pages.home.theHomePage') %>" class="p-5 m-4 text-xl text-green-800 bg-green-200 hover:text-green-900 hover:bg-green-100 font-bold uppercase rounded-md inline-block">
-```
-
-And we'll update the corresponding stimulus controller:
+Let's update the stimulus controller for our home page:
 
 **/\* app/javascript/controllers/home_controller.js \*/**
 ```diff
 import { Controller } from "@hotwired/stimulus"
++import { i18n } from "../config/i18n"
 
 export default class extends Controller {
   static values = { name }
   connect() {
     this.element.addEventListener("click", ev => {
-        const helloWorld = i18n.t('pages.home.helloWorldFrom');
-        const myName = this.nameValue;
-        console.log(`${helloWorld } ${myName}`);
-        alert(`${helloWorld } ${myName}`);
+-       console.log(`Hello world from ${this.nameValue}`);
+-       alert(`Hello world from ${this.nameValue}`);
++       const helloWorld = i18n.t('pages.home.helloWorldFrom');
++       console.log(`${helloWorld} ${this.nameValue}`);
++       alert(`${helloWorld} ${this.nameValue}`);
     });
   }
 }
 ```
-
-For more information on how to pass data values to a stimulus controller, see [this video](https://youtu.be/YOiEAAac5Co?t=2285)
-and the [stimulus documentation page](https://stimulus.hotwired.dev/reference/values).
 
 > **CONTINUE FIXING DOCUMENTATION FROM HERE...**
 
