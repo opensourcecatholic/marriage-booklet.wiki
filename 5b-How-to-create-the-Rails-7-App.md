@@ -589,6 +589,7 @@ Now let's deal with the Javascript side of things. We have already added the `i1
 ```
 
 And let's create a basic configuration file (running `i18n init` would also create an example):
+
 **/\* config/i18n.yml \*/**
 ```diff
 +translations:
@@ -598,7 +599,9 @@ And let's create a basic configuration file (running `i18n init` would also crea
 ```
 
 Let's create an i18n config that can be loaded by any javascript file using translations:
+
 `mkdir app/javascript/config`
+
 **/\* app/javascript/config/i18n.js \*/**
 ```diff
 +import { I18n } from "i18n-js"
