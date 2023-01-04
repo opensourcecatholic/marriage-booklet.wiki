@@ -617,16 +617,15 @@ Let's update the stimulus controller for our home page:
 ```diff
 import { Controller } from "@hotwired/stimulus"
 +import { i18n } from "../config/i18n"
-+
-+const { t } = i18n;
 
 export default class extends Controller {
   static values = { name }
   connect() {
     this.element.addEventListener("click", ev => {
++       const I18n = i18n; //must use capitalized `I18n` for `i18n-tasks add-missing` to work!
 -       console.log(`Hello world from ${this.nameValue}`);
 -       alert(`Hello world from ${this.nameValue}`);
-+       const helloWorld = t('pages.home.helloWorldFrom');
++       const helloWorld = I18n.t('pages.home.helloWorldFrom');
 +       console.log(`${helloWorld} ${this.nameValue}`);
 +       alert(`${helloWorld} ${this.nameValue}`);
     });
