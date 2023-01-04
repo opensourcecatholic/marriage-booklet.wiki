@@ -992,13 +992,6 @@ And update the **new user** / **update user** form:
 
 ```
 
-Again, the controller generators will automatically create stylesheets, let's move them for our webpack setup:
-
-```bash
-mv app/assets/stylesheets/users.css app/javascript/stylesheets/users.scss
-mv app/assets/stylesheets/sessions.css app/javascript/stylesheets/sessions.scss
-```
-
 Create a login view:
 ```bash
 touch app/views/sessions/login.html.erb
