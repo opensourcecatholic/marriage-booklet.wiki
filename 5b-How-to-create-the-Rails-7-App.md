@@ -617,6 +617,8 @@ Let's update the stimulus controller for our home page:
 ```diff
 import { Controller } from "@hotwired/stimulus"
 +import { i18n } from "../config/i18n"
++
++const { t } = i18n;
 
 export default class extends Controller {
   static values = { name }
@@ -624,15 +626,13 @@ export default class extends Controller {
     this.element.addEventListener("click", ev => {
 -       console.log(`Hello world from ${this.nameValue}`);
 -       alert(`Hello world from ${this.nameValue}`);
-+       const helloWorld = i18n.t('pages.home.helloWorldFrom');
++       const helloWorld = t('pages.home.helloWorldFrom');
 +       console.log(`${helloWorld} ${this.nameValue}`);
 +       alert(`${helloWorld} ${this.nameValue}`);
     });
   }
 }
 ```
-
-> **CONTINUE FIXING DOCUMENTATION FROM HERE...**
 
 Add the new `pages.home.helloWorldFrom` key to all translation files:
 ```bash
