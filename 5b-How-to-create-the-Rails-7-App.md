@@ -462,6 +462,7 @@ end
 ```
 
 Let's update our base application page adding a `lang` attribute to the `<html>` tag:
+
 **/\* app/views/layouts/application.html.erb \*/**
 ```diff
 <!DOCTYPE html>
