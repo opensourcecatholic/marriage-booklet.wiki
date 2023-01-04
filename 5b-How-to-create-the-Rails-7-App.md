@@ -668,6 +668,11 @@ Let's edit our translations:
 +      helloWorldFrom: Ciao Mondo dalla %{name}!
 ```
 
+And export them to our `translations.json`:
+```console
+i18n export
+```
+
 Now when we run `bin/dev` and access `localhost:3000/es` in a browser and open the browser console,
 we should not only see our translated button `Haz click en mi!` but when we click on the button we should see this message in our browser console, after the console messages from above regarding the `locale` and `defaultLocale`:
 
