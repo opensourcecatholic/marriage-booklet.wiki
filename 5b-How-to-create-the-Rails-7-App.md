@@ -534,7 +534,7 @@ en:
 -     theHomePage: Thehomepage
 +     clickMe: Click me
 +     helloWorld: Hello World
-+     theHomePage: the Home Page
++     theHomePage: Home Page
 ```
 
 **/\* config/locales/it.yml \*/**
@@ -549,7 +549,7 @@ it:
 -     theHomePage: Thehomepage
 +     clickMe: Cliccami
 +     helloWorld: Ciao Mondo
-+     theHomePage: la Pagina Iniziale
++     theHomePage: Pagina Iniziale
 ```
 
 **/\* config/locales/es.yml \*/**
@@ -564,7 +564,7 @@ es:
 -     theHomePage: Thehomepage
 +     clickMe: Haz click en mi
 +     helloWorld: Hola Mundo
-+     theHomePage: la Pagina Inicial
++     theHomePage: Pagina Inicial
 ```
 
 Let's test that everything is working. Run `rails s`.
@@ -617,12 +617,12 @@ Let's update the stimulus controller for our home page:
 ```diff
 import { Controller } from "@hotwired/stimulus"
 +import { i18n } from "../config/i18n"
++const I18n = i18n; //must use capitalized `I18n` for `i18n-tasks add-missing` to work!
 
 export default class extends Controller {
   static values = { name }
   connect() {
     this.element.addEventListener("click", ev => {
-+       const I18n = i18n; //must use capitalized `I18n` for `i18n-tasks add-missing` to work!
 -       console.log(`Hello world from ${this.nameValue}`);
 -       alert(`Hello world from ${this.nameValue}`);
 +       const helloWorld = I18n.t('pages.home.helloWorldFrom', { name: this.nameValue });
