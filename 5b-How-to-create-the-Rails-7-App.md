@@ -625,9 +625,9 @@ export default class extends Controller {
 +       const I18n = i18n; //must use capitalized `I18n` for `i18n-tasks add-missing` to work!
 -       console.log(`Hello world from ${this.nameValue}`);
 -       alert(`Hello world from ${this.nameValue}`);
-+       const helloWorld = I18n.t('pages.home.helloWorldFrom');
-+       console.log(`${helloWorld} ${this.nameValue}`);
-+       alert(`${helloWorld} ${this.nameValue}`);
++       const helloWorld = I18n.t('pages.home.helloWorldFrom', { name: this.nameValue });
++       console.log(`${helloWorld}`);
++       alert(`${helloWorld}`);
     });
   }
 }
@@ -647,7 +647,7 @@ Let's edit our translations:
        clickMe: Click me
        helloWorld: Hello World
 -      helloWorldFrom: Helloworldfrom
-+      helloWorldFrom: Hello World from %{name}!
++      helloWorldFrom: Hello World from the %{name}!
 
 --- a/config/locales/es.yml       2021-07-17 22:56:46.198080900 +0200
 +++ b/config/locales/es.yml       2021-07-17 22:55:36.188080900 +0200
@@ -656,7 +656,7 @@ Let's edit our translations:
        clickMe: Haz click en mi
        helloWorld: Hola Mundo
 -      helloWorldFrom: Helloworldfrom
-+      helloWorldFrom: Hola Mundo desde %{name}!
++      helloWorldFrom: Hola Mundo desde la %{name}!
 
 --- config/locales/it.yml       2021-07-17 22:56:56.288080900 +0200
 +++ config/locales/it.yml       2021-07-17 22:55:43.288080900 +0200
@@ -665,14 +665,14 @@ Let's edit our translations:
        clickMe: Cliccami
        helloWorld: Ciao Mondo
 -      helloWorldFrom: Helloworldfrom
-+      helloWorldFrom: Ciao Mondo da %{name}!
++      helloWorldFrom: Ciao Mondo dalla %{name}!
 ```
 
-Now when we run `rails s` and access `localhost:3000/es` in a browser and open the browser console,
+Now when we run `bin/dev` and access `localhost:3000/es` in a browser and open the browser console,
 we should not only see our translated button `Haz click en mi!` but when we click on the button we should see this message in our browser console, after the console messages from above regarding the `locale` and `defaultLocale`:
 
 ```console
-Ciao Mondo da the Home page!
+Hola Mundo desde la Pagina Inicial!
 ```
 
 Let's commit to the local git repo:
