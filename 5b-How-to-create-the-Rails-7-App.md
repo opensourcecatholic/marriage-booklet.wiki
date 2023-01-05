@@ -326,7 +326,9 @@ git commit -m "setup tailwind"
 ```console
 ./bin/importmap pin jquery
 ./bin/importmap pin @fortawesome/fontawesome-free @fortawesome/fontawesome-svg-core @fortawesome/free-brands-svg-icons @fortawesome/free-regular-svg-icons @fortawesome/free-solid-svg-icons
+./bin/importmap pin @rails/ujs
 ```
+> This last import of `@rails/ujs` is necessary for `delete` actions to function correctly
 
 **/\* app/javascript/application.js \*/**
 ```diff
@@ -340,6 +342,17 @@ git commit -m "setup tailwind"
 + import {library} from "@fortawesome/fontawesome-svg-core"
 + import "@fortawesome/fontawesome-free"
 + library.add(far, fas, fab)
+```
+
+While we're at it, let's set up `@rails/ujs`, needed for any `delete` actions to function correctly.
+
+**/\* app/javascript/application.js \*/**
+```diff
+import { Application } from "@hotwired/stimulus"
++import Rails from '@rails/ujs';
++Rails.start();
+
+const application = Application.start()
 ```
 
 Create the `app/javascript/src` folder if it doesn't exist:
