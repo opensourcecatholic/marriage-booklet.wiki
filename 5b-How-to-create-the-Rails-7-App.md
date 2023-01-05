@@ -206,7 +206,19 @@ bundle add 'rexml' --version '~> 3.2'
 
 > _No need to run `bundle` or `bundle install` after using `bundle add`._
 > _The last gem `rexml` seems to be required by the testing environment._
-> _The `hotwire-livereload` gem requires `redis-server` to be installed and running._
+
+The `hotwire-livereload` gem requires `redis-server` to be installed and running.
+
+In order for hot reloading to work with tailwind, we need to listen to changes in the relative folder:
+
+**/\* config/environments/development.rb \*/**
+```diff
+  # Uncomment if you wish to allow Action Cable access from any origin.
+  # config.action_cable.disable_request_forgery_protection = true
++
++ config.hotwire_livereload.listen_paths << Rails.root.join("app/assets/builds")
+end
+```
 
 Start up `rails server` (or `rails s` for short) in another terminal window and access `localhost:3000`,
 you should see the welcome to the rails app page.
@@ -219,14 +231,6 @@ git commit -m "create app"
 
 ### Create the Home page
 First of all we need to create the home page. 
-
-**_TODO: make new patch_**
-_For simplicity sake, you can use this ready made patch:_
-```console
-curl https://patch-diff.githubusercontent.com/raw/opensourcecatholic/marriage-booklet/pull/7.patch | git apply
-```
-
-But here is what the patch is doing step by step:
 
 **/\* config/routes.rb \*/**
 ```diff
