@@ -200,10 +200,13 @@ bundle add 'inline_svg' --version '~> 1.8'
 bundle add 'rails-i18n' --version '~> 7.0'
 bundle add 'i18n-js' --version '~> 4.2'
 bundle add 'i18n-tasks' --version '~> 1.0' --group 'development, test'
+bundle add 'hotwire-livereload' --group 'development'
+bundle add 'rexml' --version '~> 3.2'
 ```
 
-No need to run `bundle` or `bundle install` after using `bundle add`.
-
+> _No need to run `bundle` or `bundle install` after using `bundle add`._
+> _The last gem `rexml` seems to be required by the testing environment._
+> _The `hotwire-livereload` gem requires `redis-server` to be installed and running._
 
 Start up `rails server` (or `rails s` for short) in another terminal window and access `localhost:3000`,
 you should see the welcome to the rails app page.
@@ -1195,25 +1198,6 @@ index 02941b8..62dc470 100644
 -    assert_redirected_to user_url(@user)
 +    assert_redirected_to projects_url
    end
-```
-
-It also seems that something somewhere is wanting a dependency on the `rexml` gem,
-let's keep our tests from complaining by adding the `rexml` gem:
-
-```diff
-diff --git a/Gemfile b/Gemfile
-index 9603fea..c8b0ad3 100644
---- a/Gemfile
-+++ b/Gemfile
-@@ -19,6 +19,7 @@ gem 'jbuilder', '~> 2.7'
- # gem 'redis', '~> 4.0'
- # Use Active Model has_secure_password
- gem 'bcrypt', '~> 3.1'
-+gem 'rexml', '~> 3.2', '>= 3.2.4'
-```
-
-```bash
-bundle install
 ```
 
 ### Extra steps
