@@ -1125,14 +1125,14 @@ And let's create another custom scanner for our enum definitions:
 +  def scan_file(path)
 +    result = []
 +    text = read_file(path)
-+  
-+    text.scan(/enum\s([a-zA-Z]*?):\s\{(.*)}, _prefix: true$/).each do |prefix, body|
-+      occurrence = occurrence_from_position(path, text, 
-+                                              Regexp.last_match.offset(0).first)
-+  
-+      body.scan(/(\w+):/).flatten.each do |attr|
-+        model = File.basename(path, ".rb")
++
++    text.scan(/enum ([a-zA-Z]*?)\: \{ (.*?) \}\, _prefix: true$/).each do |prefix, body|
++      occurrence = occurrence_from_position(path, text, Regexp.last_match.offset(0).first)
++      model = File.basename(path, ".rb")
++      puts "model = #{model}, prefix = #{prefix}, body = #{body}"
++      body.scan(/\b(\w+?)\b\:/).flatten.each do |attr|
 +        name = "#{prefix}_#{attr}" 
++        puts "attr = #{attr}, name = #{name}"
 +        result << ["activerecord.attributes.#{model}.#{name}", occurrence]
 +      end
 +    end
@@ -1141,6 +1141,7 @@ And let's create another custom scanner for our enum definitions:
 +end
 +
 +I18n::Tasks.add_scanner 'ScanModelEnums'
++
 ```
 
 Then we just need to add the new scanners to the bottom of our `config/i18n-tasks.yml`:
