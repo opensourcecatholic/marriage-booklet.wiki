@@ -1129,10 +1129,8 @@ And let's create another custom scanner for our enum definitions:
 +    text.scan(/enum ([a-zA-Z]*?)\: \{ (.*?) \}\, _prefix: true$/).each do |prefix, body|
 +      occurrence = occurrence_from_position(path, text, Regexp.last_match.offset(0).first)
 +      model = File.basename(path, ".rb")
-+      puts "model = #{model}, prefix = #{prefix}, body = #{body}"
 +      body.scan(/\b(\w+?)\b\:/).flatten.each do |attr|
 +        name = "#{prefix}_#{attr}" 
-+        puts "attr = #{attr}, name = #{name}"
 +        result << ["activerecord.attributes.#{model}.#{name}", occurrence]
 +      end
 +    end
