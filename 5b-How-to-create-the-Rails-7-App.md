@@ -191,7 +191,7 @@ you can just use the editor of your choice.
 bundle
 ```
 
-This will install the bcrypt gem, which will be useful for user accounts and logins.
+This will install the `bcrypt` gem, which will be useful for user accounts and logins.
 
 Let's add some more useful gems:
 
