@@ -68,7 +68,7 @@ This will take for granted that you have an active ruby environment, for example
 You also need to have at least the `rails` gem installed (`gem install rails`).
 
 ```console
-rails new marriage-booklet-new --css tailwind --database=postgresql
+rails new marriage-booklet --css tailwind --database=postgresql
 ```
 
 This creates a rails project, adding the tailwind css framework ruby gem and using PostgreSQL as the database instead of the default SQLITE database.
@@ -78,7 +78,7 @@ This will also initialize a `.git` repository, create a `.ruby-version` file and
 So basically bundler is already installed and ready to use.
 
 ```bash
-cd marriage-booklet-new
+cd marriage-booklet
 ```
 
 For first thing let's complete the database setup. If you already have **PostgreSQL** installed and running you can go straight to [Configure the database](#configure-the-database).
@@ -105,6 +105,17 @@ services:
       POSTGRES_DB: marriage_booklet_development
       POSTGRES_USER: ${MARRIAGE_BOOKLET_DATABASE_USER}
       POSTGRES_PASSWORD: ${MARRIAGE_BOOKLET_DATABASE_PASSWORD}
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - ${ADMINER_PORT:-8080}:8080
+  redis:
+    image: redis:7
+    restart: always
+    ports:
+      - '6379:6379'
+    command: redis-server
 ```
 
 Create an `.env` file with these two environment variables that will be used in the Rails `database.yml` in a bit, switching out `[password-here]` with any random password that you would like to use:
@@ -116,6 +127,11 @@ MARRIAGE_BOOKLET_DATABASE_PASSWORD="[password-here]"
 **CAUTION: do not check the `.env` file into the repository! Add it to `.gitignore` to avoid it getting added and pushed.**
 
 Run `docker-compose up --detach` to spin up the **PostgreSQL** instance, which should now be available on the unix socket.
+
+You will also have an instance of **Adminer**, which will allow you to inspect the database tables.
+If you prefer to use a port other than `:8080` to access adminer, you may specify a different port in the `.env` file with the variable `ADMINER_PORT` (i.e. `ADMINER_PORT=8187`).
+
+For convenience, we have also added `redis` to the mix, seeing it is required for hotwire live reloading to work.
 
 ***
 
