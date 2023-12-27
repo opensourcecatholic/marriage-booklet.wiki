@@ -267,9 +267,9 @@ We track the version of **node** required for the project both in the `.nvmrc` f
 * `.nvmrc` can be used by `nvm` to automatically detect the desired version to be installed, when issuing `nvm install`, without having to manually specify the version of node to install
 * `.node-version` can be used by `avm` to switch automatically to the correct version of node as soon as you enter the directory (and optionally install the version of node if not yet installed)
 
-If you have already installed `nvm`, `avm` and `yarn`, you may skip ahead to [Install node dependencies](#install-node-dependencies).
+If you have already installed `nvm`, `avn` and `yarn`, you may skip ahead to [Install node dependencies](#install-node-dependencies).
 
-**How to install `nvm` (and optionally `avm`):**
+**How to install `nvm` (and optionally `avn`):**
 
 You can follow the [instructions in the README](https://github.com/nvm-sh/nvm#installing-and-updating) of the nvm github repo.
 Basically these are the steps:
@@ -318,7 +318,7 @@ Basically these are the steps:
    Now using node v12.22.3 (npm v6.14.13)
    ```
 
-4. You can optionally use `avm` to automatically switch to the correct version of node upon entering the project's directory.
+4. You can optionally use `avn` to automatically switch to the correct version of node upon entering the project's directory.
    ***Note that this will probably require usage of Node 10 for first setup! (See [here](https://github.com/wbyoung/avn/issues/105)): `nvm install 10.24.1`***
    ```bash
    $ npm install -g avn avn-nvm avn-n
