@@ -115,19 +115,11 @@ you can skip ahead to [Test for the correct version of ruby](#Test-for-the-corre
 _An example installation for Ubuntu 20.04 in a WSL2 instance on Windows, using **rbenv-installer**:_
 ```bash
 ~$ curl -fsSL https://github.com/rbenv/rbenv-installer/raw/HEAD/bin/rbenv-installer | bash
-~$ nano ~/.profile
+~$ nano ~/.bashrc
 ```
-_Paste this at the end of the .profile or .bash_profile file:_
+_Paste this at the end of the .bashrc file:_
 ```bash
-# set PATH so it includes ~/.rbenv/shims if it exists
-if [ -d "$HOME/.rbenv/shims" ] ; then
-    PATH="$HOME/.rbenv/shims:$PATH"
-fi
-
-# set PATH so it includes ~/.rbenv/bin if it exists
-if [ -d "$HOME/.rbenv/bin" ] ; then
-    PATH="$HOME/.rbenv/bin:$PATH"
-fi
+eval "$($HOME/.rbenv/bin/rbenv init - bash)"
 ```
 _(`CTRL-O` to save and `CTRL-X` to exit, if using **nano**.)_
 
@@ -140,36 +132,14 @@ _Verify the state of the installation:_
 _You should see a message along the lines of:_
 ```bash
 Checking for `rbenv' in PATH: ~/.rbenv/bin/rbenv
-Checking for rbenv shims in PATH: not found
-  The directory `~/.rbenv/shims' must be present in PATH for rbenv to work.
-  Please run `rbenv init' and follow the instructions.
-
-Checking `rbenv install` support: ~/.rbenv/plugins/ruby-build/bin/rbenv-install (ruby-build 20210611-1-g1b477ae)
+Checking for rbenv shims in PATH: OK
+Checking `rbenv install` support: ~/.rbenv/plugins/ruby-build/bin/rbenv-install (ruby-build 20231225-2-g3b79c29)
 Counting installed Ruby versions: none
   There aren't any Ruby versions installed under `~/.rbenv/versions'.
   You can install Ruby versions like so: rbenv install 3.0.1
 Checking RubyGems settings: OK
 Auditing installed plugins: OK
 ```
-
-_If you run `rbenv init` you may see a message like this:_
-```bash
-# Load rbenv automatically by appending
-# the following to ~/.bashrc:
-
-eval "$(rbenv init - bash)"
-```
-
-_It seems that ~/.bashrc can be read before ~/.profile, because when adding the above to .bashrc I was still getting an error "command rbenv not found"._
-_So I had to give the path to **rbenv** in my .bashrc:_
-```bash
-nano ~/.bashrc
-```
-_Paste this at the bottom:_
-```bash
-eval "$(~/.rbenv/bin/rbenv init - bash)"
-```
-_(`CTRL-O` to save and `CTRL-X` to exit, if using **nano**.)_
 
 _You should now be able to install a ruby version._
 ```bash
