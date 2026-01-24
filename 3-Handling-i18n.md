@@ -27,9 +27,9 @@ This [Weblate](https://weblate.org/) based translation server will automatically
 
 **HINT**: we have added a binstub for i18n-tasks using `bundle binstubs i18n-tasks` and checked it into the repo. So now you don't have to run `bundle exec i18n-tasks _task_` each time, you can simply run `i18n-tasks _task_`.
 
-**HINT**: we have added the `i18n-js` gem and relative yarn package so that `I18n.t` is available on the javascript side also! Be careful not to hard-code strings into javascript either, go ahead and i18n strings in javascript. Running `i18n-tasks missing` or `add-missing` will pick up the translation keys in javascript also!
+**HINT**: we have added the `i18n-js` gem (v4) so that `I18n.t` is available on the javascript side also! Be careful not to hard-code strings into javascript either, go ahead and i18n strings in javascript. Running `i18n-tasks missing` or `add-missing` will pick up the translation keys in javascript also!
 
-**IMPORTANT**  Every time translations are completed and pulled in from the weblate server, it's probably a good idea to update the `app/javascript/src/translation.js` file used by `i18n-js` by issuing `bundle exec rails i18n:js:export`. Don't forget to _**add**_, _**commit**_, and _**push**_! (You might want to do this on a feature branch so you can turn it into a Pull Request!). This might however not even be necessary, as it seems that the `app/javascript/src/translation.js` file is updated automatically when `locale` files are updated.
+**IMPORTANT**  Every time translations are completed and pulled in from the weblate server, you should update the `app/javascript/src/translations.json` file used by `i18n-js` by running `i18n export`. Don't forget to _**add**_, _**commit**_, and _**push**_! (You might want to do this on a feature branch so you can turn it into a Pull Request!).
 
 
 |      «            GO BACK TO THE PREVIOUS SECTION           |           CONTINUE TO THE NEXT SECTION           »      |

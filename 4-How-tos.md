@@ -4,26 +4,52 @@
 * [How to add a stylesheet for a specific resource](#how-to-add-a-stylesheet-for-a-specific-resource)
 
 ### How to add javascript for a single view
-Javascript that is served for the whole application can be found in `app/javascript/packs/application.js`.
-However you might not want all javascript to be served for the whole application,
-sometimes you will want some javascript for a single view.
-It's as simple as adding the javascript file to `app/javascript/packs/` (let's say `app/javascript/packs/myview.js`),
-then add a tag for it in the view using `javascript_pack_tag` (recommended at the bottom of the view file),
-for example in `app/views/pages/myview.html.erb` you would put this at the bottom:
 
-```ruby
-<%= javascript_packs_with_chunks_tag 'myview' %>
+With Rails 7 and ImportMap, javascript is organized using Stimulus controllers. Instead of creating separate pack files per view (as was done with webpack), you create Stimulus controllers that are automatically loaded.
+
+To add javascript behavior to a specific view:
+
+1. Create a Stimulus controller at `app/javascript/controllers/myview_controller.js`:
+
+```javascript
+import { Controller } from "@hotwired/stimulus"
+
+export default class extends Controller {
+  connect() {
+    // This runs when an element with data-controller="myview" is connected to the DOM
+    console.log("Hello from myview controller!")
+  }
+}
 ```
+
+2. Attach the controller to the relevant element in your view (`app/views/pages/myview.html.erb`):
+
+```erb
+<div data-controller="myview">
+  <!-- your content here -->
+</div>
+```
+
+Stimulus controllers in `app/javascript/controllers/` are automatically registered via the `controllers/index.js` manifest file.
+
+For more information, see the [Stimulus documentation](https://stimulus.hotwired.dev/).
 
 ### How to add a stylesheet for a specific resource
 
-With the traditional rails **asset pipeline**, scaffolding a new resource with a scaffolding generator
-will automatically create a `.css` (or `.scss`) file that applies to that specific resource,
-under `app/assets/stylesheets`. For example, when scaffolding the `projects` resource,
-`app/assets/stylesheets/projects.scss` was created.
+With the current setup using the `tailwindcss-rails` gem, Tailwind CSS utility classes are used directly in HTML templates instead of writing custom CSS per resource.
 
-However, seeing we are using **`webpack`** for our assets, _how do we create a stylesheet for a specific resource now?_
+If you need custom styles beyond Tailwind utilities, you can add them to `app/assets/stylesheets/application.tailwind.css` using Tailwind's `@layer` directives:
 
-|      «            GO BACK TO THE PREVIOUS SECTION           |           CONTINUE TO THE NEXT SECTION           »      |
+```css
+@layer components {
+  .project-card {
+    @apply rounded-lg shadow-md p-4 bg-white;
+  }
+}
+```
+
+These styles will be compiled by the Tailwind CSS standalone binary and served via the asset pipeline.
+
+|      «            GO BACK TO THE PREVIOUS SECTION           |           CONTINUE TO THE NEXT SECTION           »      |
 |:-------------------------------------|--------------------------------:|
-|      [[3 Handling i18n]]  |  [[5 How to recreate the rails app]]       |
+|      [[3 Handling i18n]]  |  [[5 How to recreate the rails app]]       |

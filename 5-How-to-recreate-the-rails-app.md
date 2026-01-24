@@ -1,3 +1,5 @@
+> **ARCHIVED**: This page documents the original Rails 6.1 + Webpacker setup and is kept for historical reference only. The application has since been migrated to Rails 7 with ImportMap and Tailwind CSS (via the `tailwindcss-rails` gem). For the current setup, see [[5b How to create the Rails 7 App]].
+
 1. [Prepare the Database](#prepare-the-database)
 2. [Initialize the rails app](#initialize-the-rails-app)
 3. [Create the Home page](#create-the-home-page)

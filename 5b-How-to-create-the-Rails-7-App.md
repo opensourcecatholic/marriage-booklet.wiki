@@ -92,12 +92,10 @@ Create a `docker-compose.yml` in your marriage-booklet-new application folder:
 
 ***docker-compose.yml***
 ```diff
-version: '3.8'
-
 services:
 
   db:
-    image: postgres:15
+    image: postgres:18
     restart: always
     volumes:
       - /var/run/postgresql:/var/run/postgresql
@@ -126,7 +124,7 @@ MARRIAGE_BOOKLET_DATABASE_PASSWORD="[password-here]"
 
 **CAUTION: do not check the `.env` file into the repository! Add it to `.gitignore` to avoid it getting added and pushed.**
 
-Run `docker-compose up --detach` to spin up the **PostgreSQL** instance, which should now be available on the unix socket.
+Run `docker compose up --detach` to spin up the **PostgreSQL** instance, which should now be available on the unix socket.
 
 You will also have an instance of **Adminer**, which will allow you to inspect the database tables.
 If you prefer to use a port other than `:8080` to access adminer, you may specify a different port in the `.env` file with the variable `ADMINER_PORT` (i.e. `ADMINER_PORT=8187`).
@@ -301,9 +299,10 @@ A few of the official tailwind plugins should already be installed. Let's go ahe
     require('@tailwindcss/forms'),
     require('@tailwindcss/aspect-ratio'),
     require('@tailwindcss/typography'),
-+   require('@tailwindcss/line-clamp'),
   ]
 ```
+
+> Note: The `@tailwindcss/line-clamp` plugin is no longer needed as line-clamp utilities are built-in since Tailwind CSS v3.3.
 
 **/\* app/views/layouts/application.html.erb \*/**
 ```diff

@@ -1,6 +1,10 @@
-Seeing it's a kind of a tricky setup to handle, here are some notes on how webpack is setup and why, for current and future reference.
+> **ARCHIVED**: Webpack has been completely removed from the project. The application now uses Rails 7 with ImportMap for JavaScript and the `tailwindcss-rails` gem for CSS. Node.js/npm/yarn are no longer required for development. This page is kept for historical reference only.
 
-This page can be updated (or archived and a new page created) as things evolve in the webpack / node ecosystem.
+---
+
+Seeing it's a kind of a tricky setup to handle, here are some notes on how webpack was setup and why, for historical reference.
+
+This page is archived as the project has moved past the webpack / node ecosystem.
 
 # Current state as of July 2021
 

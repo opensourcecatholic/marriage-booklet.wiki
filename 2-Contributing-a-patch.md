@@ -19,8 +19,7 @@ you should still test it locally before making a Pull Request out of it. In your
 issue a `git pull` to make sure everything is up to date, then checkout your feature branch
 (for example, if you called the feature branch 'patch-1', you would issue `git checkout patch-1`).
 
-Now you can run the app again to test your feature: `bundle exec rails server`, and once the server
-is running, open your browser at <http://127.0.0.1:3000>.
+Now you can run the app again to test your feature: `bin/dev` (which uses Foreman to start both the Rails server and Tailwind CSS watcher), and once the server is running, open your browser at <http://127.0.0.1:3000>.
 
 ## Creating a patch
 
